@@ -116,6 +116,10 @@ modules/
 ├── mixed-sort/
 │   ├── algorithms.js
 │   └── mixed-sort-module.js
+├── greedy/
+│   ├── algorithms.js
+│   ├── greedy-module.js
+│   └── views.js
 └── shared/
     ├── debug-trace.js
     ├── sort-steps.js
@@ -173,7 +177,8 @@ modules/
 - `counting-sort-simulator.js`: conecta `SimulatorApp` ao `countingSortModule`;
 - `radix-sort-simulator.js`: conecta `SimulatorApp` ao `radixSortModule`;
 - `partial-sort-simulator.js`: conecta `SimulatorApp` ao `partialSortModule`;
-- `mixed-sort-simulator.js`: conecta `SimulatorApp` ao `mixedSortModule`.
+- `mixed-sort-simulator.js`: conecta `SimulatorApp` ao `mixedSortModule`;
+- `greedy-simulator.js`: conecta `SimulatorApp` ao `greedyModule`.
 
 ## Idiomas
 
@@ -181,7 +186,7 @@ O JavaScript e as páginas existem em português e em inglês com o mesmo códig
 
 ## Catálogo da home
 
-`index.html` organiza os módulos em duas abas, `#estruturas` e `#algoritmos`, e cada aba em grupos (dois de `ED`, por assunto, e um de `ALG`; a numeração `ED · 01` a `ED · 17` segue pelos dois grupos de ED). `pages/home-catalog.js` liga as abas e a busca:
+`index.html` organiza os módulos em duas abas, `#estruturas` e `#algoritmos`, e cada aba em grupos (dois de `ED` e dois de `ALG`, por assunto; a numeração `ED · 01` a `ED · 17` segue pelos dois grupos de ED, e `ALG · 01` a `ALG · 15` pelos dois de ALG). `pages/home-catalog.js` liga as abas e a busca:
 
 - o HTML já traz a aba Estruturas de Dados aberta e o script só troca o estado. A aba escolhida fica no `localStorage` (`loa-home-tab`), e um hash `#estruturas` ou `#algoritmos` na URL tem prioridade, então o breadcrumb dos simuladores continua levando à aba certa;
 - os números das abas e dos grupos são contados a partir dos cards `.module-card.available`, sem precisar atualizar à mão;
@@ -561,6 +566,20 @@ Cada simulador:
 - `remove`: `remover(35)` (Caso 1, slides 67 e 68) tem 17 passos, a fusão do 10 (slides 70 a 73), 27, a rotação do 10 (slides 75 a 78), 24, o 52 (Caso 2a), 20, o 68 (Caso 2b), 21, e o 85 (Caso 2c), 26.
 
 **Conferência** (script descartável, fora do repositório). As árvores finais de todos os exemplos dos slides (inserção de 12, 34 e 46; remoção de 35, 10 em fusão e em rotação, 52, 68 e 85) e dos exercícios 2 a 8 das correções são iguais às do simulador, nas duas medianas que cada exercício usa. Além disso, uma implementação de referência independente (`insert` e `delete` recursivos, só com arrays) foi comparada com o simulador em 1.500 árvores aleatórias (ordens 3 a 7, as duas medianas, até 16 chaves): construção, inserção, chave repetida, busca, 605 remoções (com chaves que não existem) e 300 sequências de remoção até esvaziar a árvore (ordem par, contra a referência da descida preventiva), mais 1.500 remoções e 300 sequências de ordem ímpar contra uma referência independente da variante "remover e consertar" (m = 3, 5 e 7), com a árvore válida (`validate`) depois de cada operação. O mesmo sorteio confere, em cada passo, que a linha existe, que toda variável e marca aponta para um nó da cena e que nenhum texto tem `undefined` ou `NaN`.
+
+## Módulo de Algoritmos Gulosos
+
+Aula 05 de Algoritmos 2 (ALG · 15, num grupo novo da home, "Técnicas de projeto de algoritmos"). Oito simuladores, em três grupos: **Problema do troco** (`troco-ideia`, `troco`, `troco-falha`, `troco-sistemas`), **Seleção de atividades** (`atividades`, `atividades-criterios`) e **Mochila** (`mochila`, `mochila-01`). Usa `codeScroll`.
+
+**Dados.** Cada simulador tem os seus, num objeto com uma chave por id (`data['troco'] = { moedas, valor }`, `data['atividades'] = { lista }`, `data['mochila'] = { itens, capacidade }`...), e o rascunho do editor (`state.draft`) também é um objeto por id. Assim, trocar de simulador não perde o exemplo de cada um, e cada um começa no exemplo da aula: 37 centavos na escolha gulosa, 91 no pseudocódigo, `{1, 3, 4}` e 6 na falha, as atividades da execução dos slides 67 a 88. As moedas ficam sempre em ordem decrescente e sem repetidas (`descending`); `troco-sistemas` só usa as moedas. O troco e a capacidade mudam ao vivo no painel de parâmetros; moedas, atividades e itens são digitados no editor (`parseCoins`, `parseActivities` com `A1(3, 4)`, `(3, 4)` ou `3-4`, e `parseItems` com `nome peso utilidade; ...`).
+
+**Execução.** `algorithms.js` executa como num depurador e guarda em cada passo uma `scene` com `kind`, desenhada por `views.js`: `stacks` (as pilhas de moedas, a moeda escolhida, as descartadas, a bandeja do troco e o balão "Conseguimos usar a moeda...?"), `memory` (o vetor `moedas` com a ficha `moeda`, que passa da última posição quando o `PARA` termina, a caixa `valor` com o valor antigo riscado e a `solucao`), `versus` (as linhas do guloso e do ótimo), `sweep` (a grade de valores com guloso · ótimo em cada quadro), `activities` (os cartões da lista e da solução, `fim_atual` e a linha do tempo, com a linha tracejada de `fim_atual` verde ou vermelha conforme o teste), `criteria` (as três ordens, uma faixa da agenda por critério e o máximo possível no fim) e `knapsack` (os cartões dos itens com a razão por kg e a barra de capacidade, com a parte fracionada hachurada). A linha `-1` é um passo fora do pseudocódigo (as comparações com o ótimo). O cartão de comparação, os contadores e a legenda são os de `shared/sort-view.js`; o CSS usa o prefixo `gr-`.
+
+As execuções seguem o estilo dos slides: no troco, o laço volta direto ao teste do `ENQUANTO` (não há passo no `FIM ENQUANTO`) e a saída do `PARA` é um passo; nas atividades, cada volta para no `FIM SE` e o fim do laço no `FIM PARA`. Os dois passos que os slides pulam e o código executa (o `ordenar` e o `retorne`) aparecem. O `PARA CADA` das atividades começa pela primeira atividade, que já está na solução e é comparada com o próprio término (sempre falso, porque início < fim é exigido na entrada).
+
+O ótimo vem de funções exportadas: `optimalChange` (programação dinâmica, o menor número de moedas para cada valor até n), `bestSelection` e `bestKnapsack` (todos os subconjuntos, com n ≤ 8 e n ≤ 7). `troco-sistemas` testa de 1 até `sweepLimit` (a soma das duas maiores moedas): pelo resultado de Kozen e Zaks (1994), se um sistema com a moeda de 1 tem algum contraexemplo, o menor deles fica abaixo dessa soma.
+
+**Conferência** (script descartável, fora do repositório). As linhas executadas do troco de 91 são as dos slides 26 a 52, mais o `retorne` (29 passos), e as das atividades, as dos slides 68 a 88 mais o `ordenar` (22 passos), com os mesmos `valor`, `fim_atual`, testes verdadeiro/falso e soluções; os slides 15 a 23 (37 = 25 + 10 + 1 + 1), 54 ({4, 1, 1} × {3, 3}) e 58 a 65 (A2, A5, A3), o exemplo do `SelecaoAtividades.java` e os exercícios 1 e 2 também batem. Em entradas aleatórias, comparados com implementações independentes: 2.500 trocos (o guloso, o número de testes do `ENQUANTO` e o ótimo contra uma busca em largura), 1.500 sistemas de moedas (a grade e o limite de Kozen e Zaks, contra uma busca até 4 × a maior moeda), 3.000 conjuntos de atividades (as três ordens e o máximo por força bruta) e 3.500 mochilas (a fracionária contra uma divisão em quilos, a 0/1 contra programação dinâmica, inclusive com pesos decimais), sem falhas, em português e em inglês; e em cada passo, linha válida e nenhum `undefined` ou `NaN`.
 
 ## Módulo de Filas
 

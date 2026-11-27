@@ -58,6 +58,7 @@ São 30 simuladores, em português e em inglês, no navegador e sem cadastro. O 
 - [Radix Sort](https://labofalgorithms.com/simuladores/radix-sort/)
 - [Ordenação Parcial](https://labofalgorithms.com/simuladores/ordenacao-parcial/)
 - [Ordenação Mista](https://labofalgorithms.com/simuladores/ordenacao-mista/)
+- [Algoritmos Gulosos](https://labofalgorithms.com/simuladores/algoritmos-gulosos/)
 
 ## Para quem usa
 

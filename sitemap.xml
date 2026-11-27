@@ -313,6 +313,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://labofalgorithms.com/simuladores/ordenacao-mista/" />
   </url>
   <url>
+    <loc>https://labofalgorithms.com/simuladores/algoritmos-gulosos/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://labofalgorithms.com/simuladores/algoritmos-gulosos/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://labofalgorithms.com/en/simuladores/algoritmos-gulosos/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://labofalgorithms.com/simuladores/algoritmos-gulosos/" />
+  </url>
+  <url>
+    <loc>https://labofalgorithms.com/en/simuladores/algoritmos-gulosos/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://labofalgorithms.com/simuladores/algoritmos-gulosos/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://labofalgorithms.com/en/simuladores/algoritmos-gulosos/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://labofalgorithms.com/simuladores/algoritmos-gulosos/" />
+  </url>
+  <url>
     <loc>https://labofalgorithms.com/simuladores/recursao/</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://labofalgorithms.com/simuladores/recursao/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://labofalgorithms.com/en/simuladores/recursao/" />

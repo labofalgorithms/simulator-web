@@ -75,7 +75,9 @@ simulator-web/
 │   │   └── index.html
 │   ├── ordenacao-parcial/
 │   │   └── index.html
-│   └── ordenacao-mista/
+│   ├── ordenacao-mista/
+│   │   └── index.html
+│   └── algoritmos-gulosos/
 │       └── index.html
 ├── src/
 │   ├── css/
@@ -115,6 +117,7 @@ simulator-web/
 │       │   ├── radix-sort/
 │       │   ├── partial-sort/
 │       │   ├── mixed-sort/
+│       │   ├── greedy/
 │       │   └── shared/
 │       └── pages/
 ├── docs/                  (arquitetura, catálogo, guia de desenvolvimento e capturas de tela)

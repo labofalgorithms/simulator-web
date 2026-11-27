@@ -368,3 +368,25 @@ Sobre os slides e o código de exemplo:
 - o `IntroSort.java` de `sourcecode/` tem um erro no `heapSort(begin, end)`: `heapN = end - begin` deixa o último elemento do trecho fora do heap (deveria ser `end - begin + 1`), e o `heapSort(1, 2, 3, 10)` devolve `1 2 10 3`. Em 2.000 vetores aleatórios de 18 a 77 valores, o `heapSort` do trecho inteiro, que é o que o resgate faz quando o `depthLimit` chega a 0, ordenou errado 59; o caminho normal (`sortData`) saiu certo em todos, porque o resgate quase nunca acontece com dados aleatórios (o programa de exemplo ordena 50.000 aleatórios). O `IntrosortDemo.java` (`heapSortRange` com um vetor temporário) e o pseudocódigo do slide 127 estão certos;
 - os slides sugerem `CUTOFF` de 8 a 32 (slide 112), 16 (slide 115) e 8 a 24 (slides 124 e 128), e o `IntroSort.java` usa `end - begin > 16`, ou seja, trechos de até 17 elementos vão para o Insertion Sort, contra 16 no `IntrosortDemo.java`;
 - o slide 119 diz que o Merge Sort é estável "se implementado corretamente", o que o `merge` daqui é (empates saem pela esquerda); o `Intercala` do módulo de Merge Sort, que copia a segunda metade invertida, não é (veja a nota no catálogo do Merge Sort).
+
+### Algoritmos Gulosos
+
+- A escolha gulosa: o troco de 37 centavos com as pilhas de moedas e a pergunta "Conseguimos usar esta moeda?" (slides 15 a 23), sobre o pseudocódigo genérico do slide 10 (`melhor_opcao` é a maior moeda ainda não descartada, `viável` é caber no que falta e a solução está completa quando não falta nada)
+- Troco guloso: o `TrocoGuloso` do slide 24 linha a linha, com o vetor `moedas`, a seta `moeda`, o `valor` e a `solucao`, como a execução de 91 centavos dos slides 25 a 53, e o contador de testes do `ENQUANTO`
+- Quando o guloso falha: o guloso e o ótimo (programação dinâmica) lado a lado, como o `{1, 3, 4}` com troco de 6 do slide 54; também o caso em que o guloso trava sem a moeda de 1 (`{3, 5}` e 9)
+- Sistemas de moedas: guloso × ótimo para cada valor de 1 até a soma das duas maiores moedas, onde aparece o menor contraexemplo, se houver (Kozen e Zaks, 1994)
+- Seleção de atividades: o `SelecaoAtividades` do slide 66 linha a linha, com os cartões da memória, a `Solução`, `fim_atual` e a linha do tempo, como a execução dos slides 67 a 88
+- Por que terminar mais cedo?: o critério da aula contra "começa mais cedo" e "mais curta", em paralelo, e o máximo possível (testando todos os subconjuntos)
+- Mochila fracionária: o exercício 3 (slide 95), pela razão valor/peso, levando parte do último item
+- Mochila 0/1: o mesmo critério sem fracionar, comparado no fim com a melhor mochila possível
+
+Os dados são separados por simulador: as moedas (1 a 8, de 1 a 100 centavos) e o troco (1 a 500, com no máximo 40 moedas no resultado), as atividades (2 a 8, `nome(início, fim)` com horários de 0 a 24) e os itens (2 a 7, nome, peso e utilidade) com a capacidade da mochila. Os slides não trazem código para a mochila: o pseudocódigo é do módulo, no estilo dos outros dois.
+
+Sobre os slides:
+
+- o slide 53 destaca o `fim` depois da saída do `PARA`; quem roda ali é o `retorne solucao`, que o simulador mostra;
+- o slide 69 já mostra a lista ordenada no passo do `solucao ← {primeira atividade}`, sem passar pela linha `ordenar atividades por tempo de término`; o simulador mostra a ordenação como um passo;
+- os slides 15 a 23 dizem "0,37 centavos de troco"; são 37 centavos (ou R$ 0,37);
+- a execução do troco (slides 25 a 53) não para no `fim-enquanto` e a das atividades (slides 67 a 88) para no `fim-se` de cada volta e no `fim-para`; o simulador segue o estilo de cada uma;
+- a complexidade do troco no slide 55, O(n · m) com n = valor, é um limite seguro; a contagem exata de testes do `ENQUANTO` é k + m (k = moedas do troco), que o simulador mostra.
+

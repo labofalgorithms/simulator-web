@@ -54,6 +54,7 @@ export const rules = [
 
 /** Nome e descrição de cada simulador. `about` completa a frase "Interactive simulators for ..." */
 export const simulators = {
+  'algoritmos-gulosos': { name: 'Greedy Algorithms', about: 'greedy algorithms (coin change, activity selection and the knapsack)' },
   'alocacao-dinamica': { name: 'Dynamic Allocation', about: 'dynamic memory allocation, references and nodes' },
   'arvore-avl': { name: 'AVL Tree', about: 'AVL trees: balance factor, rotations, insertion and removal' },
   'arvore-b': { name: 'B-Tree', about: 'B-trees: properties, search, insertion with node splits and removal' },
@@ -205,6 +206,10 @@ export const home = {
   'Ordenação Mista': 'Hybrid Sorting',
   'Quick + Insertion, Merge + Insertion e o Introsort (Quick Sort com Heap Sort de reserva), com o CUTOFF, a mediana-de-três, a adaptabilidade e a estabilidade.': 'Quick + Insertion, Merge + Insertion and Introsort (Quick Sort with Heap Sort as a backup), with the CUTOFF, the median-of-three, adaptivity and stability.',
   'Abrir simuladores de Ordenação Mista': 'Open the Hybrid Sorting simulators',
+  'ALG · Técnicas de projeto de algoritmos': 'ALG · Algorithm design techniques',
+  'Algoritmos Gulosos': 'Greedy Algorithms',
+  'A escolha gulosa no troco com moedas, o pseudocódigo passo a passo, quando o guloso falha e os sistemas de moedas, a seleção de atividades na linha do tempo e a mochila fracionária e 0/1.': 'The greedy choice in coin change, the pseudocode step by step, when greedy fails and coin systems, activity selection on the timeline and the fractional and 0/1 knapsack.',
+  'Abrir simuladores de Algoritmos Gulosos': 'Open the Greedy Algorithms simulators',
   'Nenhum módulo encontrado': 'No modules found',
   'sobre': 'about',
   'Feito em sala de aula, aberto para todos.': 'Made in the classroom, open to everyone.',
@@ -263,6 +268,7 @@ export const keywords = {
   'radix digitos digito lsd msd unidades dezenas centenas ordenar ordenacao linear sem comparacao buckets counting': 'radix digits digit lsd msd units tens hundreds sort sorting linear no comparison buckets counting',
   'parcial partial partialsort top n k menores maiores selecao insercao heap quick ordenar ordenacao banco de dados': 'partial partialsort top n k smallest largest selection insertion heap quick sort sorting database',
   'mista hibrida hibrido hybrid introsort quicksort mergesort insertion cutoff mediana de tres profundidade heapsort ordenar ordenacao': 'hybrid mixed introsort quicksort mergesort insertion cutoff median of three depth limit heapsort sort sorting',
+  'guloso gulosos greedy escolha gulosa troco moedas coin change selecao de atividades agenda intervalos mochila fracionaria knapsack razao valor peso otimo programacao dinamica': 'greedy algorithm greedy choice coin change coins making change activity selection scheduling intervals fractional knapsack value weight ratio optimal dynamic programming',
   'recursao recursividade recursivo recursiva pilha de chamadas caso base soma fatorial vetor maior string inverter stack overflow estouro iterativo laco': 'recursion recursive call stack base case sum factorial array largest string reverse stack overflow iterative loop',
   'busca buscas buscar pesquisa sequencial linear binaria binario dividir conquistar iterativa recursiva logaritmo complexidade vetor ordenado': 'search searching find sequential linear binary divide conquer iterative recursive logarithm complexity array sorted',
 };
