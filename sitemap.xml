@@ -325,6 +325,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://labofalgorithms.com/simuladores/algoritmos-gulosos/" />
   </url>
   <url>
+    <loc>https://labofalgorithms.com/simuladores/programacao-dinamica/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://labofalgorithms.com/simuladores/programacao-dinamica/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://labofalgorithms.com/en/simuladores/programacao-dinamica/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://labofalgorithms.com/simuladores/programacao-dinamica/" />
+  </url>
+  <url>
+    <loc>https://labofalgorithms.com/en/simuladores/programacao-dinamica/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://labofalgorithms.com/simuladores/programacao-dinamica/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://labofalgorithms.com/en/simuladores/programacao-dinamica/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://labofalgorithms.com/simuladores/programacao-dinamica/" />
+  </url>
+  <url>
     <loc>https://labofalgorithms.com/simuladores/recursao/</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://labofalgorithms.com/simuladores/recursao/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://labofalgorithms.com/en/simuladores/recursao/" />

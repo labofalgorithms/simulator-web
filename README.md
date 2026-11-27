@@ -21,7 +21,7 @@ Simuladores interativos para aprender estruturas de dados e algoritmos. Cada ope
 
 ## Simuladores
 
-São 30 simuladores, em português e em inglês, no navegador e sem cadastro. O que cada um cobre está no [catálogo detalhado](docs/SIMULADORES.md).
+São 32 simuladores, em português e em inglês, no navegador e sem cadastro. O que cada um cobre está no [catálogo detalhado](docs/SIMULADORES.md).
 
 ### Estruturas de Dados
 
@@ -59,6 +59,7 @@ São 30 simuladores, em português e em inglês, no navegador e sem cadastro. O 
 - [Ordenação Parcial](https://labofalgorithms.com/simuladores/ordenacao-parcial/)
 - [Ordenação Mista](https://labofalgorithms.com/simuladores/ordenacao-mista/)
 - [Algoritmos Gulosos](https://labofalgorithms.com/simuladores/algoritmos-gulosos/)
+- [Programação Dinâmica](https://labofalgorithms.com/simuladores/programacao-dinamica/)
 
 ## Para quem usa
 

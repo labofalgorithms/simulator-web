@@ -390,3 +390,40 @@ Sobre os slides:
 - a execução do troco (slides 25 a 53) não para no `fim-enquanto` e a das atividades (slides 67 a 88) para no `fim-se` de cada volta e no `fim-para`; o simulador segue o estilo de cada uma;
 - a complexidade do troco no slide 55, O(n · m) com n = valor, é um limite seguro; a contagem exata de testes do `ENQUANTO` é k + m (k = moedas do troco), que o simulador mostra.
 
+### Programação Dinâmica
+
+Fibonacci
+- Sem PD: `fib(n)` (Parte 1, slide 6) com a árvore de chamadas crescendo na ordem das chamadas, a pilha e quantas vezes cada `fib(k)` foi calculado; os nós iguais à chamada atual que já retornaram ficam marcados
+- Top-down: `fib_memo(n, tabela)` (slide 13) linha a linha, como a execução de `fib_memo(3)` dos slides 14 a 36, com a tabela, a pilha e a árvore (as consultas que acham a resposta pronta ficam roxas)
+- Bottom-up: `fib_bottom(n)` (slide 40), como a execução dos slides 41 a 48, com as fichas `i-2`, `i-1` e `i`
+
+Caminhos em uma grade
+- Sem PD: `caminhos(i, j)` (slide 56), como a execução de `caminhos(1, 1)` dos slides 59 a 66, com a árvore e a matriz de quantas vezes cada posição foi calculada
+- Com PD: `caminhosDP(m, n)` (slides 67 e 68), como a execução de `caminhosDP(2, 2)` dos slides 69 a 83; inclui a grade 5x4 dos exercícios
+
+Troco com moedas (de quantas maneiras formar V)
+- Sem PD: `maneiras_rec` (slide 89), como a execução com as moedas {1, 2} e V = 3 dos slides 92 a 102, que o simulador continua até o fim (15 chamadas)
+- Top-down: `maneiras_topdown` (slide 105) com a tabela `memo[i][v]`
+- Bottom-up: `maneiras_bottomup` (slide 107), como a execução dos slides 109 a 126; inclui {1, 2, 5} com V = 30 dos exercícios
+
+Corte de hastes (arquivo do corte de hastes)
+- Sem PD: `cutRod` (slides 9 e 11), com a árvore de chamadas da barra de 4
+- Bottom-up 1D: `cutRodDP` (slide 13), como a execução com os preços 2, 5, 7 e 8 dos slides 16 a 51, com as contas de `max` de cada passo
+- Top-down: `cutRodTopDown` e `solve` (slide 52), com `memo[0..n]`
+
+Mochila 0/1 (arquivo da mochila)
+- Sem PD: `knap(i, W)` (slides 17 e 18), com a árvore de chamadas de `knap(3, 4)` do slide 21
+- Bottom-up 2D: `knapDP` (slide 28), como a execução com os itens (1, 1), (3, 4), (4, 5) e W = 4 dos slides 29 a 123
+- Bottom-up 1D: `knapDP1D` (slide 125), com as posições já atualizadas em cada volta
+
+Cada simulador tem os seus dados: n (Fibonacci, até 7 sem PD, 15 no top-down e 20 no bottom-up), a grade m x n, as moedas (1 a 4, de 1 a 10) e V, os preços (1 a 8; até 5 sem PD) e os itens (até 4 ou 5, peso de 1 a 10 e valor de 1 a 50) com W. As versões sem PD limitam o número de chamadas para a árvore caber. Os pseudocódigos seguem os slides, com as palavras-chave em maiúsculas e ← na atribuição; os blocos que os slides não fecham (o Fibonacci sem PD e o top-down do troco) ganharam `FIM SE` e `FIM`.
+
+Sobre os slides e o código de exemplo:
+
+- cada execução passo a passo tem o seu estilo, e o simulador segue cada uma: na de `fib_memo` e na de `caminhos` a chamada aparece na linha que a faz e não há passo de entrada nas chamadas internas; a de `fib_bottom` mostra a saída do `para` e o `fim-para`; a de `caminhosDP` resume cada laço de inicialização num passo; a de `cutRodDP` não mostra a saída dos laços; a de `knapDP` preenche a linha 0 num passo só e termina cada célula nos `fim-se` (ou `fim-se` e `fim-para`). Os simuladores sem execução nos slides seguem o estilo do mesmo problema. Todos começam com o passo da chamada inicial, que as execuções de `fib_bottom`, `caminhos` e `maneiras_bottomup` não têm;
+- a execução de `fib_bottom(3)` termina no `fim-para` (slide 48) sem o `retornar tabela[n]`; o simulador mostra o retorno;
+- a execução de `caminhosDP(2, 2)` mostra a saída do laço de j na linha 1 (slide 77), mas passa de `dp[2][2]` (slide 82) direto ao `retornar` (slide 83), sem as saídas dos dois laços; o simulador mostra as duas;
+- o teste `se tabela[n] != 0` do `fib_memo` não distingue fib(0) = 0 de "ainda não calculado", então fib(0) é refeito a cada chamada (é um caso base, então o custo é pequeno); a explicação do passo comenta isso;
+- o slide 102 diz que faltam "+ 12 vezes de chamadas" depois de `maneiras_rec(moedas, 1, 1)`; a execução inteira tem 15 chamadas, ou seja, 12 depois das 3 primeiras;
+- o slide 123 do arquivo da mochila escreve `tabelal[4][4] = 5`; a resposta é `tabela[3][4] = 5` (n = 3 itens);
+- o slide 17 do Fibonacci escreve `fib_nemo(3, tabela)` no balão da chamada inicial.

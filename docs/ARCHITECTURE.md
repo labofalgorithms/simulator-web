@@ -120,6 +120,12 @@ modules/
 │   ├── algorithms.js
 │   ├── greedy-module.js
 │   └── views.js
+├── dynamic-programming/
+│   ├── algorithms.js
+│   ├── dynamic-programming-module.js
+│   ├── pseudocode.js
+│   ├── steps.js
+│   └── views.js
 └── shared/
     ├── debug-trace.js
     ├── sort-steps.js
@@ -178,7 +184,8 @@ modules/
 - `radix-sort-simulator.js`: conecta `SimulatorApp` ao `radixSortModule`;
 - `partial-sort-simulator.js`: conecta `SimulatorApp` ao `partialSortModule`;
 - `mixed-sort-simulator.js`: conecta `SimulatorApp` ao `mixedSortModule`;
-- `greedy-simulator.js`: conecta `SimulatorApp` ao `greedyModule`.
+- `greedy-simulator.js`: conecta `SimulatorApp` ao `greedyModule`;
+- `dynamic-programming-simulator.js`: conecta `SimulatorApp` ao `dynamicProgrammingModule`.
 
 ## Idiomas
 
@@ -186,7 +193,7 @@ O JavaScript e as páginas existem em português e em inglês com o mesmo códig
 
 ## Catálogo da home
 
-`index.html` organiza os módulos em duas abas, `#estruturas` e `#algoritmos`, e cada aba em grupos (dois de `ED` e dois de `ALG`, por assunto; a numeração `ED · 01` a `ED · 17` segue pelos dois grupos de ED, e `ALG · 01` a `ALG · 15` pelos dois de ALG). `pages/home-catalog.js` liga as abas e a busca:
+`index.html` organiza os módulos em duas abas, `#estruturas` e `#algoritmos`, e cada aba em grupos (dois de `ED` e dois de `ALG`, por assunto; a numeração `ED · 01` a `ED · 17` segue pelos dois grupos de ED, e `ALG · 01` a `ALG · 16` pelos dois de ALG). `pages/home-catalog.js` liga as abas e a busca:
 
 - o HTML já traz a aba Estruturas de Dados aberta e o script só troca o estado. A aba escolhida fica no `localStorage` (`loa-home-tab`), e um hash `#estruturas` ou `#algoritmos` na URL tem prioridade, então o breadcrumb dos simuladores continua levando à aba certa;
 - os números das abas e dos grupos são contados a partir dos cards `.module-card.available`, sem precisar atualizar à mão;
@@ -580,6 +587,20 @@ As execuções seguem o estilo dos slides: no troco, o laço volta direto ao tes
 O ótimo vem de funções exportadas: `optimalChange` (programação dinâmica, o menor número de moedas para cada valor até n), `bestSelection` e `bestKnapsack` (todos os subconjuntos, com n ≤ 8 e n ≤ 7). `troco-sistemas` testa de 1 até `sweepLimit` (a soma das duas maiores moedas): pelo resultado de Kozen e Zaks (1994), se um sistema com a moeda de 1 tem algum contraexemplo, o menor deles fica abaixo dessa soma.
 
 **Conferência** (script descartável, fora do repositório). As linhas executadas do troco de 91 são as dos slides 26 a 52, mais o `retorne` (29 passos), e as das atividades, as dos slides 68 a 88 mais o `ordenar` (22 passos), com os mesmos `valor`, `fim_atual`, testes verdadeiro/falso e soluções; os slides 15 a 23 (37 = 25 + 10 + 1 + 1), 54 ({4, 1, 1} × {3, 3}) e 58 a 65 (A2, A5, A3), o exemplo do `SelecaoAtividades.java` e os exercícios 1 e 2 também batem. Em entradas aleatórias, comparados com implementações independentes: 2.500 trocos (o guloso, o número de testes do `ENQUANTO` e o ótimo contra uma busca em largura), 1.500 sistemas de moedas (a grade e o limite de Kozen e Zaks, contra uma busca até 4 × a maior moeda), 3.000 conjuntos de atividades (as três ordens e o máximo por força bruta) e 3.500 mochilas (a fracionária contra uma divisão em quilos, a 0/1 contra programação dinâmica, inclusive com pesos decimais), sem falhas, em português e em inglês; e em cada passo, linha válida e nenhum `undefined` ou `NaN`.
+
+## Módulo de Programação Dinâmica
+
+Aulas 06 e 07 de Algoritmos 2 (ALG · 16, no grupo "Técnicas de projeto de algoritmos"). Catorze simuladores, em cinco grupos, um por problema: **Fibonacci** (`fib-recursivo`, `fib-top-down`, `fib-bottom-up`), **Caminhos em uma grade** (`caminhos-recursivo`, `caminhos-bottom-up`), **Troco com moedas** (`troco-recursivo`, `troco-top-down`, `troco-bottom-up`), **Corte de hastes** (`hastes-recursivo`, `hastes-bottom-up`, `hastes-top-down`) e **Mochila 0/1** (`mochila-recursivo`, `mochila-2d`, `mochila-1d`). Cada problema aparece nas versões que os slides trazem: sem PD (recursão pura), top-down (memoization) e bottom-up (tabulação). Usa `codeScroll`.
+
+**Arquivos.** `pseudocode.js` tem os pseudocódigos e os índices das linhas que os passos usam; `steps.js`, os construtores de passos e as funções de referência exportadas (`fibonacci`, `gridPaths`, `coinWays`, `rodBest`, `knapTable` e as contagens de chamadas `gridCalls`, `coinCalls`, `knapCalls`, usadas nos limites); `algorithms.js`, o menu, os limites (`LIMITS`), os exemplos da aula (`LESSON`) e os dados padrão; `views.js`, as peças visuais; `dynamic-programming-module.js`, o editor, os exemplos numerados, a validação (`dataError`) e a montagem da cena.
+
+**Dados.** Um objeto com uma chave por id, como no módulo de Algoritmos Gulosos: `{ n }` (Fibonacci), `{ m, n }` (grade), `{ moedas, V }` (troco), `{ precos }` (corte de hastes, `preco[1..n]`; o tamanho da barra é o número de preços) e `{ itens: [{ peso, valor }], W }` (mochila). Moedas, preços e itens vão no editor; `V` e `W` mudam ao vivo no painel de parâmetros. As versões recursivas puras e o troco top-down limitam o número de chamadas (de 63 a 90), para a árvore caber; cada simulador começa no exemplo dos slides.
+
+**Execução.** As versões recursivas usam o rastreador de `shared/call-stack-trace.js` (a pilha é desenhada por `renderCallStack` e `renderAction`, de `recursion/views.js`) dentro de `createRun`, que também monta a árvore de chamadas: cada chamada vira um nó com estado (`run`, `wait`, `done`, `base`, `memo`) e retorno, e a posição dos nós é calculada no fim (folhas em ordem, pai no meio dos filhos), para a árvore não mudar de lugar entre os passos. Os nós ainda não chamados ficam ocultos; os já resolvidos com a mesma chave da chamada atual ganham a borda tracejada do subproblema repetido. A memória mostra, nas versões puras, quantas vezes cada subproblema foi calculado (as células vermelhas foram calculadas mais de uma vez) e, nas top-down, a tabela memo. As versões bottom-up são listas de passos com a memória (vetores de entrada, variáveis e a tabela principal, em vetor ou matriz, com as fichas dos índices). Todo passo pode ter `calc`, o quadro com as contas (como os balões dos slides) e o resultado dos testes. O CSS usa o prefixo `dp-`.
+
+As execuções seguem o estilo de cada execução dos slides; os simuladores sem execução nos slides seguem o estilo do mesmo problema (o comentário no topo de `steps.js` lista as regras). Todos começam com o passo da chamada inicial, e as versões recursivas terminam com um passo fora do pseudocódigo (linha `-1`), com a pilha vazia.
+
+**Conferência** (script descartável, fora do repositório). As linhas executadas são as dos slides em todas as execuções passo a passo: `fib_memo(3)` (slides 15 a 36), `fib_bottom(3)` (41 a 48), `caminhos(1, 1)` (59 a 66), `caminhosDP(2, 2)` (69 a 83, mais as duas saídas de laço que os slides pulam), `maneiras_rec` com {1, 2} e V = 3 (92 a 102, onde os slides param), `maneiras_bottomup` (109 a 126), `cutRodDP` com n = 4 (17 a 51) e `knapDP` com W = 4 (29 a 123). A árvore de `knap(3, 4)` é a do slide 21 do arquivo da mochila. Em 1.254 entradas sorteadas (todos os n e todas as grades válidas, 400 trocos, 300 barras e 450 mochilas), o resultado bate com referências independentes (Fibonacci iterativo, triângulo de Pascal, enumeração das combinações de moedas, todas as composições da barra e todos os subconjuntos de itens), o número de chamadas das versões puras bate com as fórmulas (2 · F(n + 1) − 1, 2 · C(m + n, n) − 1, 2ⁿ) e com as contagens, nenhuma versão top-down expande o mesmo subproblema duas vezes, e em cada passo a linha existe, as marcas da tabela estão dentro dela e nenhum texto tem `undefined` ou `NaN`, em português e em inglês.
 
 ## Módulo de Filas
 
