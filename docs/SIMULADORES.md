@@ -393,12 +393,12 @@ Sobre os slides:
 ### Programação Dinâmica
 
 Fibonacci
-- Sem PD: `fib(n)` (Parte 1, slide 6) com a árvore de chamadas crescendo na ordem das chamadas, a pilha e quantas vezes cada `fib(k)` foi calculado; os nós iguais à chamada atual que já retornaram ficam marcados
+- Sem PD: `fib(n)` (Parte 1, slide 6) com a árvore de chamadas crescendo na ordem das chamadas, a pilha e, na memória, o valor de cada `fib(k)` já calculado; os nós iguais à chamada atual que já retornaram ficam marcados
 - Top-down: `fib_memo(n, tabela)` (slide 13) linha a linha, como a execução de `fib_memo(3)` dos slides 14 a 36, com a tabela, a pilha e a árvore (as consultas que acham a resposta pronta ficam roxas)
 - Bottom-up: `fib_bottom(n)` (slide 40), como a execução dos slides 41 a 48, com as fichas `i-2`, `i-1` e `i`
 
 Caminhos em uma grade
-- Sem PD: `caminhos(i, j)` (slide 56), como a execução de `caminhos(1, 1)` dos slides 59 a 66, com a árvore e a matriz de quantas vezes cada posição foi calculada
+- Sem PD: `caminhos(i, j)` (slide 56), como a execução de `caminhos(1, 1)` dos slides 59 a 66, com a árvore e a matriz com o número de caminhos de cada posição já calculada
 - Com PD: `caminhosDP(m, n)` (slides 67 e 68), como a execução de `caminhosDP(2, 2)` dos slides 69 a 83; inclui a grade 5x4 dos exercícios
 
 Troco com moedas (de quantas maneiras formar V)

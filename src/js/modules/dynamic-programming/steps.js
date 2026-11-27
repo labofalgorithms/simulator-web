@@ -105,7 +105,9 @@ const pointer = (index, name) => (index === null || index === undefined ? null :
  * (`enter`); `finish` grava o retorno no quadro e no nó, e `leave` tira o quadro da pilha. `memory(frame)` devolve
  * o que a memória mostra naquele passo (tabelas e vetores), com o quadro que está executando.
  */
-function createRun({ caption, memory, stats }) {
+function createRun({
+  caption, memory, stats, record = null,
+}) {
   const t = createTracer();
   const nodes = [];
   const states = [];
@@ -162,6 +164,7 @@ function createRun({ caption, memory, stats }) {
       states[frame.node] = state;
       values[frame.node] = show(value);
       finished.add(frame.key);
+      if (record) record(frame, value);
     }
   }
 
@@ -221,13 +224,14 @@ export const fibonacci = (n) => {
 };
 
 function fibRecSteps({ n }) {
-  const counts = new Array(n + 1).fill(0);
+  const vals = new Array(n + 1).fill(null);
   const name = (k) => `fib(${k})`;
   const run = createRun({
+    record: (frame, value) => { vals[frame.key] = value; },
     caption: tr('Cada nó é uma chamada fib(n), com o n dentro; embaixo, o que ela retornou.', 'Each node is a call fib(n), with n inside; below it, what it returned.'),
     memory: (frame) => ({
-      main: vec(tr('chamadas de fib(k)', 'calls of fib(k)'), counts, {
-        write: frame?.key !== undefined && frame.node !== null ? [frame.key] : [], hot: counts.flatMap((count, k) => (count > 1 ? [k] : [])),
+      main: vec(tr('fib(k) já calculados (a recursão não os guarda)', 'fib(k) already computed (the recursion does not keep them)'), vals, {
+        write: frame?.key !== undefined && frame.node !== null ? [frame.key] : [],
       }),
     }),
     stats: pureStats,
@@ -237,11 +241,8 @@ function fibRecSteps({ n }) {
     const frame = run.enter({
       key: k, label: String(k), name: name(k), vars: { n: k },
     });
-    if (k === n && counts[k] === 0) {
-      counts[k] += 1;
+    if (run.counters.calls === 1) {
       run.add(FIB.head, tr(`Chamada ${name(k)}`, `Call ${name(k)}`), tr(`O programa chama fib(${k}). A chamada entra na pilha com n = ${k} e vira a raiz da árvore de chamadas.`, `The program calls fib(${k}). The call goes onto the stack with n = ${k} and becomes the root of the call tree.`), 'neutral', { action: actionPush(name(k)) });
-    } else {
-      counts[k] += 1;
     }
     const base = k === 0 || k === 1;
     run.add(FIB.test, tr(`SE n == 0 OU n == 1: ${yesNo(base)}`, `IF n == 0 OR n == 1: ${yesNo(base)}`), base
@@ -420,14 +421,14 @@ export const gridPaths = (m, n) => {
 export const gridCalls = (m, n) => 2 * gridPaths(m, n) - 1;
 
 function gridRecSteps({ m, n }) {
-  const counts = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+  const vals = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(null));
   const name = (i, j) => tr(`caminhos(${i}, ${j})`, `paths(${i}, ${j})`);
   const run = createRun({
+    record: (frame, value) => { vals[frame.vars.i][frame.vars.j] = value; },
     caption: tr('Cada nó é uma chamada caminhos(i, j), com i, j dentro; embaixo, o que ela retornou.', 'Each node is a call paths(i, j), with i, j inside; below it, what it returned.'),
     memory: (frame) => ({
-      main: mat(tr('chamadas de caminhos(i, j)', 'calls of paths(i, j)'), counts, {
+      main: mat(tr('caminhos(i, j) já calculados (a recursão não os guarda)', 'paths(i, j) already computed (the recursion does not keep them)'), vals, {
         write: frame?.node !== null && frame?.vars ? [[frame.vars.i, frame.vars.j]] : [],
-        hot: counts.flatMap((row, i) => row.flatMap((count, j) => (count > 1 ? [[i, j]] : []))),
       }),
     }),
     stats: pureStats,
@@ -439,7 +440,6 @@ function gridRecSteps({ m, n }) {
       key, label: `${i},${j}`, name: name(i, j), vars: { i, j },
     });
     const first = run.counters.calls === 1;
-    counts[i][j] += 1;
     if (first) {
       run.add(GRID_REC.head, tr(`Chamada ${name(i, j)}`, `Call ${name(i, j)}`), tr(`Quantos caminhos levam o robô de (0, 0) até (${i}, ${j}), andando só para a direita e para baixo? O último passo chega por cima, de (${i - 1}, ${j}), ou pela esquerda, de (${i}, ${j - 1}): a resposta é a soma das duas.`, `How many paths take the robot from (0, 0) to (${i}, ${j}), moving only right and down? The last move arrives from above, from (${i - 1}, ${j}), or from the left, from (${i}, ${j - 1}): the answer is the sum of the two.`), 'neutral', { action: actionPush(name(i, j)) });
     }
@@ -474,7 +474,7 @@ function gridRecSteps({ m, n }) {
   const result = solve(m, n);
   const { calls, repeats } = run.counters;
   run.log.push(`${name(m, n)} = ${result}`);
-  run.add(-1, `${name(m, n)} = ${result}`, tr(`A pilha esvaziou: há ${result} caminhos. Foram ${callsText(calls)} para ${(m + 1) * (n + 1)} posições da grade; ${repeats} delas recalcularam uma posição já calculada (as células vermelhas da memória foram calculadas mais de uma vez).`, `The stack is empty: there are ${result} paths. There were ${callsText(calls)} for ${(m + 1) * (n + 1)} grid positions; ${repeats} of them recomputed a position already computed (the red cells in memory were computed more than once).`), 'done', {
+  run.add(-1, `${name(m, n)} = ${result}`, tr(`A pilha esvaziou: há ${result} caminhos. Foram ${callsText(calls)} para ${(m + 1) * (n + 1)} posições da grade; ${repeats} delas recalcularam uma posição já calculada.`, `The stack is empty: there are ${result} paths. There were ${callsText(calls)} for ${(m + 1) * (n + 1)} grid positions; ${repeats} of them recomputed a position already computed.`), 'done', {
     action: actionReturn(result, tr('Devolve ao programa', 'Returns to the program')),
   });
   return run.done();
@@ -563,9 +563,10 @@ const coinsInput = (moedas, opts = {}) => vec(tr('moedas', 'coins'), moedas, opt
 
 function coinRecSteps({ moedas, V }) {
   const k = moedas.length;
-  const counts = Array.from({ length: k + 1 }, () => new Array(V + 1).fill(0));
+  const vals = Array.from({ length: k + 1 }, () => new Array(V + 1).fill(null));
   const name = (i, v) => tr(`maneiras_rec(moedas, ${i}, ${v})`, `ways_rec(coins, ${i}, ${v})`);
   const run = createRun({
+    record: (frame, value) => { if (frame.vars.v >= 0) vals[frame.vars.i][frame.vars.v] = value; },
     caption: tr('Cada nó é uma chamada com (i, v): a moeda i em diante para formar v. "sem" pula a moeda i; "com" usa a moeda i.', 'Each node is a call with (i, v): coin i onward to make v. "without" skips coin i; "with" uses coin i.'),
     memory: (frame) => {
       const fi = frame?.vars?.i;
@@ -573,10 +574,9 @@ function coinRecSteps({ moedas, V }) {
       return {
         inputs: [coinsInput(moedas, { pointers: fi !== undefined && fi < k ? { [fi]: ['i'] } : {}, past: fi === k ? 'i' : null })],
         scalars: [scalar('V', V)],
-        main: mat(tr('chamadas com (i, v)', 'calls with (i, v)'), counts, {
+        main: mat(tr('maneiras com (i, v) já calculadas (a recursão não as guarda)', 'ways with (i, v) already computed (the recursion does not keep them)'), vals, {
           rowTitle: 'i', colTitle: 'v',
           write: fi !== undefined && fv >= 0 ? [[fi, fv]] : [],
-          hot: counts.flatMap((row, i) => row.flatMap((count, v) => (count > 1 ? [[i, v]] : []))),
         }),
       };
     },
@@ -588,7 +588,6 @@ function coinRecSteps({ moedas, V }) {
     const frame = run.enter({
       key, label: `${i},${v}`, edge, name: name(i, v), vars: { i, v },
     });
-    if (v >= 0) counts[i][v] += 1;
     if (run.counters.calls === 1) {
       run.add(COIN_REC.head, tr(`Chamada ${name(i, v)}`, `Call ${name(i, v)}`), tr(`De quantas maneiras dá para formar ${V} com as moedas ${moedas.join(', ')}, usando cada uma quantas vezes quiser? Para cada moeda há duas escolhas: não usar (e passar para a próxima) ou usar (e continuar podendo usá-la).`, `In how many ways can ${V} be made with the coins ${moedas.join(', ')}, using each as many times as we like? For each coin there are two choices: not use it (and move to the next) or use it (and still be able to use it again).`), 'neutral', { action: actionPush(name(i, v)) });
     }
@@ -823,14 +822,15 @@ const pricesInput = (preco, opts = {}) => vec(tr('preco', 'price'), preco, opts)
 function rodRecSteps({ precos }) {
   const n = precos.length;
   const preco = [0, ...precos];
-  const counts = new Array(n + 1).fill(0);
+  const vals = new Array(n + 1).fill(null);
   const name = (k) => `cutRod(${tr('preco', 'price')}, ${k})`;
   const run = createRun({
+    record: (frame, value) => { vals[frame.key] = value; },
     caption: tr('Cada nó é uma chamada cutRod(preco, n), com o n dentro; o rótulo da aresta é o primeiro corte i.', 'Each node is a call cutRod(price, n), with n inside; the edge label is the first cut i.'),
     memory: (frame) => ({
       inputs: [pricesInput(preco, { read: frame?.vars?.i !== undefined && frame.vars.i !== null ? [frame.vars.i] : [] })],
-      main: vec(tr('chamadas de cutRod(k)', 'calls of cutRod(k)'), counts, {
-        write: frame?.key !== undefined ? [frame.key] : [], hot: counts.flatMap((count, k) => (count > 1 ? [k] : [])),
+      main: vec(tr('cutRod(k) já calculados (a recursão não os guarda)', 'cutRod(k) already computed (the recursion does not keep them)'), vals, {
+        write: frame?.key !== undefined ? [frame.key] : [],
       }),
     }),
     stats: pureStats,
@@ -840,7 +840,6 @@ function rodRecSteps({ precos }) {
     const frame = run.enter({
       key: k, label: String(k), edge, name: name(k), vars: { n: k },
     });
-    counts[k] += 1;
     if (run.counters.calls === 1) {
       run.add(ROD_REC.head, tr(`Chamada ${name(k)}`, `Call ${name(k)}`), tr(`Uma barra de tamanho ${k} pode ser vendida inteira ou cortada. A recursão testa todos os primeiros cortes i (de 1 a ${k}): vende o pedaço i por preco[i] e resolve o resto, de tamanho ${k} − i, do mesmo jeito.`, `A rod of size ${k} can be sold whole or cut. The recursion tests every first cut i (from 1 to ${k}): it sells the piece i for price[i] and solves the rest, of size ${k} − i, the same way.`), 'neutral', { action: actionPush(name(k)) });
     }
@@ -1086,20 +1085,20 @@ const itemArrays = (itens, start, readIndex = null) => [
 
 function knapRecSteps({ itens, W }) {
   const n = itens.length;
-  const counts = Array.from({ length: n + 1 }, () => new Array(W + 1).fill(0));
+  const vals = Array.from({ length: n + 1 }, () => new Array(W + 1).fill(null));
   const name = (i, w) => `knap(${i}, ${w})`;
   const peso = (i) => itens[i - 1].peso;
   const valor = (i) => itens[i - 1].valor;
   const run = createRun({
+    record: (frame, value) => { vals[frame.vars.i][frame.vars.W] = value; },
     caption: tr('Cada nó é uma chamada knap(i, W), com i, W dentro: o melhor valor com os itens 1..i e capacidade W.', 'Each node is a call knap(i, W), with i, W inside: the best value with items 1..i and capacity W.'),
     memory: (frame) => {
       const fi = frame?.vars?.i;
       return {
         inputs: itemArrays(itens, 1, fi !== undefined && fi >= 1 ? fi - 1 : null),
-        main: mat(tr('chamadas de knap(i, W)', 'calls of knap(i, W)'), counts, {
+        main: mat(tr('knap(i, W) já calculados (a recursão não os guarda)', 'knap(i, W) already computed (the recursion does not keep them)'), vals, {
           rowTitle: 'i', colTitle: 'W',
           write: fi !== undefined ? [[fi, frame.vars.W]] : [],
-          hot: counts.flatMap((row, i) => row.flatMap((count, w) => (count > 1 ? [[i, w]] : []))),
         }),
       };
     },
@@ -1111,7 +1110,6 @@ function knapRecSteps({ itens, W }) {
     const frame = run.enter({
       key, label: `${i},${w}`, edge, name: name(i, w), vars: { i, W: w },
     });
-    counts[i][w] += 1;
     if (run.counters.calls === 1) {
       run.add(KNAP_REC.head, tr(`Chamada ${name(i, w)}`, `Call ${name(i, w)}`), tr(`Qual o maior valor que cabe numa mochila de capacidade ${w}, usando cada item no máximo uma vez? A recursão olha para o último item (i = ${i}) e decide: deixar de fora ou colocar, se couber.`, `What is the largest value that fits in a knapsack of capacity ${w}, using each item at most once? The recursion looks at the last item (i = ${i}) and decides: leave it out or put it in, if it fits.`), 'neutral', { action: actionPush(name(i, w)) });
     }
