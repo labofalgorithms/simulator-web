@@ -449,3 +449,23 @@ Sobre os slides e o código de exemplo:
 - a aula não tem execução linha a linha; o simulador segue o estilo dos módulos de Recursão e de Programação Dinâmica (ver `steps.js`);
 - o slide 20 marca a coluna 1 da linha 2 como "Conflito" ao remover a rainha de (2, 1); a coluna não conflita: a rainha foi colocada ali e removida porque a linha 3 não teve posição segura. O simulador mostra a rainha removida, e não um ✕;
 - no `SubsetSum.java`, o comentário do `return` depois de imprimir diz "se quiser só uma; retire para listar todas", mas o código já lista todas: o `return` só encerra aquele ramo. Para parar na primeira, o método precisaria devolver um booleano, como o `resolver` das N-Rainhas.
+
+### Branch and Bound
+
+Mochila 0/1
+- Limite simples: `Knapsack(i, peso, valor)` do slide 16, com os itens do slide 14 ((2, 40), (3, 50), (4, 65) e W = 5); além da poda por peso (peso > W), o limite otimista soma os valores de todos os itens que faltam e poda o ramo se `limite < melhorValor`. Segue passo a passo a execução dos slides 17 a 148: 13 chamadas, três folhas que estouram o peso e a poda de Knapsack(2, 0, 0) (0 + 65 < 90); melhor valor 90, com os itens 0 e 1. Árvore no formato dos slides (cada nó com o limite embaixo), memória com v, p, W, melhorValor, limite e j, e a pilha
+- Limite pela razão valor/peso (nosso): o "bound melhor" do slide 15, `limite ← valor + (W − peso) × v[i] / p[i]`, com os itens em ordem de v/p, do maior para o menor (a condição para o limite valer); o exemplo da aula cai de 13 para 7 chamadas
+- Comparação das podas (nossa): a mesma mochila pelo backtracking (só a poda por peso), pelo limite simples e pelo limite pela razão, com as chamadas, as podas, o melhor valor e os itens; com os itens do exercício 1 (slide 152) o limite simples ganha, com 10 itens o limite pela razão faz 79 chamadas contra 1.023 do backtracking
+
+Caixeiro viajante
+- Rota de menor custo: o exercício 2 (slides 153 a 155), `busca(r, visitados, custo)` com `limite ← novoCusto + estimativaMinima(c, visitados)`; mapa com a rota atual, o candidato, as distâncias usadas na estimativa e a melhor rota, a matriz de distâncias, a árvore (os clientes podados aparecem sem chamada) e a pilha. Com a matriz da aula, a melhor rota é S → A → C → D → B → S, de custo 80, em 19 chamadas e 3 rotas completas das 24 possíveis
+
+Os dados são separados por simulador: os itens (peso e valor; até 5 itens e 63 chamadas no limite simples, até 8 itens e 63 chamadas no limite pela razão e até 10 itens na comparação) com a capacidade W, e a matriz de distâncias do caixeiro (de 2 a 5 clientes, simétrica, até 90 nós na árvore). Os pseudocódigos seguem os slides, com as palavras-chave em maiúsculas e ← na atribuição.
+
+Sobre os slides:
+
+- nos slides 33, 47 e 88 a execução repete a linha do `procedimento` ao entrar em três das doze chamadas recursivas; nas outras nove vai direto para o primeiro `se`. O simulador segue a maioria: o `procedimento` só aparece na chamada inicial;
+- o slide 15 dá o "bound melhor" `valorAtual + (W − pesoAtual) × (valor/peso do próximo item)` sem dizer que os itens precisam estar em ordem decrescente de valor/peso; sem essa ordem, ele pode ficar abaixo do que o ramo ainda alcança e podar a solução ótima. O simulador ordena os itens antes;
+- o pseudocódigo genérico do slide 12 poda com `limite ≤ melhorValor`, e o da mochila (slide 16) com `limite < melhorValor`; o simulador usa o `<` do slide 16 nas duas mochilas;
+- a tabela do slide 14 numera os itens de 1 a 3, mas o código e a árvore usam 0 a 2; o simulador usa 0 a 2;
+- o slide 155 define a estimativa como a menor distância de c até "qualquer ponto não visitado" mais a menor distância de um ponto não visitado até S; o simulador não conta o próprio c (que daria distância 0) e, quando c é o último cliente, usa só dist[c][S]. A chamada inicial, que o slide não mostra, é `busca(S, { }, 0)`.

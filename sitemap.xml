@@ -349,6 +349,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://labofalgorithms.com/simuladores/backtracking/" />
   </url>
   <url>
+    <loc>https://labofalgorithms.com/simuladores/branch-and-bound/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://labofalgorithms.com/simuladores/branch-and-bound/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://labofalgorithms.com/en/simuladores/branch-and-bound/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://labofalgorithms.com/simuladores/branch-and-bound/" />
+  </url>
+  <url>
+    <loc>https://labofalgorithms.com/en/simuladores/branch-and-bound/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://labofalgorithms.com/simuladores/branch-and-bound/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://labofalgorithms.com/en/simuladores/branch-and-bound/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://labofalgorithms.com/simuladores/branch-and-bound/" />
+  </url>
+  <url>
     <loc>https://labofalgorithms.com/simuladores/recursao/</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://labofalgorithms.com/simuladores/recursao/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://labofalgorithms.com/en/simuladores/recursao/" />

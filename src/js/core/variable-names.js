@@ -56,6 +56,9 @@ export const variableNames = {
   v: 'v', V: 'V', w: 'w', W: 'W', tabela: 'table', sem: 'without', com: 'with', incluir: 'include', excluir: 'exclude', cand: 'cand', preco: 'price', peso: 'weight',
   // backtracking
   estado: 'state', col: 'col', l: 'l', T: 'T', N: 'N', Nmax: 'Nmax',
+  // branch and bound
+  melhorValor: 'bestValue', limite: 'bound', custo: 'cost', novoCusto: 'newCost', custoTotal: 'totalCost', melhorCusto: 'bestCost', visitados: 'visited', 'versão': 'version',
+  'podas por peso': 'weight prunings', 'podas por limite': 'bound prunings', 'sem itens (i == n)': 'out of items (i == n)', 'rotas completas': 'complete routes',
   // ordenação parcial e mista (os nomes dos slides são os mesmos nos dois idiomas)
   minIndex: 'minIndex', key: 'key', expelled: 'expelled', smallest: 'smallest', left: 'left', right: 'right', heapSize: 'heapSize', low: 'low', high: 'high', pi: 'pi', pivot: 'pivot',
   lo: 'lo', hi: 'hi', mid: 'mid', depthLimit: 'depthLimit', pivotIndex: 'pivotIndex', CUTOFF: 'CUTOFF', 'deslocamentos': 'shifts', 'movimentações': 'moves',

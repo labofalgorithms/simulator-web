@@ -132,6 +132,12 @@ modules/
 │   ├── pseudocode.js
 │   ├── steps.js
 │   └── views.js
+├── branch-and-bound/
+│   ├── algorithms.js
+│   ├── branch-and-bound-module.js
+│   ├── pseudocode.js
+│   ├── steps.js
+│   └── views.js
 └── shared/
     ├── debug-trace.js
     ├── sort-steps.js
@@ -192,7 +198,8 @@ modules/
 - `mixed-sort-simulator.js`: conecta `SimulatorApp` ao `mixedSortModule`;
 - `greedy-simulator.js`: conecta `SimulatorApp` ao `greedyModule`;
 - `dynamic-programming-simulator.js`: conecta `SimulatorApp` ao `dynamicProgrammingModule`;
-- `backtracking-simulator.js`: conecta `SimulatorApp` ao `backtrackingModule`.
+- `backtracking-simulator.js`: conecta `SimulatorApp` ao `backtrackingModule`;
+- `branch-and-bound-simulator.js`: conecta `SimulatorApp` ao `branchAndBoundModule`.
 
 ## Idiomas
 
@@ -200,7 +207,7 @@ O JavaScript e as páginas existem em português e em inglês com o mesmo códig
 
 ## Catálogo da home
 
-`index.html` organiza os módulos em duas abas, `#estruturas` e `#algoritmos`, e cada aba em grupos (dois de `ED` e dois de `ALG`, por assunto; a numeração `ED · 01` a `ED · 17` segue pelos dois grupos de ED, e `ALG · 01` a `ALG · 17` pelos dois de ALG). `pages/home-catalog.js` liga as abas e a busca:
+`index.html` organiza os módulos em duas abas, `#estruturas` e `#algoritmos`, e cada aba em grupos (dois de `ED` e dois de `ALG`, por assunto; a numeração `ED · 01` a `ED · 17` segue pelos dois grupos de ED, e `ALG · 01` a `ALG · 18` pelos dois de ALG). `pages/home-catalog.js` liga as abas e a busca:
 
 - o HTML já traz a aba Estruturas de Dados aberta e o script só troca o estado. A aba escolhida fica no `localStorage` (`loa-home-tab`), e um hash `#estruturas` ou `#algoritmos` na URL tem prioridade, então o breadcrumb dos simuladores continua levando à aba certa;
 - os números das abas e dos grupos são contados a partir dos cards `.module-card.available`, sem precisar atualizar à mão;
@@ -622,6 +629,20 @@ Aula 12 de Algoritmos 2 (ALG · 17, no grupo "Técnicas de projeto de algoritmos
 A aula não tem execução linha a linha; os passos seguem o estilo de Recursão e Programação Dinâmica (a chamada aparece na linha que a faz; a volta de uma chamada aparece na linha seguinte de quem chamou; sem passo de saída dos laços; em `seguro`, um passo por laço inteiro). Todos começam com a chamada inicial e terminam com a pilha vazia.
 
 **Conferência** (script descartável, fora do repositório). A primeira solução com N = 4 coloca e remove as rainhas na ordem dos slides 12 a 27 (`+00 +12 -12 +13 +21 -21 -13 -00 +01 +13 +20 +32`), e o labirinto do slide 2 tem 2 caminhos. Em português e em inglês, comparados com referências independentes: 262 labirintos (os caminhos, na ordem da busca e contra uma enumeração por pilha, e o número de chamadas), as N-Rainhas de 1 a 5 contra todas as permutações (soluções na ordem lexicográfica, nenhuma rainha atacando outra em nenhum passo), a primeira solução de 1 a 7 (as colocações e remoções e o número de chamadas de `seguro`), a contagem de 1 a 10 (1, 0, 0, 2, 10, 4, 40, 92, 352, 724) e 1.514 execuções do Subset-Sum, nas duas versões, contra todos os subconjuntos (as soluções, as chamadas e o número de nós da árvore). Em cada passo a linha existe e não está em branco, nenhum texto tem `undefined` ou `NaN` e os dados sorteados passam pela validação.
+
+## Módulo de Branch and Bound
+
+Aula 13 de Algoritmos 2 (ALG · 18, no grupo "Técnicas de projeto de algoritmos"). Quatro simuladores, em dois grupos: **Mochila 0/1** (`mochila`, o pseudocódigo do slide 16 com o limite simples, a soma dos valores restantes; `mochila-razao`, nosso, com o "bound melhor" do slide 15, `valor + (W − peso) · v[i]/p[i]`, e os itens em ordem de v/p; `mochila-comparacao`, nossa, o backtracking sem limite contra os dois limites, como no slide 149) e **Caixeiro viajante** (`caixeiro`, o exercício 2 dos slides 153 a 155, com a estimativa mínima descrita no slide 155). Usa `codeScroll`.
+
+**Arquivos.** `pseudocode.js` tem os pseudocódigos e os índices das linhas; `steps.js`, os construtores de passos e as referências exportadas (`knapSearch`, `orderItems`, `compareRows`, `tspSearch`, `minimumEstimate`, `pointNames`), usadas também nos limites; `algorithms.js`, o menu, os limites (`LIMITS`), os exemplos da aula (`LESSON`) e os dados padrão; `views.js`, a árvore de busca, a tabela da comparação, o mapa do caixeiro e a matriz de distâncias; `branch-and-bound-module.js`, o editor, os exemplos numerados, a validação (`dataError`) e a montagem da cena.
+
+**Dados.** Um objeto com uma chave por id: `{ itens: [{ peso, valor }], W }` nas três mochilas (digitados como `2 40; 3 50; 4 65`, com W ao vivo no painel de parâmetros) e `{ dist }` no caixeiro (a matriz, digitada com as linhas separadas por `/`; a linha 0 é o depósito S e as outras os clientes A, B, C...; simétrica, com 0 na diagonal). Os limites contam chamadas (até 63 nas duas mochilas com árvore) e nós da árvore do caixeiro (até 90, chamadas mais clientes podados); a comparação aceita até 10 itens, porque não desenha árvore.
+
+**Execução.** As buscas usam o rastreador de `shared/call-stack-trace.js` (pilha desenhada por `renderCallStack` e `renderAction`, de `recursion/views.js`) dentro de `createRun`, que monta a árvore com a posição calculada no fim, como nos módulos de Programação Dinâmica e Backtracking. Cada nó guarda embaixo o limite (`≤` na mochila, `≥` no caixeiro), e o nó da melhor solução até agora fica verde; inválidos (peso > W) em vermelho, podados pelo limite em violeta. No caixeiro a poda acontece antes da chamada, então o cliente podado entra na árvore sem quadro na pilha. `visitados` é um só conjunto: todos os quadros mostram o conjunto atual. A memória da mochila e o quadro de contas (`calc`) vêm de `dynamic-programming/views.js`. A comparação é uma lista de passos, um por versão. O CSS usa o prefixo `bb-`.
+
+A mochila segue a execução linha a linha dos slides 17 a 148 (o PROCEDIMENTO só no primeiro passo; a chamada na linha que a faz; um passo por teste do PARA, inclusive o que sai do laço, e um por soma; a volta de uma chamada na linha seguinte de quem chamou; o FIM PROCEDIMENTO é um passo). A mochila pela razão segue o mesmo estilo; o caixeiro, que não tem execução nos slides, segue o do Backtracking (sem passo de saída do laço).
+
+**Conferência** (script descartável, fora do repositório). As linhas destacadas dos slides 17 a 148, lidas pela faixa amarela, são exatamente as 104 linhas da execução com os itens (2, 40), (3, 50), (4, 65) e W = 5 (sem os três slides que repetem o PROCEDIMENTO), com melhorValor indo a 40 e a 90 e a única poda por limite em Knapsack(2, 0, 0). Em português e em inglês, 1.500 mochilas sorteadas (1 a 10 itens) nas três versões contra todos os subconjuntos (o melhor valor e os itens), as chamadas dos passos contra `knapSearch` e os nós da árvore, e 600 caixeiros (2 a 5 clientes) contra todas as permutações (o melhor custo e a rota). Em cada passo a linha existe e não está em branco, nenhum texto tem `undefined` ou `NaN`, o inglês não tem acentos, e os exemplos e os dados sorteados passam pela validação.
 
 ## Módulo de Filas
 
