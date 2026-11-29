@@ -79,7 +79,9 @@ simulator-web/
 │   │   └── index.html
 │   ├── algoritmos-gulosos/
 │   │   └── index.html
-│   └── programacao-dinamica/
+│   ├── programacao-dinamica/
+│   │   └── index.html
+│   └── backtracking/
 │       └── index.html
 ├── src/
 │   ├── css/
@@ -121,6 +123,7 @@ simulator-web/
 │       │   ├── mixed-sort/
 │       │   ├── greedy/
 │       │   ├── dynamic-programming/
+│       │   ├── backtracking/
 │       │   └── shared/
 │       └── pages/
 ├── docs/                  (arquitetura, catálogo, guia de desenvolvimento e capturas de tela)

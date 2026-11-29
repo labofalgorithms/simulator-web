@@ -126,6 +126,12 @@ modules/
 │   ├── pseudocode.js
 │   ├── steps.js
 │   └── views.js
+├── backtracking/
+│   ├── algorithms.js
+│   ├── backtracking-module.js
+│   ├── pseudocode.js
+│   ├── steps.js
+│   └── views.js
 └── shared/
     ├── debug-trace.js
     ├── sort-steps.js
@@ -185,7 +191,8 @@ modules/
 - `partial-sort-simulator.js`: conecta `SimulatorApp` ao `partialSortModule`;
 - `mixed-sort-simulator.js`: conecta `SimulatorApp` ao `mixedSortModule`;
 - `greedy-simulator.js`: conecta `SimulatorApp` ao `greedyModule`;
-- `dynamic-programming-simulator.js`: conecta `SimulatorApp` ao `dynamicProgrammingModule`.
+- `dynamic-programming-simulator.js`: conecta `SimulatorApp` ao `dynamicProgrammingModule`;
+- `backtracking-simulator.js`: conecta `SimulatorApp` ao `backtrackingModule`.
 
 ## Idiomas
 
@@ -193,7 +200,7 @@ O JavaScript e as páginas existem em português e em inglês com o mesmo códig
 
 ## Catálogo da home
 
-`index.html` organiza os módulos em duas abas, `#estruturas` e `#algoritmos`, e cada aba em grupos (dois de `ED` e dois de `ALG`, por assunto; a numeração `ED · 01` a `ED · 17` segue pelos dois grupos de ED, e `ALG · 01` a `ALG · 16` pelos dois de ALG). `pages/home-catalog.js` liga as abas e a busca:
+`index.html` organiza os módulos em duas abas, `#estruturas` e `#algoritmos`, e cada aba em grupos (dois de `ED` e dois de `ALG`, por assunto; a numeração `ED · 01` a `ED · 17` segue pelos dois grupos de ED, e `ALG · 01` a `ALG · 17` pelos dois de ALG). `pages/home-catalog.js` liga as abas e a busca:
 
 - o HTML já traz a aba Estruturas de Dados aberta e o script só troca o estado. A aba escolhida fica no `localStorage` (`loa-home-tab`), e um hash `#estruturas` ou `#algoritmos` na URL tem prioridade, então o breadcrumb dos simuladores continua levando à aba certa;
 - os números das abas e dos grupos são contados a partir dos cards `.module-card.available`, sem precisar atualizar à mão;
@@ -601,6 +608,20 @@ Aulas 06 e 07 de Algoritmos 2 (ALG · 16, no grupo "Técnicas de projeto de algo
 As execuções seguem o estilo de cada execução dos slides; os simuladores sem execução nos slides seguem o estilo do mesmo problema (o comentário no topo de `steps.js` lista as regras). Todos começam com o passo da chamada inicial, e as versões recursivas terminam com um passo fora do pseudocódigo (linha `-1`), com a pilha vazia.
 
 **Conferência** (script descartável, fora do repositório). As linhas executadas são as dos slides em todas as execuções passo a passo: `fib_memo(3)` (slides 15 a 36), `fib_bottom(3)` (41 a 48), `caminhos(1, 1)` (59 a 66), `caminhosDP(2, 2)` (69 a 83, mais as duas saídas de laço que os slides pulam), `maneiras_rec` com {1, 2} e V = 3 (92 a 102, onde os slides param), `maneiras_bottomup` (109 a 126), `cutRodDP` com n = 4 (17 a 51) e `knapDP` com W = 4 (29 a 123). A árvore de `knap(3, 4)` é a do slide 21 do arquivo da mochila. Em 1.254 entradas sorteadas (todos os n e todas as grades válidas, 400 trocos, 300 barras e 450 mochilas), o resultado bate com referências independentes (Fibonacci iterativo, triângulo de Pascal, enumeração das combinações de moedas, todas as composições da barra e todos os subconjuntos de itens), o número de chamadas das versões puras bate com as fórmulas (2 · F(n + 1) − 1, 2 · C(m + n, n) − 1, 2ⁿ) e com as contagens, nenhuma versão top-down expande o mesmo subproblema duas vezes, e em cada passo a linha existe, as marcas da tabela estão dentro dela e nenhum texto tem `undefined` ou `NaN`, em português e em inglês.
+
+## Módulo de Backtracking
+
+Aula 12 de Algoritmos 2 (ALG · 17, no grupo "Técnicas de projeto de algoritmos"). Seis simuladores, em três grupos: **A ideia do backtracking** (`labirinto`, o pseudocódigo genérico do slide 7 aplicado ao labirinto do slide 2), **N-Rainhas** (`rainhas`, todas as soluções, slide 28; `rainhas-primeira`, o `resolver`/`seguro` do código de exemplo, que para na primeira solução; `rainhas-contagem`, a contagem do exercício) e **Subset-Sum** (`subset-sum`, slide 37; `subset-sum-podas`, nosso, com ordem decrescente e a poda `soma + resto[i] < T`). Usa `codeScroll`.
+
+**Arquivos.** `pseudocode.js` tem os pseudocódigos e os índices das linhas; `steps.js`, os construtores de passos e as referências exportadas (`mazeSearch`, `parseMaze`, `queensAll`, `queensFirst`, `countRows`, `subsetSearch`, `attackers`), usadas também nos limites; `algorithms.js`, o menu, os limites (`LIMITS`), os exemplos da aula (`LESSON`) e os dados padrão; `views.js`, o tabuleiro, o labirinto, a árvore de busca e a tabela da contagem; `backtracking-module.js`, o editor, os exemplos numerados, a validação (`dataError`) e a montagem da cena.
+
+**Dados.** Um objeto com uma chave por id: `{ linhas }` (o labirinto, linhas de texto com `I`, `F`, `#` e `.`, digitadas separadas por `/`), `{ N }` (N-Rainhas e contagem) e `{ pesos, T, nomes? }` (Subset-Sum; `nomes` são os itens dos aventureiros do slide 32 e só ficam enquanto os pesos não mudam). `T` muda ao vivo no painel de parâmetros. Os limites contam chamadas (labirinto até 80, Subset-Sum até 90, para a árvore caber) e chamadas de `seguro` (primeira solução, até 200, o que deixa N de 1 a 7 menos o 8); todas as soluções vão até N = 5 e a contagem até N = 10.
+
+**Execução.** As versões recursivas usam o rastreador de `shared/call-stack-trace.js` (pilha desenhada por `renderCallStack` e `renderAction`, de `recursion/views.js`) dentro de `createRun`, que monta também a árvore de busca, com a posição dos nós calculada no fim, como no módulo de Programação Dinâmica. Nas N-Rainhas cada nó é uma chamada com uma casa por coluna (✕ conflito, ♛ colocada, removida, da solução), e a aresta sai da coluna escolhida; no Subset-Sum o nó mostra a soma, à esquerda pega o item (+peso) e à direita não pega (+0), e os nós podados ficam vermelhos. O labirinto não desenha árvore nem pilha: o caminho atual (uma chamada por casa) aparece em fichas embaixo do labirinto. A memória e o quadro de contas (`calc`) vêm de `dynamic-programming/views.js`. A contagem é uma lista de passos, um por N. O CSS usa o prefixo `bk-`.
+
+A aula não tem execução linha a linha; os passos seguem o estilo de Recursão e Programação Dinâmica (a chamada aparece na linha que a faz; a volta de uma chamada aparece na linha seguinte de quem chamou; sem passo de saída dos laços; em `seguro`, um passo por laço inteiro). Todos começam com a chamada inicial e terminam com a pilha vazia.
+
+**Conferência** (script descartável, fora do repositório). A primeira solução com N = 4 coloca e remove as rainhas na ordem dos slides 12 a 27 (`+00 +12 -12 +13 +21 -21 -13 -00 +01 +13 +20 +32`), e o labirinto do slide 2 tem 2 caminhos. Em português e em inglês, comparados com referências independentes: 262 labirintos (os caminhos, na ordem da busca e contra uma enumeração por pilha, e o número de chamadas), as N-Rainhas de 1 a 5 contra todas as permutações (soluções na ordem lexicográfica, nenhuma rainha atacando outra em nenhum passo), a primeira solução de 1 a 7 (as colocações e remoções e o número de chamadas de `seguro`), a contagem de 1 a 10 (1, 0, 0, 2, 10, 4, 40, 92, 352, 724) e 1.514 execuções do Subset-Sum, nas duas versões, contra todos os subconjuntos (as soluções, as chamadas e o número de nós da árvore). Em cada passo a linha existe e não está em branco, nenhum texto tem `undefined` ou `NaN` e os dados sorteados passam pela validação.
 
 ## Módulo de Filas
 

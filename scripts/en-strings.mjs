@@ -56,6 +56,7 @@ export const rules = [
 export const simulators = {
   'algoritmos-gulosos': { name: 'Greedy Algorithms', about: 'greedy algorithms (coin change, activity selection and the knapsack)' },
   'alocacao-dinamica': { name: 'Dynamic Allocation', about: 'dynamic memory allocation, references and nodes' },
+  'backtracking': { name: 'Backtracking', about: 'backtracking (the maze, N-Queens and Subset-Sum)' },
   'arvore-avl': { name: 'AVL Tree', about: 'AVL trees: balance factor, rotations, insertion and removal' },
   'arvore-b': { name: 'B-Tree', about: 'B-trees: properties, search, insertion with node splits and removal' },
   'arvore-binaria-busca': { name: 'Binary Search Tree', about: 'binary search trees' },
@@ -214,6 +215,9 @@ export const home = {
   'Programação Dinâmica': 'Dynamic Programming',
   'Fibonacci, caminhos em uma grade, troco com moedas, corte de hastes e mochila 0/1: a recursão pura com a árvore de chamadas, o top-down (memoization) e o bottom-up (tabulação), passo a passo.': 'Fibonacci, grid paths, coin change, rod cutting and the 0/1 knapsack: plain recursion with the call tree, top-down (memoization) and bottom-up (tabulation), step by step.',
   'Abrir simuladores de Programação Dinâmica': 'Open the Dynamic Programming simulators',
+  'Backtracking': 'Backtracking',
+  'O labirinto com o pseudocódigo genérico, as N-Rainhas (todas as soluções, a primeira solução e a contagem) e o Subset-Sum: tentar, checar, avançar e voltar, com a árvore de busca e as podas.': 'The maze with the generic pseudocode, N-Queens (all solutions, the first solution and the count) and Subset-Sum: try, check, advance and go back, with the search tree and pruning.',
+  'Abrir simuladores de Backtracking': 'Open the Backtracking simulators',
   'Nenhum módulo encontrado': 'No modules found',
   'sobre': 'about',
   'Feito em sala de aula, aberto para todos.': 'Made in the classroom, open to everyone.',
@@ -274,6 +278,7 @@ export const keywords = {
   'mista hibrida hibrido hybrid introsort quicksort mergesort insertion cutoff mediana de tres profundidade heapsort ordenar ordenacao': 'hybrid mixed introsort quicksort mergesort insertion cutoff median of three depth limit heapsort sort sorting',
   'guloso gulosos greedy escolha gulosa troco moedas coin change selecao de atividades agenda intervalos mochila fracionaria knapsack razao valor peso otimo programacao dinamica': 'greedy algorithm greedy choice coin change coins making change activity selection scheduling intervals fractional knapsack value weight ratio optimal dynamic programming',
   'programacao dinamica pd dynamic programming dp memoization memorizacao top down bottom up tabulacao subproblemas sobrepostos subestrutura otima fibonacci caminhos grade troco moedas formas corte de hastes barra mochila 0/1 knapsack arvore de chamadas': 'dynamic programming dp memoization top down bottom up tabulation overlapping subproblems optimal substructure fibonacci grid paths unique paths coin change ways rod cutting 0/1 knapsack call tree',
+  'backtracking retrocesso voltar atras busca em profundidade dfs labirinto n rainhas oito rainhas tabuleiro xadrez subset sum soma de subconjuntos subconjunto poda arvore de busca forca bruta combinatoria': 'backtracking go back depth first search dfs maze n queens eight queens chessboard board subset sum subsets pruning search tree brute force combinatorics',
   'recursao recursividade recursivo recursiva pilha de chamadas caso base soma fatorial vetor maior string inverter stack overflow estouro iterativo laco': 'recursion recursive call stack base case sum factorial array largest string reverse stack overflow iterative loop',
   'busca buscas buscar pesquisa sequencial linear binaria binario dividir conquistar iterativa recursiva logaritmo complexidade vetor ordenado': 'search searching find sequential linear binary divide conquer iterative recursive logarithm complexity array sorted',
 };

@@ -427,3 +427,25 @@ Sobre os slides e o código de exemplo:
 - o slide 102 diz que faltam "+ 12 vezes de chamadas" depois de `maneiras_rec(moedas, 1, 1)`; a execução inteira tem 15 chamadas, ou seja, 12 depois das 3 primeiras;
 - o slide 123 do arquivo da mochila escreve `tabelal[4][4] = 5`; a resposta é `tabela[3][4] = 5` (n = 3 itens);
 - o slide 17 do Fibonacci escreve `fib_nemo(3, tabela)` no balão da chamada inicial.
+
+### Backtracking
+
+A ideia do backtracking
+- Labirinto: o pseudocódigo genérico do slide 7 (`BACKTRACK(estado)`) com o robô do slide 2: o estado é a casa e o caminho percorrido, as escolhas são as quatro direções (→, ↓, ←, ↑) e uma escolha é válida se a casa é livre e não está no caminho; aplicar é andar e desfazer é voltar. Mostra os becos sem saída e continua depois da primeira saída (o labirinto da aula tem 2 caminhos)
+
+N-Rainhas
+- Todas as soluções: `RAINHAS(linha)` do slide 28, com o tabuleiro (as rainhas que atacam e as casas entre elas), a árvore de busca no formato dos slides 12 a 27 (uma casa por coluna, ✕ nos conflitos) e a pilha
+- Primeira solução: o `resolver(linha)` e o `seguro(l, c)` do código de exemplo (`NRainhas.java`) em pseudocódigo, com um passo por laço de `seguro` e as casas que ele varre; para N = 4, as rainhas entram e saem na ordem dos slides 12 a 27
+- Contagem das soluções: o exercício (contar todas as soluções, N = 8), de N = 1 até o N escolhido (até 10), com as chamadas, os testes de SEGURO, N! e Nᴺ (a força bruta) e a primeira solução de cada N
+
+Subset-Sum
+- Subset-Sum: `subsetSum(i, soma)` do slide 37, com os itens dos aventureiros (slides 31 e 32), a árvore pega/não pega e a poda `soma > T`; com os pesos {3, 4, 5, 7, 12} e T = 12 são 49 chamadas e as soluções {3, 4, 5}, {5, 7} e {12}
+- Mais podas e ordem de exploração (nosso): as perguntas 5 e 6 do slide 6 na mesma busca, com os itens em ordem decrescente e a poda `soma + resto[i] < T`; o exemplo da aula cai para 17 chamadas, e os 10 itens do exercício cabem, com um T possível (60) e um impossível (65)
+
+Os dados são separados por simulador: o labirinto (2 a 7 linhas e colunas, até 80 chamadas), o N (até 5 em todas as soluções, até 7 na primeira solução, com até 200 chamadas de `seguro`, e até 10 na contagem) e os pesos (até 6, de 1 a 30, na versão da aula, e até 10, de 1 a 50, com mais podas; até 90 chamadas) com o alvo T. Os pseudocódigos seguem os slides, com as palavras-chave em maiúsculas e ← na atribuição.
+
+Sobre os slides e o código de exemplo:
+
+- a aula não tem execução linha a linha; o simulador segue o estilo dos módulos de Recursão e de Programação Dinâmica (ver `steps.js`);
+- o slide 20 marca a coluna 1 da linha 2 como "Conflito" ao remover a rainha de (2, 1); a coluna não conflita: a rainha foi colocada ali e removida porque a linha 3 não teve posição segura. O simulador mostra a rainha removida, e não um ✕;
+- no `SubsetSum.java`, o comentário do `return` depois de imprimir diz "se quiser só uma; retire para listar todas", mas o código já lista todas: o `return` só encerra aquele ramo. Para parar na primeira, o método precisaria devolver um booleano, como o `resolver` das N-Rainhas.
