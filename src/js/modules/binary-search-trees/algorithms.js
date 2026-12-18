@@ -6,6 +6,31 @@ import { tr } from '../../core/i18n.js';
 // A árvore com erro da aula (slide "Encontre o erro nesta ABB"): 45 foi colocado à esquerda de 40.
 export const BROKEN_VALUES = [40, 20, 60, 10, 45, 50, 70];
 
+const INSERT_CODE = [
+  tr('PROCEDIMENTO INSERIR(valor)', 'PROCEDURE INSERT(value)'),
+  tr('  novo ← CRIAR_NÓ(valor)', '  newNode ← CREATE_NODE(value)'),
+  tr('  SE raiz = NULO ENTÃO', '  IF root = NULL THEN'),
+  tr('    raiz ← novo', '    root ← newNode'),
+  tr('    RETORNE', '    RETURN'),
+  tr('  FIM_SE', '  END_IF'),
+  tr('  atual ← raiz', '  current ← root'),
+  tr('  pai ← NULO', '  parent ← NULL'),
+  tr('  ENQUANTO atual ≠ NULO FAÇA', '  WHILE current ≠ NULL DO'),
+  tr('    pai ← atual', '    parent ← current'),
+  tr('    SE valor < atual.valor ENTÃO', '    IF value < current.value THEN'),
+  tr('      atual ← atual.esquerda', '      current ← current.left'),
+  tr('    SENÃO', '    ELSE'),
+  tr('      atual ← atual.direita', '      current ← current.right'),
+  tr('    FIM_SE', '    END_IF'),
+  tr('  FIM_ENQUANTO', '  END_WHILE'),
+  tr('  SE valor < pai.valor ENTÃO', '  IF value < parent.value THEN'),
+  tr('    pai.esquerda ← novo', '    parent.left ← newNode'),
+  tr('  SENÃO', '  ELSE'),
+  tr('    pai.direita ← novo', '    parent.right ← newNode'),
+  tr('  FIM_SE', '  END_IF'),
+  tr('FIM_PROCEDIMENTO', 'END_PROCEDURE'),
+];
+
 export const algorithms = [
   {
     id: 'node', title: tr('Nó da árvore: criar e ligar', 'Tree node: create and link'), menuLabel: tr('Nó da árvore', 'Tree node'), group: tr('Fundamentos', 'Fundamentals'), number: '01',
@@ -69,28 +94,7 @@ export const algorithms = [
     interaction: tr('Escolha o valor, ou clique em um nó para repetir o valor dele e ver o duplicado ir para a direita. O nó só entra na árvore quando pai.esquerda ou pai.direita é atribuído.', 'Choose the value, or click a node to repeat its value and see the duplicate go to the right. The node only joins the tree when parent.left or parent.right is assigned.'),
     complexity: { time: 'O(h)', space: 'O(1)', note: tr('Um nó por nível é visitado: O(log n) numa árvore equilibrada e O(n) no pior caso, com valores em ordem.', 'One node per level is visited: O(log n) in a balanced tree and O(n) in the worst case, with values in order.') },
     pseudocode: [
-      tr('PROCEDIMENTO INSERIR(valor)', 'PROCEDURE INSERT(value)'),
-      tr('  novo ← CRIAR_NÓ(valor)', '  newNode ← CREATE_NODE(value)'),
-      tr('  SE raiz = NULO ENTÃO', '  IF root = NULL THEN'),
-      tr('    raiz ← novo', '    root ← newNode'),
-      tr('    RETORNE', '    RETURN'),
-      tr('  FIM_SE', '  END_IF'),
-      tr('  atual ← raiz', '  current ← root'),
-      tr('  pai ← NULO', '  parent ← NULL'),
-      tr('  ENQUANTO atual ≠ NULO FAÇA', '  WHILE current ≠ NULL DO'),
-      tr('    pai ← atual', '    parent ← current'),
-      tr('    SE valor < atual.valor ENTÃO', '    IF value < current.value THEN'),
-      tr('      atual ← atual.esquerda', '      current ← current.left'),
-      tr('    SENÃO', '    ELSE'),
-      tr('      atual ← atual.direita', '      current ← current.right'),
-      tr('    FIM_SE', '    END_IF'),
-      tr('  FIM_ENQUANTO', '  END_WHILE'),
-      tr('  SE valor < pai.valor ENTÃO', '  IF value < parent.value THEN'),
-      tr('    pai.esquerda ← novo', '    parent.left ← newNode'),
-      tr('  SENÃO', '  ELSE'),
-      tr('    pai.direita ← novo', '    parent.right ← newNode'),
-      tr('  FIM_SE', '  END_IF'),
-      tr('FIM_PROCEDIMENTO', 'END_PROCEDURE'),
+      ...INSERT_CODE,
     ],
   },
   {
@@ -102,6 +106,8 @@ export const algorithms = [
       tr('PARA CADA valor NA SEQUÊNCIA DE ENTRADA FAÇA', 'FOR EACH value IN THE INPUT SEQUENCE DO'),
       tr('  INSERIR(valor)', '  INSERT(value)'),
       tr('FIM_PARA', 'END_FOR'),
+      '',
+      ...INSERT_CODE,
     ],
   },
   {
@@ -232,27 +238,27 @@ function nodeSteps(valores) {
 
   step(11, tr('Chamando CRIAR_NÓ(valor1)', 'Calling CREATE_NODE(value1)'), tr(`raiz ← CRIAR_NÓ(${fmt(v1)}) chama o construtor da classe No. Ainda não existe nenhum nó.`, `root ← CREATE_NODE(${fmt(v1)}) calls the constructor of the Node class. There is no node yet.`));
   const a = t.create(v1, null, { pending: true });
-  step(5, tr('Gravando o valor', 'Writing the value'), tr(`esta.valor ← valor: o nó nasce guardando ${fmt(v1)}. Os campos esquerda e direita ainda não foram atribuídos.`, `this.value ← value: the node is born holding ${fmt(v1)}. The left and right fields have not been assigned yet.`), 'reading', { changedIndices: [a] });
+  step(5, tr('Gravando o valor', 'Writing the value'), tr(`esta.valor ← valor: o nó nasce guardando ${fmt(v1)}. Os campos esquerda e direita ainda não foram atribuídos.`, `this.value ← value: the node is born holding ${fmt(v1)}. The left and right fields have not been assigned yet.`), 'reading', { changedIndices: [a], activeIndices: [a] });
   t.setChild(a, 'left', null);
-  step(6, tr('Esquerda começa nula', 'Left starts null'), tr('esta.esquerda ← NULO: ainda não há filho esquerdo, então a referência é nula (NULO significa ausência de referência).', 'this.left ← NULL: there is no left child yet, so the reference is null (NULL means the absence of a reference).'), 'update', { changedIndices: [a] });
+  step(6, tr('Esquerda começa nula', 'Left starts null'), tr('esta.esquerda ← NULO: ainda não há filho esquerdo, então a referência é nula (NULO significa ausência de referência).', 'this.left ← NULL: there is no left child yet, so the reference is null (NULL means the absence of a reference).'), 'update', { changedIndices: [a], activeIndices: [a] });
   t.setChild(a, 'right', null);
-  step(7, tr('Direita começa nula', 'Right starts null'), tr('esta.direita ← NULO: o mesmo vale para o filho direito. O nó está pronto, mas continua isolado.', 'this.right ← NULL: the same goes for the right child. The node is ready, but it is still isolated.'), 'update', { changedIndices: [a] });
+  step(7, tr('Direita começa nula', 'Right starts null'), tr('esta.direita ← NULO: o mesmo vale para o filho direito. O nó está pronto, mas continua isolado.', 'this.right ← NULL: the same goes for the right child. The node is ready, but it is still isolated.'), 'update', { changedIndices: [a], activeIndices: [a] });
   t.set('raiz', a);
-  step(11, tr('Guardando a referência em raiz', 'Storing the reference in root'), tr(`O construtor devolve o nó e raiz passa a apontar para ele. Agora a árvore tem um nó: ${fmt(v1)}.`, `The constructor returns the node and root now points to it. Now the tree has one node: ${fmt(v1)}.`), 'update', { changedIndices: [a] });
+  step(11, tr('Guardando a referência em raiz', 'Storing the reference in root'), tr(`O construtor devolve o nó e raiz passa a apontar para ele. Agora a árvore tem um nó: ${fmt(v1)}.`, `The constructor returns the node and root now points to it. Now the tree has one node: ${fmt(v1)}.`), 'update', { changedIndices: [a], activeIndices: [a] });
 
   const b = t.create(v2, 'novo');
-  step(12, tr('Criando outro nó', 'Creating another node'), tr(`novo ← CRIAR_NÓ(${fmt(v2)}) executa o mesmo construtor. O nó ${fmt(v2)} nasce isolado, com esquerda e direita nulas: criar o nó não o coloca na árvore.`, `newNode ← CREATE_NODE(${fmt(v2)}) runs the same constructor. Node ${fmt(v2)} is born isolated, with left and right null: creating the node does not put it in the tree.`), 'reading', { changedIndices: [b] });
+  step(12, tr('Criando outro nó', 'Creating another node'), tr(`novo ← CRIAR_NÓ(${fmt(v2)}) executa o mesmo construtor. O nó ${fmt(v2)} nasce isolado, com esquerda e direita nulas: criar o nó não o coloca na árvore.`, `newNode ← CREATE_NODE(${fmt(v2)}) runs the same constructor. Node ${fmt(v2)} is born isolated, with left and right null: creating the node does not put it in the tree.`), 'reading', { changedIndices: [b], activeIndices: [b] });
   t.setChild(a, 'left', b);
   step(13, tr('Ligando à esquerda', 'Linking to the left'), tr(`raiz.esquerda ← novo: só agora o nó ${fmt(v2)} faz parte da árvore, como filho esquerdo de ${fmt(v1)}.`, `root.left ← newNode: only now does node ${fmt(v2)} become part of the tree, as the left child of ${fmt(v1)}.`), 'update', { changedIndices: [a], activeIndices: [b] });
 
   const c = t.create(v3, 'novo');
-  step(14, tr('Criando o terceiro nó', 'Creating the third node'), tr(`novo ← CRIAR_NÓ(${fmt(v3)}): outro nó isolado. A variável novo deixa de apontar para ${fmt(v2)}, mas ${fmt(v2)} continua na árvore, ligado por raiz.esquerda.`, `newNode ← CREATE_NODE(${fmt(v3)}): another isolated node. The variable newNode stops pointing to ${fmt(v2)}, but ${fmt(v2)} stays in the tree, linked by root.left.`), 'reading', { changedIndices: [c] });
+  step(14, tr('Criando o terceiro nó', 'Creating the third node'), tr(`novo ← CRIAR_NÓ(${fmt(v3)}): outro nó isolado. A variável novo deixa de apontar para ${fmt(v2)}, mas ${fmt(v2)} continua na árvore, ligado por raiz.esquerda.`, `newNode ← CREATE_NODE(${fmt(v3)}): another isolated node. The variable newNode stops pointing to ${fmt(v2)}, but ${fmt(v2)} stays in the tree, linked by root.left.`), 'reading', { changedIndices: [c], activeIndices: [c] });
   t.setChild(a, 'right', c);
   const isBst = v2 < v1 && v3 >= v1;
   step(15, tr('Árvore montada', 'Tree built'), tr(`raiz.direita ← novo: ${fmt(v3)} é o filho direito. Ligar nós é só atribuir referências, então qualquer valor pode ficar em qualquer lugar. ${isBst
     ? `Aqui ${fmt(v2)} < ${fmt(v1)} ≤ ${fmt(v3)}: esta árvore binária também é uma ABB.`
     : `Aqui a regra esquerda < raiz ≤ direita não vale (${fmt(v2)}, ${fmt(v1)}, ${fmt(v3)}): é uma árvore binária, mas não é uma ABB.`}`, `root.right ← newNode: ${fmt(v3)} is the right child. Linking nodes is just assigning references, so any value can end up anywhere. ${isBst ? `Here ${fmt(v2)} < ${fmt(v1)} ≤ ${fmt(v3)}: this binary tree is also a BST.` : `Here the rule left < root ≤ right does not hold (${fmt(v2)}, ${fmt(v1)}, ${fmt(v3)}): it is a binary tree, but not a BST.`}`), 'done', {
-    foundIndices: [a, b, c],
+    activeIndices: [c], foundIndices: [a, b, c],
     output: [tr(`Árvore com raiz ${fmt(v1)}, esquerda ${fmt(v2)} e direita ${fmt(v3)}${isBst ? ' (é uma ABB).' : ' (não é uma ABB).'}`, `Tree with root ${fmt(v1)}, left ${fmt(v2)} and right ${fmt(v3)}${isBst ? ' (it is a BST).' : ' (it is not a BST).'}`)],
   });
   return t.finish();
@@ -343,6 +349,7 @@ function ruleSteps(valores, mode) {
     const badRight = right.filter((other) => nodes[other].value < nodes[id].value);
     const bad = [...badLeft, ...badRight];
     const ok = bad.length === 0;
+    const known = [...flagged.keys()];
     bad.forEach((other) => flagged.set(other, id));
     const carried = ok ? [...left, ...right].filter((other) => flagged.has(other)) : [];
 
@@ -353,7 +360,7 @@ function ruleSteps(valores, mode) {
         ...badLeft.map((other) => tr(`${v(other)} está na subárvore esquerda de ${v(id)}, mas ${v(other)} ≥ ${v(id)}`, `${v(other)} is in the left subtree of ${v(id)}, but ${v(other)} ≥ ${v(id)}`)),
         ...badRight.map((other) => tr(`${v(other)} está na subárvore direita de ${v(id)}, mas ${v(other)} < ${v(id)}`, `${v(other)} is in the right subtree of ${v(id)}, but ${v(other)} < ${v(id)}`)),
       ].join('; ');
-      text += '. A regra foi violada.';
+      text += tr('. A regra foi violada.', '. The rule was violated.');
     } else {
       const parts = [];
       if (left.length) parts.push(tr(`esquerda (${list(left.map(v))}) é menor que ${v(id)}`, `left (${list(left.map(v))}) is smaller than ${v(id)}`));
@@ -362,9 +369,13 @@ function ruleSteps(valores, mode) {
       if (carried.length) text += tr(` Localmente ela vale, mas ${list(carried.map(v))} já violou a regra de um ancestral: ela vale para toda a subárvore.`, ` Locally it holds, but ${list(carried.map(v))} already violated the rule of an ancestor: it holds for the whole subtree.`);
     }
     if (!ok) violations += 1;
-    step(ok ? [1, 2, 3] : [1, 2, 5], tr(`Conferindo o nó ${v(id)}`, `Checking node ${v(id)}`), text, ok ? 'comparison' : 'warning', {
+    const checking = { activeIndices: [id], errorIndices: known, variables: { 'nó v': v(id) } };
+    step(0, tr(`Próximo nó: ${v(id)}`, `Next node: ${v(id)}`), tr(`v passa a ser o nó ${v(id)}.`, `v is now node ${v(id)}.`), 'reading', checking);
+    step(1, tr(`Conferindo a esquerda de ${v(id)}`, `Checking the left of ${v(id)}`), left.length ? tr(`Todo valor em ${list(left.map(v))} é menor que ${v(id)}?`, `Is every value in ${list(left.map(v))} smaller than ${v(id)}?`) : tr('A subárvore esquerda é vazia: não há valor que viole a regra.', 'The left subtree is empty: no value can violate the rule.'), 'comparison', { ...checking, leftIndices: left });
+    step(2, tr(`Conferindo a direita de ${v(id)}`, `Checking the right of ${v(id)}`), right.length ? tr(`Todo valor em ${list(right.map(v))} é maior ou igual a ${v(id)}?`, `Is every value in ${list(right.map(v))} greater than or equal to ${v(id)}?`) : tr('A subárvore direita é vazia: não há valor que viole a regra.', 'The right subtree is empty: no value can violate the rule.'), 'comparison', { ...checking, leftIndices: left, rightIndices: right });
+    step(ok ? 3 : 5, tr(`Conferindo o nó ${v(id)}`, `Checking node ${v(id)}`), text, ok ? 'comparison' : 'warning', {
       activeIndices: [id], leftIndices: left, rightIndices: right, errorIndices: [...flagged.keys()],
-      variables: { 'nó v': v(id), regra: ok ? 'respeitada' : 'violada' },
+      variables: { 'nó v': v(id), regra: ok ? tr('respeitada', 'respected') : tr('violada', 'violated') },
     });
   });
 
@@ -385,83 +396,66 @@ function ruleSteps(valores, mode) {
 const INSERT_LINES = {
   header: 0, create: 1, test: 2, assign: 3, ret: 4, atual: 6, pai: 7, loop: 8, paiAtual: 9, cmp: 10, left: 11, right: 13, linkTest: 16, linkLeft: 17, linkRight: 19,
 };
-// Em "Construir a árvore" todos os passos ficam na linha INSERIR(valor).
-const BUILD_LINES = Object.fromEntries(Object.keys(INSERT_LINES).map((key) => [key, 1]));
+// Em "Construir a árvore" o INSERIR vem depois do laço da sequência (3 linhas e uma em branco).
+const BUILD_LINES = Object.fromEntries(Object.entries(INSERT_LINES).map(([key, line]) => [key, line + 4]));
 
-/**
- * Executa um INSERIR(valor). Com `verbose`, um passo por linha executada (como nos slides); sem ele,
- * apenas a criação do nó, uma comparação por nível e a ligação.
- */
-function insertCore(t, valor, L, { verbose, last = true }) {
+/** Executa um INSERIR(valor), um passo por linha executada. */
+function insertCore(t, valor, L, { last = true } = {}) {
   const { st, step } = t;
   const v = fmt(valor);
   const val = (id) => fmt(t.node(id).value);
   const out = (text) => (last ? { output: [text] } : {});
 
-  if (verbose) step(L.header, tr('Chamando INSERIR(valor)', 'Calling INSERT(value)'), tr(`INSERIR(${v}) é executado. Ainda NÃO executamos a criação do nó.`, `INSERT(${v}) is executed. We have NOT executed the node creation yet.`));
+  step(L.header, tr('Chamando INSERIR(valor)', 'Calling INSERT(value)'), tr(`INSERIR(${v}) é executado. Ainda NÃO executamos a criação do nó.`, `INSERT(${v}) is executed. We have NOT executed the node creation yet.`));
   const novo = t.create(valor);
-  step(L.create, tr('Criando o novo nó', 'Creating the new node'), tr(`CRIAR_NÓ(${v}) aloca o nó novo. Ele surge SEPARADO da árvore, com esquerda e direita nulas.`, `CREATE_NODE(${v}) allocates the new node. It appears SEPARATE from the tree, with left and right null.`), 'reading', { changedIndices: [novo] });
+  step(L.create, tr('Criando o novo nó', 'Creating the new node'), tr(`CRIAR_NÓ(${v}) aloca o nó novo. Ele surge SEPARADO da árvore, com esquerda e direita nulas.`, `CREATE_NODE(${v}) allocates the new node. It appears SEPARATE from the tree, with left and right null.`), 'reading', { changedIndices: [novo], activeIndices: [novo] });
 
   const empty = st.refs.raiz === null;
-  if (verbose) {
-    step(L.test, tr('Verificando se a árvore está vazia', 'Checking whether the tree is empty'), empty ? tr('raiz = NULO: a árvore está vazia.', 'root = NULL: the tree is empty.') : tr('Testamos se a árvore está vazia. Não está.', 'We test whether the tree is empty. It is not.'), 'comparison', { variables: { 'raiz = NULO': empty ? tr('VERDADEIRO', 'TRUE') : tr('FALSO', 'FALSE') } });
-  }
+  step(L.test, tr('Verificando se a árvore está vazia', 'Checking whether the tree is empty'), empty ? tr('raiz = NULO: a árvore está vazia.', 'root = NULL: the tree is empty.') : tr('Testamos se a árvore está vazia. Não está.', 'We test whether the tree is empty. It is not.'), 'comparison', { activeIndices: empty ? [] : [st.refs.raiz], variables: { 'raiz = NULO': empty ? tr('VERDADEIRO', 'TRUE') : tr('FALSO', 'FALSE') } });
   if (empty) {
     t.set('raiz', novo);
-    step(L.assign, tr('Definindo a raiz', 'Setting the root'), tr('raiz passa a apontar para o novo nó, que agora faz parte da árvore.', 'root now points to the new node, which is now part of the tree.'), verbose || !last ? 'update' : 'done', { changedIndices: [novo], ...(verbose ? {} : out(tr(`${v} é a raiz da árvore.`, `${v} is the root of the tree.`))) });
-    if (verbose) step(L.ret, tr('INSERIR() concluído', 'INSERT() finished'), tr(`${v} é a raiz da árvore. O procedimento retorna sem executar o laço.`, `${v} is the root of the tree. The procedure returns without running the loop.`), 'done', { foundIndices: [novo], ...out(tr(`INSERIR(${v}): ${v} é a raiz.`, `INSERT(${v}): ${v} is the root.`)) });
+    step(L.assign, tr('Definindo a raiz', 'Setting the root'), tr('raiz passa a apontar para o novo nó, que agora faz parte da árvore.', 'root now points to the new node, which is now part of the tree.'), 'update', { changedIndices: [novo], activeIndices: [novo] });
+    step(L.ret, tr('INSERIR() concluído', 'INSERT() finished'), tr(`${v} é a raiz da árvore. O procedimento retorna sem executar o laço.`, `${v} is the root of the tree. The procedure returns without running the loop.`), last ? 'done' : 'update', { activeIndices: [novo], foundIndices: [novo], ...out(tr(`INSERIR(${v}): ${v} é a raiz.`, `INSERT(${v}): ${v} is the root.`)) });
     return;
   }
 
   t.set('atual', st.refs.raiz);
-  if (verbose) step(L.atual, tr('Iniciando o atual', 'Initializing current'), tr('atual começa na raiz.', 'current starts at the root.'), 'update', { activeIndices: [st.refs.atual] });
+  step(L.atual, tr('Iniciando o atual', 'Initializing current'), tr('atual começa na raiz.', 'current starts at the root.'), 'update', { activeIndices: [st.refs.atual] });
   t.set('pai', null);
-  if (verbose) step(L.pai, tr('Iniciando o pai', 'Initializing parent'), tr('pai é inicializado com NULO.', 'parent is initialized with NULL.'), 'update', { activeIndices: [st.refs.atual] });
+  step(L.pai, tr('Iniciando o pai', 'Initializing parent'), tr('pai é inicializado com NULO.', 'parent is initialized with NULL.'), 'update', { activeIndices: [st.refs.atual] });
 
   let first = true;
   for (;;) {
     const atual = st.refs.atual;
-    if (verbose) {
-      const cont = atual !== null;
-      step(L.loop, tr('Verificando atual ≠ NULO', 'Checking current ≠ NULL'), cont ? (first ? tr('Como atual ≠ NULO, entramos no laço.', 'Since current ≠ NULL, we enter the loop.') : tr('O laço continua.', 'The loop continues.')) : tr('O laço termina porque atual é NULO.', 'The loop ends because current is NULL.'), 'comparison', {
-        activeIndices: cont ? [atual] : [], variables: { 'condição do ENQUANTO': cont ? 'verdadeira' : 'falsa' },
-      });
-    }
-    if (atual === null) break;
+    const cont = atual !== null;
+    step(L.loop, tr('Verificando atual ≠ NULO', 'Checking current ≠ NULL'), cont ? (first ? tr('Como atual ≠ NULO, entramos no laço.', 'Since current ≠ NULL, we enter the loop.') : tr('O laço continua.', 'The loop continues.')) : tr('O laço termina porque atual é NULO.', 'The loop ends because current is NULL.'), 'comparison', {
+      activeIndices: cont ? [atual] : [], variables: { 'condição do ENQUANTO': cont ? tr('verdadeira', 'true') : tr('falsa', 'false') },
+    });
+    if (!cont) break;
     first = false;
 
     t.set('pai', atual);
-    if (verbose) step(L.paiAtual, tr('Atualizando o pai', 'Updating the parent'), tr(`pai recebe o nó ${val(atual)}.`, `parent receives node ${val(atual)}.`), 'update', { activeIndices: [atual] });
+    step(L.paiAtual, tr('Atualizando o pai', 'Updating the parent'), tr(`pai recebe o nó ${val(atual)}.`, `parent receives node ${val(atual)}.`), 'update', { activeIndices: [atual] });
 
     const goLeft = valor < t.node(atual).value;
-    if (verbose) {
-      step(L.cmp, tr(`Comparando com ${val(atual)}`, `Comparing with ${val(atual)}`), goLeft
-        ? tr('A comparação indica que devemos seguir para a esquerda.', 'The comparison says we should go left.')
-        : `${valor === t.node(atual).value ? tr(`${v} = ${val(atual)}: não é menor, então o fluxo cai no SENÃO e segue para a direita (iguais ficam à direita).`, `${v} = ${val(atual)}: it is not smaller, so the flow falls into the ELSE and goes right (equal values go to the right).`) : tr('A comparação indica que devemos seguir para a direita.', 'The comparison says we should go right.')}`, 'comparison', {
-        activeIndices: [atual], variables: { comparação: `${v} < ${val(atual)} → ${goLeft ? tr('VERDADEIRO', 'TRUE') : tr('FALSO', 'FALSE')}` },
-      });
-    }
+    step(L.cmp, tr(`Comparando com ${val(atual)}`, `Comparing with ${val(atual)}`), goLeft
+      ? tr('A comparação indica que devemos seguir para a esquerda.', 'The comparison says we should go left.')
+      : `${valor === t.node(atual).value ? tr(`${v} = ${val(atual)}: não é menor, então o fluxo cai no SENÃO e segue para a direita (iguais ficam à direita).`, `${v} = ${val(atual)}: it is not smaller, so the flow falls into the ELSE and goes right (equal values go to the right).`) : tr('A comparação indica que devemos seguir para a direita.', 'The comparison says we should go right.')}`, 'comparison', {
+      activeIndices: [atual], variables: { comparação: `${v} < ${val(atual)} → ${goLeft ? tr('VERDADEIRO', 'TRUE') : tr('FALSO', 'FALSE')}` },
+    });
     const child = t.follow('atual', atual, goLeft ? 'left' : 'right');
     const arrived = child === null ? tr(' Chegamos a uma referência nula: encontramos o ponto de inserção.', ' We reached a null reference: we found the insertion point.') : '';
-    if (verbose) {
-      step(goLeft ? L.left : L.right, tr('Descendo na árvore', 'Going down the tree'), tr(`atual passa a apontar para o filho ${side(goLeft ? 'left' : 'right')} de ${val(atual)}.${arrived}`, `current now points to the ${side(goLeft ? 'left' : 'right')} child of ${val(atual)}.${arrived}`), 'update', { activeIndices: child === null ? [atual] : [child] });
-    } else {
-      step(L.cmp, tr(`Comparando com ${val(atual)}`, `Comparing with ${val(atual)}`), tr(`${v} ${goLeft ? '<' : valor === t.node(atual).value ? '=' : '>'} ${val(atual)}: segue à ${side(goLeft ? 'left' : 'right')}.${arrived}`, `${v} ${goLeft ? '<' : valor === t.node(atual).value ? '=' : '>'} ${val(atual)}: goes ${side(goLeft ? 'left' : 'right')}.${arrived}`), 'comparison', {
-        activeIndices: [atual],
-      });
-    }
+    step(goLeft ? L.left : L.right, tr('Descendo na árvore', 'Going down the tree'), tr(`atual passa a apontar para o filho ${side(goLeft ? 'left' : 'right')} de ${val(atual)}.${arrived}`, `current now points to the ${side(goLeft ? 'left' : 'right')} child of ${val(atual)}.${arrived}`), 'update', { activeIndices: child === null ? [] : [child] });
   }
 
   const pai = st.refs.pai;
   const goLeft = valor < t.node(pai).value;
-  if (verbose) {
-    step(L.linkTest, tr('Decidindo o lado da ligação', 'Deciding the side of the link'), tr(`Decidimos ligar o novo nó à ${side(goLeft ? 'left' : 'right')} de pai.`, `We decide to link the new node on the ${side(goLeft ? 'left' : 'right')} of parent.`), 'comparison', {
-      activeIndices: [pai], variables: { comparação: `${v} < ${val(pai)} → ${goLeft ? tr('VERDADEIRO', 'TRUE') : tr('FALSO', 'FALSE')}` },
-    });
-  }
+  step(L.linkTest, tr('Decidindo o lado da ligação', 'Deciding the side of the link'), tr(`Decidimos ligar o novo nó à ${side(goLeft ? 'left' : 'right')} de pai.`, `We decide to link the new node on the ${side(goLeft ? 'left' : 'right')} of parent.`), 'comparison', {
+    activeIndices: [pai], variables: { comparação: `${v} < ${val(pai)} → ${goLeft ? tr('VERDADEIRO', 'TRUE') : tr('FALSO', 'FALSE')}` },
+  });
   t.setChild(pai, goLeft ? 'left' : 'right', novo);
-  step(goLeft ? L.linkLeft : L.linkRight, tr('Ligando o novo nó', 'Linking the new node'), tr(`${verbose ? 'O novo nó é ligado' : `${v} é ligado`} à ${side(goLeft ? 'left' : 'right')} de ${val(pai)}. Inserção concluída.`, `${verbose ? 'The new node is linked' : `${v} is linked`} on the ${side(goLeft ? 'left' : 'right')} of ${val(pai)}. Insertion finished.`), last ? 'done' : 'update', {
-    changedIndices: [pai], foundIndices: [novo], ...out(tr(`INSERIR(${v}) ligou o nó à ${side(goLeft ? 'left' : 'right')} de ${val(pai)}.`, `INSERT(${v}) linked the node on the ${side(goLeft ? 'left' : 'right')} of ${val(pai)}.`)),
+  step(goLeft ? L.linkLeft : L.linkRight, tr('Ligando o novo nó', 'Linking the new node'), tr(`O novo nó é ligado à ${side(goLeft ? 'left' : 'right')} de ${val(pai)}. Inserção concluída.`, `The new node is linked on the ${side(goLeft ? 'left' : 'right')} of ${val(pai)}. Insertion finished.`), last ? 'done' : 'update', {
+    changedIndices: [pai], activeIndices: [pai], foundIndices: [novo], ...out(tr(`INSERIR(${v}) ligou o nó à ${side(goLeft ? 'left' : 'right')} de ${val(pai)}.`, `INSERT(${v}) linked the node on the ${side(goLeft ? 'left' : 'right')} of ${val(pai)}.`)),
   });
 }
 
@@ -471,7 +465,7 @@ function insertSteps(valores, valor) {
   const t = treeTrace({
     tree, layout, params: { valor: fmt(valor) }, locals: ['raiz', 'novo', 'atual', 'pai'],
   });
-  insertCore(t, valor, INSERT_LINES, { verbose: true });
+  insertCore(t, valor, INSERT_LINES);
   return t.finish();
 }
 
@@ -490,17 +484,17 @@ function buildAllSteps(valores) {
   valores.forEach((valor, index) => {
     t.setParams({ valor: fmt(valor) });
     t.clear(['novo', 'atual', 'pai']);
-    insertCore(t, valor, BUILD_LINES, { verbose: false, last: index === valores.length - 1 });
+    step(0, tr(`Próximo valor: ${fmt(valor)}`, `Next value: ${fmt(valor)}`), tr(`${index + 1}º de ${valores.length}: valor = ${fmt(valor)}.`, `Value ${index + 1} of ${valores.length}: value = ${fmt(valor)}.`), 'reading');
+    step(1, tr('Chamando INSERIR(valor)', 'Calling INSERT(value)'), tr(`INSERIR(${fmt(valor)}) é chamado: a execução entra no procedimento.`, `INSERT(${fmt(valor)}) is called: execution enters the procedure.`), 'neutral');
+    insertCore(t, valor, BUILD_LINES, { last: index === valores.length - 1 });
   });
 
   const tree = { nodes: st.nodes, root: st.refs.raiz };
   const H = heightOf(tree);
   const leaves = st.nodes.filter((node) => node.left === null && node.right === null).map((node) => node.id);
-  const final = t.finish();
-  const lastStep = final.at(-1);
-  lastStep.description += tr(` Raiz: ${fmt(st.nodes[tree.root].value)}; folhas: ${list(leaves.map((id) => fmt(st.nodes[id].value)))}; altura: ${H}${H === valores.length - 1 && valores.length > 2 ? ' (uma cadeia: a árvore degenerou em lista)' : ''}.`, ` Root: ${fmt(st.nodes[tree.root].value)}; leaves: ${list(leaves.map((id) => fmt(st.nodes[id].value)))}; height: ${H}${H === valores.length - 1 && valores.length > 2 ? ' (a chain: the tree degenerated into a list)' : ''}.`);
-  lastStep.variables = { ...lastStep.variables, altura: H };
-  return final;
+  t.clear(['novo', 'atual', 'pai']);
+  step(2, tr('Árvore construída', 'Tree built'), tr(`Todos os valores foram inseridos. Raiz: ${fmt(st.nodes[tree.root].value)}; folhas: ${list(leaves.map((id) => fmt(st.nodes[id].value)))}; altura: ${H}${H === valores.length - 1 && valores.length > 2 ? ' (uma cadeia: a árvore degenerou em lista)' : ''}.`, `All the values were inserted. Root: ${fmt(st.nodes[tree.root].value)}; leaves: ${list(leaves.map((id) => fmt(st.nodes[id].value)))}; height: ${H}${H === valores.length - 1 && valores.length > 2 ? ' (a chain: the tree degenerated into a list)' : ''}.`), 'done', { variables: { altura: H } });
+  return t.finish();
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -545,7 +539,7 @@ function searchSteps(valores, valor) {
       activeIndices: [atual], variables: { comparação: `${v} < ${val(atual)} → ${goLeft ? tr('VERDADEIRO', 'TRUE') : tr('FALSO', 'FALSE')}` },
     });
     const child = t.follow('atual', atual, goLeft ? 'left' : 'right');
-    step(goLeft ? 6 : 8, tr('Descendo na árvore', 'Going down the tree'), tr(`atual passa a apontar para o filho ${side(goLeft ? 'left' : 'right')} de ${val(atual)}${child === null ? ': NULO' : ''}.`, `current now points to the ${side(goLeft ? 'left' : 'right')} child of ${val(atual)}${child === null ? ': NULL' : ''}.`), 'update', { activeIndices: child === null ? [atual] : [child] });
+    step(goLeft ? 6 : 8, tr('Descendo na árvore', 'Going down the tree'), tr(`atual passa a apontar para o filho ${side(goLeft ? 'left' : 'right')} de ${val(atual)}${child === null ? ': NULO' : ''}.`, `current now points to the ${side(goLeft ? 'left' : 'right')} child of ${val(atual)}${child === null ? ': NULL' : ''}.`), 'update', { activeIndices: child === null ? [] : [child] });
   }
 
   step(11, tr('Valor não encontrado', 'Value not found'), tr(`atual chegou a NULO sem encontrar ${v}: o valor não está na árvore. A função retorna FALSO.`, `current reached NULL without finding ${v}: the value is not in the tree. The function returns FALSE.`), 'warning', {
@@ -595,9 +589,9 @@ function removeSteps(valores, valor) {
     });
     if (!goLeft) step(7, tr('Entrando no SENÃO', 'Entering the ELSE'), tr('A condição foi falsa: executamos o SENÃO.', 'The condition was false: we run the ELSE.'), 'neutral', { activeIndices: [atual] });
     const child = t.follow('atual', atual, goLeft ? 'left' : 'right');
-    step(goLeft ? 6 : 8, tr('Descendo na árvore', 'Going down the tree'), tr(`atual recebe a referência do filho ${side(goLeft ? 'left' : 'right')}${child === null ? ' (NULO)' : ''}.`, `current receives the reference of the ${side(goLeft ? 'left' : 'right')} child${child === null ? ' (NULL)' : ''}.`), 'update', { activeIndices: child === null ? [atual] : [child] });
-    step(9, tr('Fim da escolha', 'End of the choice'), tr('Fim da escolha esquerda/direita.', 'End of the left/right choice.'), 'neutral', { activeIndices: child === null ? [atual] : [child] });
-    step(10, tr('Fim do corpo do laço', 'End of the loop body'), tr('Fim do corpo do ENQUANTO; voltamos à condição da linha 4.', 'End of the WHILE body; we go back to the condition on line 4.'), 'neutral', { activeIndices: child === null ? [atual] : [child] });
+    step(goLeft ? 6 : 8, tr('Descendo na árvore', 'Going down the tree'), tr(`atual recebe a referência do filho ${side(goLeft ? 'left' : 'right')}${child === null ? ' (NULO)' : ''}.`, `current receives the reference of the ${side(goLeft ? 'left' : 'right')} child${child === null ? ' (NULL)' : ''}.`), 'update', { activeIndices: child === null ? [] : [child] });
+    step(9, tr('Fim da escolha', 'End of the choice'), tr('Fim da escolha esquerda/direita.', 'End of the left/right choice.'), 'neutral', { activeIndices: child === null ? [] : [child] });
+    step(10, tr('Fim do corpo do laço', 'End of the loop body'), tr('Fim do corpo do ENQUANTO; voltamos à condição da linha 4.', 'End of the WHILE body; we go back to the condition on line 4.'), 'neutral', { activeIndices: child === null ? [] : [child] });
   }
 
   const alvo = st.refs.atual;
@@ -623,23 +617,23 @@ function removeSteps(valores, valor) {
     t.set('paiSuc', alvo);
     step(15, tr('Iniciando o paiSuc', 'Initializing succParent'), tr('paiSuc começa no nó a ser removido.', 'succParent starts at the node to be removed.'), 'update', { activeIndices: [alvo] });
     t.set('suc', t.node(alvo).right);
-    step(16, tr('Iniciando o suc', 'Initializing succ'), tr('suc começa na subárvore direita.', 'succ starts in the right subtree.'), 'update', { activeIndices: [alvo], foundIndices: [st.refs.suc] });
+    step(16, tr('Iniciando o suc', 'Initializing succ'), tr('suc começa na subárvore direita.', 'succ starts in the right subtree.'), 'update', { activeIndices: [st.refs.suc], foundIndices: [st.refs.suc] });
     for (;;) {
       const suc = st.refs.suc;
       const more = has(suc, 'left');
       step(17, tr('Procurando o sucessor', 'Looking for the successor'), more ? tr('O sucessor ainda tem filho à esquerda: continuar descendo.', 'The successor still has a left child: keep going down.') : tr('Chegamos ao menor nó da subárvore direita.', 'We reached the smallest node of the right subtree.'), 'comparison', {
-        activeIndices: [alvo], foundIndices: [suc], variables: { 'suc.esq ≠ NULO': more ? tr('VERDADEIRO', 'TRUE') : tr('FALSO', 'FALSE') },
+        activeIndices: [suc], foundIndices: [suc], variables: { 'suc.esq ≠ NULO': more ? tr('VERDADEIRO', 'TRUE') : tr('FALSO', 'FALSE') },
       });
       if (!more) break;
       t.set('paiSuc', suc);
-      step(18, tr('Atualizando o paiSuc', 'Updating succParent'), tr('Atualizamos o pai do sucessor.', 'We update the parent of the successor.'), 'update', { activeIndices: [alvo], foundIndices: [suc] });
+      step(18, tr('Atualizando o paiSuc', 'Updating succParent'), tr('Atualizamos o pai do sucessor.', 'We update the parent of the successor.'), 'update', { activeIndices: [suc], foundIndices: [suc] });
       t.set('suc', t.node(suc).left);
-      step(19, tr('Descendo à esquerda', 'Going down to the left'), tr('Deslocamos o sucessor para a esquerda.', 'We move the successor to the left.'), 'update', { activeIndices: [alvo], foundIndices: [st.refs.suc] });
-      step(20, tr('Fim do corpo do laço', 'End of the loop body'), tr('Fim do corpo do ENQUANTO; voltamos ao teste da linha 18.', 'End of the WHILE body; we go back to the test on line 18.'), 'neutral', { activeIndices: [alvo], foundIndices: [st.refs.suc] });
+      step(19, tr('Descendo à esquerda', 'Going down to the left'), tr('Deslocamos o sucessor para a esquerda.', 'We move the successor to the left.'), 'update', { activeIndices: [st.refs.suc], foundIndices: [st.refs.suc] });
+      step(20, tr('Fim do corpo do laço', 'End of the loop body'), tr('Fim do corpo do ENQUANTO; voltamos ao teste da linha 18.', 'End of the WHILE body; we go back to the test on line 18.'), 'neutral', { activeIndices: [st.refs.suc], foundIndices: [st.refs.suc] });
     }
     const suc = st.refs.suc;
     t.setValue(alvo, t.node(suc).value);
-    step(21, tr('Copiando o valor do sucessor', 'Copying the successor\'s value'), tr('Copiamos apenas o valor do sucessor; a estrutura ainda não mudou. Temporariamente existem duas ocorrências do valor.', 'We copy only the successor\'s value; the structure has not changed yet. Temporarily there are two occurrences of the value.'), 'update', { changedIndices: [alvo], foundIndices: [suc] });
+    step(21, tr('Copiando o valor do sucessor', 'Copying the successor\'s value'), tr('Copiamos apenas o valor do sucessor; a estrutura ainda não mudou. Temporariamente existem duas ocorrências do valor.', 'We copy only the successor\'s value; the structure has not changed yet. Temporarily there are two occurrences of the value.'), 'update', { changedIndices: [alvo], activeIndices: [alvo], foundIndices: [suc] });
     t.set('pai', st.refs.paiSuc);
     step(22, tr('Atualizando o pai', 'Updating the parent'), tr('pai agora é o pai do sucessor original.', 'parent is now the parent of the original successor.'), 'update', { activeIndices: [alvo], foundIndices: [suc] });
     t.set('atual', suc);

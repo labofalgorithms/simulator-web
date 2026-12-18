@@ -21,10 +21,10 @@ const LEGENDS = {
   node: [['detached', tr('nó isolado', 'isolated node')], ['compared', tr('alterado', 'changed')], ['result', tr('resultado', 'result')]],
   anatomy: [['compared', tr('raiz / pai', 'root / parent')], ['result', tr('folhas / filhos', 'leaves / children')], ['current', tr('nó escolhido', 'chosen node')], ['processed', tr('caminho', 'path')]],
   rule: [['current', tr('nó conferido', 'checked node')], ['left', tr('menores (esquerda)', 'smaller (left)')], ['right', tr('maiores ou iguais (direita)', 'greater or equal (right)')], ['error', tr('violação', 'violation')]],
-  insert: [['current', tr('atual', 'current')], ['processed', tr('visitado', 'visited')], ['compared', tr('alterado', 'changed')], ['result', tr('novo nó', 'new node')], ['detached', tr('isolado', 'isolated')]],
-  build: [['current', tr('atual', 'current')], ['processed', tr('visitado', 'visited')], ['compared', tr('alterado', 'changed')], ['result', tr('novo nó', 'new node')], ['detached', tr('isolado', 'isolated')]],
-  search: [['current', tr('atual', 'current')], ['processed', tr('visitado', 'visited')], ['result', tr('encontrado', 'found')]],
-  remove: [['current', tr('atual', 'current')], ['processed', tr('visitado', 'visited')], ['compared', tr('alterado', 'changed')], ['result', tr('sucessor / filho', 'successor / child')], ['lost', tr('fora da árvore', 'outside the tree')]],
+  insert: [['current', tr('nó atual', 'current node')], ['processed', tr('visitado', 'visited')], ['compared', tr('alterado', 'changed')], ['result', tr('novo nó', 'new node')], ['detached', tr('isolado', 'isolated')]],
+  build: [['current', tr('nó atual', 'current node')], ['processed', tr('visitado', 'visited')], ['compared', tr('alterado', 'changed')], ['result', tr('novo nó', 'new node')], ['detached', tr('isolado', 'isolated')]],
+  search: [['current', tr('nó atual', 'current node')], ['processed', tr('visitado', 'visited')], ['result', tr('encontrado', 'found')]],
+  remove: [['current', tr('nó atual', 'current node')], ['processed', tr('visitado', 'visited')], ['compared', tr('alterado', 'changed')], ['result', tr('sucessor / filho', 'successor / child')], ['lost', tr('fora da árvore', 'outside the tree')]],
 };
 
 const isValue = (value) => Number.isInteger(value) && value >= 0 && value <= MAX_VALUE;

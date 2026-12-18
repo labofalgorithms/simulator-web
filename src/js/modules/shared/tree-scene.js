@@ -636,7 +636,7 @@ export function renderTree({
   });
   let stubsHtml = '';
   // Quando o nó atual é nulo, é o selo `nulo` que fica marcado.
-  const atNull = scene.nullAt['nó'] ?? scene.nullAt.No;
+  const atNull = scene.nullAt['nó'] ?? scene.nullAt.No ?? (step.activeIndices?.length ? undefined : scene.nullAt.atual);
   stubs.forEach((stub) => {
     const p = stubPos(stub);
     const here = atNull && atNull.parent === stub.parent && atNull.side === stub.side ? ' current' : '';
