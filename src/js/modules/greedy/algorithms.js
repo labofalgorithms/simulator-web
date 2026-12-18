@@ -587,6 +587,12 @@ function failSteps({ moedas, valor }) {
   ];
 
   coins.forEach((coin, position) => {
+    steps.push(S(CH.loop, tr(`PARA CADA moeda (moeda = ${coin})`, `FOR EACH coin (coin = ${coin})`), position === 0
+      ? tr(`O guloso começa pela maior moeda, a de ${coin}.`, `Greedy starts with the largest coin, ${coin}.`)
+      : tr(`O guloso passa para a próxima moeda, a de ${coin}.`, `Greedy moves on to the next coin, ${coin}.`), 'reading', {
+      scene: lane({ current: position }), variables: vars(coin),
+    }));
+
     for (;;) {
       tests += 1;
       if (falta < coin) {
@@ -760,7 +766,7 @@ function activitySteps({ lista }) {
 
   fimAtual = first.fim;
   steps.push(S(ACT.end, tr(`fim_atual ← ${fimAtual}`, `current_end ← ${fimAtual}`), tr(`fim_atual guarda o término de ${first.nome}: ${fimAtual}. Daqui em diante, só cabe uma atividade que comece em ${fimAtual} ou depois.`, `current_end keeps the finish of ${first.nome}: ${fimAtual}. From now on, only an activity that starts at ${fimAtual} or later fits.`), 'update', {
-    scene: scene(), variables: vars(), stats: stats(),
+    scene: scene({ fresh: first.nome }), variables: vars(), stats: stats(),
   }));
 
   list.forEach((a, position) => {

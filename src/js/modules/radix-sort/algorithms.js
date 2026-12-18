@@ -231,9 +231,9 @@ export function runRadix(source, { record = false, variant = 'bucket' } = {}) {
       buckets = ten();
       emit(B.make, tr('Cria o vetor de listas', 'Creates the array of lists'), tr('buckets tem 10 posições, uma para cada dígito de 0 a 9, ainda sem lista.', 'buckets has 10 positions, one for each digit from 0 to 9, still without a list.'), 'neutral');
       for (let k = 0; k < 10; k += 1) {
-        emit(B.lists[0], `${tr('PARA', 'FOR')} i = ${k}`, tr(`O laço cria as listas vazias: agora a do bucket ${k}.`, `The loop creates the empty lists: now the one of bucket ${k}.`), 'neutral');
+        emit(B.lists[0], `${tr('PARA', 'FOR')} i = ${k}`, tr(`O laço cria as listas vazias: agora a do bucket ${k}.`, `The loop creates the empty lists: now the one of bucket ${k}.`), 'neutral', { lane: { active: k } });
         buckets = Array.from({ length: 10 }, (_, index) => (index <= k ? [] : buckets[index]));
-        emit(B.lists[1], tr(`buckets[${k}] ← lista vazia`, `buckets[${k}] ← empty list`), tr(`O bucket ${k} passa a ter uma lista vazia.`, `Bucket ${k} now has an empty list.`), 'neutral');
+        emit(B.lists[1], tr(`buckets[${k}] ← lista vazia`, `buckets[${k}] ← empty list`), tr(`O bucket ${k} passa a ter uma lista vazia.`, `Bucket ${k} now has an empty list.`), 'neutral', { lane: { active: k } });
       }
       a.forEach((item, idx) => {
         v.num = item.v;
