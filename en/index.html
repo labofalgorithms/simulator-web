@@ -67,14 +67,13 @@
     <main id="conteudo" tabindex="-1">
       <section class="hero">
         <div>
-          <span class="hero-kicker"><i></i> interactive lab</span>
           <h1>Data structures and algorithms you can <span>see and control.</span></h1>
-          <p>Run algorithms step by step, follow the pseudocode, inspect variables and try your own data. LabOfAlgorithms turns every operation into a visual sequence.</p>
+          <p>Run step by step, follow the pseudocode, watch the variables change and try your own data.</p>
         </div>
         <div class="hero-visual" aria-label="Preview of an array simulation">
           <div class="visual-top"><span>Visual execution</span><span class="visual-status">● step by step</span></div>
           <div class="mini-array"><span class="mini-cell">8</span><span class="mini-cell">3</span><span class="mini-cell active">12</span><span class="mini-cell">5</span><span class="mini-cell">9</span></div>
-          <div class="visual-code"><span></span><span></span><span></span><span></span></div>
+          <div class="visual-code"><span></span><span></span></div>
         </div>
       </section>
       <section id="catalogo" class="catalog" aria-label="Simulator catalog">
@@ -92,80 +91,79 @@
         <p id="catalog-status" class="visually-hidden" role="status" aria-live="polite"></p>
         <div id="estruturas" class="catalog-panel" role="tabpanel" aria-labelledby="tab-estruturas">
           <h2 class="panel-title">Data Structures <span class="panel-count"></span></h2>
-          <p class="panel-intro">All modules share the same execution engine, the same controls and the same visual identity.</p>
           <div class="module-group">
             <div class="group-heading"><h3>DS · Static and dynamic structures</h3><span class="group-count"></span></div>
             <div class="module-grid">
               <article class="module-card available" data-keywords="array arrays arranjo vetor busca linear array arrays vector linear search sequential">
                 <div class="module-number"><span>DS · 01</span></div>
-                <div class="module-icon" aria-hidden="true">[ ]</div>
+                <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="2" y="8" width="20" height="8" rx="1.2" /><path d="M8.7 8v8M15.3 8v8" /></svg></div>
                 <h4>Arrays</h4>
                 <p>Indices, access, traversal, sum, mean, largest, smallest, sequential search and simple sorting.</p>
-                <div class="module-footer"><span>9 simulators</span><strong>Open →</strong></div>
+                <div class="module-footer"><span>9 simulators</span></div>
                 <a class="module-link" href="./simuladores/vetores/">Open the array simulators</a>
               </article>
               <article class="module-card available" data-keywords="matrix 2d bidimensional array linha coluna matrix matrices 2d two-dimensional array row column jagged">
                 <div class="module-number"><span>DS · 02</span></div>
-                <div class="module-icon" aria-hidden="true">▦</div>
+                <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="3" width="18" height="18" rx="1.2" /><path d="M9 3v18M15 3v18M3 9h18M3 15h18" /></svg></div>
                 <h4>Matrices</h4>
                 <p>2D indices, access, update, traversals, sum, mean, largest, row/column sums, identity, transpose, symmetry and jagged arrays.</p>
-                <div class="module-footer"><span>14 simulators</span><strong>Open →</strong></div>
+                <div class="module-footer"><span>14 simulators</span></div>
                 <a class="module-link" href="./simuladores/matrizes/">Open the matrix simulators</a>
               </article>
               <article class="module-card available" data-keywords="stack lifo empilhar desempilhar array stack lifo push pop array">
                 <div class="module-number"><span>DS · 03</span></div>
-                <div class="module-icon" aria-hidden="true">↥</div>
+                <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 3v18h14V3" /><rect x="8" y="15" width="8" height="3" rx="1.2" /><rect x="8" y="10" width="8" height="3" rx="1.2" /></svg></div>
                 <h4>Static Stacks</h4>
                 <p>Creation, isFull, isEmpty, push, pop, peek, size and show on a static stack.</p>
-                <div class="module-footer"><span>8 simulators</span><strong>Open →</strong></div>
+                <div class="module-footer"><span>8 simulators</span></div>
                 <a class="module-link" href="./simuladores/pilhas/">Open the stack simulators</a>
               </article>
               <article class="module-card available" data-keywords="queue fifo enfileirar desenfileirar array queue fifo enqueue dequeue array">
                 <div class="module-number"><span>DS · 04</span></div>
-                <div class="module-icon" aria-hidden="true">⇥</div>
+                <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="7" y="8" width="10" height="8" rx="1.2" /><path d="M12 8v8M1 12h4M3.5 10l2 2-2 2M18.5 12h4M20.5 10l2 2-2 2" /></svg></div>
                 <h4>Static Queues</h4>
                 <p>Creation, isFull, isEmpty, enqueue, dequeue, peek and show on a static queue.</p>
-                <div class="module-footer"><span>7 simulators</span><strong>Open →</strong></div>
+                <div class="module-footer"><span>7 simulators</span></div>
                 <a class="module-link" href="./simuladores/filas/">Open the queue simulators</a>
               </article>
               <article class="module-card available" data-keywords="list array sequencial list array sequential">
                 <div class="module-number"><span>DS · 05</span></div>
-                <div class="module-icon" aria-hidden="true">○→○</div>
+                <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="4" width="3" height="3" rx="1.2" /><rect x="3" y="10.5" width="3" height="3" rx="1.2" /><rect x="3" y="17" width="3" height="3" rx="1.2" /><path d="M10 5.5h11M10 12h11M10 18.5h11" /></svg></div>
                 <h4>Static Lists</h4>
                 <p>Creation, isFull, isEmpty, add, remove, set, get, show and size on a static list.</p>
-                <div class="module-footer"><span>9 simulators</span><strong>Open →</strong></div>
+                <div class="module-footer"><span>9 simulators</span></div>
                 <a class="module-link" href="./simuladores/listas/">Open the list simulators</a>
               </article>
               <article class="module-card available" data-keywords="no node ponteiro referencia heap memoria garbage collector gc new node pointer reference heap memory garbage collector gc new dynamic allocation">
                 <div class="module-number"><span>DS · 06</span></div>
-                <div class="module-icon" aria-hidden="true">▤</div>
+                <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="4" y="4" width="16" height="16" rx="1.2" stroke-dasharray="2.5 2.5"/><path d="M12 8.5v7M8.5 12h7" /></svg></div>
                 <h4>Dynamic Allocation</h4>
                 <p>Variables and references, null, the Node class, creating and linking nodes, traversal and losing a reference to the Garbage Collector.</p>
-                <div class="module-footer"><span>6 simulators</span><strong>Open →</strong></div>
+                <div class="module-footer"><span>6 simulators</span></div>
                 <a class="module-link" href="./simuladores/alocacao-dinamica/">Open the dynamic allocation simulators</a>
               </article>
               <article class="module-card available" data-keywords="stack lifo empilhar desempilhar encadeada no node stack lifo push pop linked node">
                 <div class="module-number"><span>DS · 07</span></div>
-                <div class="module-icon" aria-hidden="true">⛓</div>
+                <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="6" y="2" width="12" height="6" rx="1.2" /><rect x="6" y="16" width="12" height="6" rx="1.2" /><path d="M12 8v7M9.5 12.5L12 15l2.5-2.5" /></svg></div>
                 <h4>Dynamic Stacks</h4>
                 <p>Creation, isEmpty, push, pop, peek, size and display on a linked stack, with no maximum size.</p>
-                <div class="module-footer"><span>7 simulators</span><strong>Open →</strong></div>
+                <div class="module-footer"><span>7 simulators</span></div>
                 <a class="module-link" href="./simuladores/pilhas-dinamicas/">Open the dynamic stack simulators</a>
               </article>
               <article class="module-card available" data-keywords="queue fifo enfileirar desenfileirar encadeada no node queue fifo enqueue dequeue linked node">
                 <div class="module-number"><span>DS · 08</span></div>
-                <div class="module-icon" aria-hidden="true">⛓</div>
+                <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="7" cy="12" r="3"/><circle cx="17" cy="12" r="3"/><path d="M1 12h3M10 12h4M20 12h3M21 10l2 2-2 2M12 10l2 2-2 2" /></svg></div>
                 <h4>Dynamic Queues</h4>
                 <p>Creation, isEmpty, enqueue, dequeue, peek, size and show on a linked queue, with no maximum size.</p>
-                <div class="module-footer"><span>7 simulators</span><strong>Open →</strong></div>
+                <div class="module-footer"><span>7 simulators</span></div>
                 <a class="module-link" href="./simuladores/filas-dinamicas/">Open the dynamic queue simulators</a>
               </article>
               <article class="module-card available" data-keywords="linked list lista ligada encadeada no node linked list node">
                 <div class="module-number"><span>DS · 09</span></div>
-                <div class="module-icon" aria-hidden="true">⛓</div>
+                <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="1.5" y="9" width="8" height="6" rx="1.2" /><rect x="13" y="9" width="8" height="6" rx="1.2" /><path d="M6.5 9v6M18 9v6M8 12h5M11 10l2 2-2 2" /></svg></div>
                 <h4>Dynamic Lists</h4>
                 <p>Creation, isEmpty, insertAtFront, insertAtBack, insertAtPosition, removeAtFront, removeAtBack, remove, find and show on a linked list.</p>
-                <div class="module-footer"><span>10 simulators</span><strong>Open →</strong></div>
+                <div class="module-footer"><span>10 simulators</span></div>
                 <a class="module-link" href="./simuladores/listas-dinamicas/">Open the dynamic list simulators</a>
               </article>
             </div>
@@ -175,63 +173,63 @@
             <div class="module-grid">
               <article class="module-card available" data-keywords="circular linked list lista ligada encadeada no node circular linked list node">
                 <div class="module-number"><span>DS · 10</span></div>
-                <div class="module-icon" aria-hidden="true">↺</div>
+                <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="5" r="2.6"/><circle cx="5" cy="17" r="2.6"/><circle cx="19" cy="17" r="2.6"/><path d="M9.8 6.5C7 8.500 5.500 11 5 14.400M7.600 17.800c3 1 5.800 1 8.800 0M19 14.400c-.5-3.400-2-5.900-4.800-7.900" /></svg></div>
                 <h4>Circular Lists</h4>
                 <p>Creation, insertAtStart, insertAtEnd, deleteNode and show on a circular linked list, with no tail pointer.</p>
-                <div class="module-footer"><span>5 simulators</span><strong>Open →</strong></div>
+                <div class="module-footer"><span>5 simulators</span></div>
                 <a class="module-link" href="./simuladores/listas-circulares/">Open the circular list simulators</a>
               </article>
               <article class="module-card available" data-keywords="doubly linked list lista ligada anterior proximo prev next no node doubly linked list previous next prev node">
                 <div class="module-number"><span>DS · 11</span></div>
-                <div class="module-icon" aria-hidden="true">⇄</div>
+                <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="1.5" y="8" width="6" height="8" rx="1.2" /><rect x="16.5" y="8" width="6" height="8" rx="1.2" /><path d="M8 10h7.5M13.500 8l2 2-2 2M16 14H8.500M10.500 12l-2 2 2 2" /></svg></div>
                 <h4>Doubly Linked Lists</h4>
                 <p>Creation, insertAtStart, insertAtEnd, removeNode and show on a list with next and previous pointers.</p>
-                <div class="module-footer"><span>5 simulators</span><strong>Open →</strong></div>
+                <div class="module-footer"><span>5 simulators</span></div>
                 <a class="module-link" href="./simuladores/listas-duplamente-encadeadas/">Open the doubly linked list simulators</a>
               </article>
               <article class="module-card available" data-keywords="hash map dicionario colisao dispersao chave hash table map dictionary collision key probing chaining">
                 <div class="module-number"><span>DS · 12</span></div>
-                <div class="module-icon" aria-hidden="true">#</div>
+                <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9 3L7 21M17 3l-2 18M4 9h17M3 15h17" /></svg></div>
                 <h4>Hash Tables</h4>
                 <p>Hash function, open addressing with linear probing and separate chaining: create, add, search, remove and display.</p>
-                <div class="module-footer"><span>12 simulators</span><strong>Open →</strong></div>
+                <div class="module-footer"><span>12 simulators</span></div>
                 <a class="module-link" href="./simuladores/tabelas-hash/">Open the hash table simulators</a>
               </article>
               <article class="module-card available" data-keywords="bst binary search tree arvore folha raiz sucessor bst binary search tree leaf root successor">
                 <div class="module-number"><span>DS · 13</span></div>
-                <div class="module-icon" aria-hidden="true">⋔</div>
+                <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="5" r="2.2"/><circle cx="6" cy="17" r="2.2"/><circle cx="18" cy="17" r="2.2"/><path d="M10.800 6.900L7.200 15.100M13.200 6.900l3.600 8.200" /></svg></div>
                 <h4>Binary Search Tree</h4>
                 <p>Node, anatomy and the BST rule; insert, build the tree, search and remove (leaf, one child and two children, using the in-order successor).</p>
-                <div class="module-footer"><span>7 simulators</span><strong>Open →</strong></div>
+                <div class="module-footer"><span>7 simulators</span></div>
                 <a class="module-link" href="./simuladores/arvore-binaria-busca/">Open the binary search tree simulators</a>
               </article>
               <article class="module-card available" data-keywords="preorder inorder postorder pre ordem pos ordem bfs dfs largura profundidade percurso travessia recursao fatorial pilha fila preorder inorder postorder pre-order in-order post-order bfs dfs breadth depth traversal recursion factorial stack queue">
                 <div class="module-number"><span>DS · 14</span></div>
-                <div class="module-icon" aria-hidden="true">⇢</div>
+                <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="6" r="2.2"/><circle cx="7" cy="15" r="2.2"/><circle cx="17" cy="15" r="2.2"/><path d="M10.900 8L8.100 13M13.100 8l2.800 5" /><path d="M2 17c1 6 19 6 20-2M19.500 16.500L22 14l1 3.500" stroke-dasharray="2.5 2.5"/></svg></div>
                 <h4>Binary Tree Traversals</h4>
                 <p>Recursion with the factorial; depth-first traversals (pre-order, in-order and post-order) with the call stack and breadth-first with the queue; DFS versus BFS compared.</p>
-                <div class="module-footer"><span>6 simulators</span><strong>Open →</strong></div>
+                <div class="module-footer"><span>6 simulators</span></div>
                 <a class="module-link" href="./simuladores/percursos-arvores-binarias/">Open the binary tree traversal simulators</a>
               </article>
               <article class="module-card available" data-keywords="avl balanceada balanceamento fator rotacao rotation ll rr lr rl altura balanced tree adelson velskii landis avl balanced balance factor rotation ll rr lr rl height tree adelson velskii landis">
                 <div class="module-number"><span>DS · 15</span></div>
-                <div class="module-icon" aria-hidden="true">⚖︎</div>
+                <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 4v16M8 20h8M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z" /></svg></div>
                 <h4>AVL Tree</h4>
                 <p>Height and balance factor, single and double rotations (LL, RR, LR and RL), insert, build the tree and remove with rebalancing.</p>
-                <div class="module-footer"><span>7 simulators</span><strong>Open →</strong></div>
+                <div class="module-footer"><span>7 simulators</span></div>
                 <a class="module-link" href="./simuladores/arvore-avl/">Open the AVL tree simulators</a>
               </article>
               <article class="module-card available" data-keywords="btree b tree arvore b pagina chave grau ordem split divisao mediana fusao overflow predecessor sucessor rotacao btree b-tree b tree page key degree order split median merge overflow predecessor successor rotation">
                 <div class="module-number"><span>DS · 16</span></div>
-                <div class="module-icon" aria-hidden="true">⌘</div>
+                <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="5" y="3" width="14" height="6" rx="1.2" /><path d="M9.700 3v6M14.300 3v6M7 9l-3 6M12 9v6M17 9l3 6" /><rect x="1.5" y="15" width="5" height="5" rx="1.2" /><rect x="9.5" y="15" width="5" height="5" rx="1.2" /><rect x="17.5" y="15" width="5" height="5" rx="1.2" /></svg></div>
                 <h4>B-Tree</h4>
                 <p>Properties (order, keys and children per node), search, insertion with node splits and the median, build the tree and removal (leaf, predecessor, successor, merge and rotation).</p>
-                <div class="module-footer"><span>5 simulators</span><strong>Open →</strong></div>
+                <div class="module-footer"><span>5 simulators</span></div>
                 <a class="module-link" href="./simuladores/arvore-b/">Open the B-tree simulators</a>
               </article>
               <article class="module-card" data-keywords="graph bfs dfs largura profundidade vertice aresta graph bfs dfs breadth depth vertex edge">
                 <div class="module-number"><span>DS · 17</span><span class="module-state">Coming soon</span></div>
-                <div class="module-icon" aria-hidden="true">◎</div>
+                <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="5" r="2.2"/><circle cx="17" cy="19" r="2.2"/><circle cx="6" cy="17" r="2.2"/><path d="M7.200 5.900l9.600-.700M5.300 8.200l.500 6.600M8.200 17.400l6.600 1.200M18.700 7.200l-1.400 9.600M6.700 7.500l8.600 10" /></svg></div>
                 <h4>Graphs</h4>
                 <p>Representations, BFS, DFS and path visualization.</p>
                 <div class="module-footer"><span>Future expansion</span></div>
@@ -241,120 +239,119 @@
         </div>
         <div id="algoritmos" class="catalog-panel" role="tabpanel" aria-labelledby="tab-algoritmos" hidden>
           <h2 class="panel-title">Algorithms <span class="panel-count"></span></h2>
-          <p class="panel-intro">Watch the algorithm run step by step, follow the cost of each operation and find out how it behaves with different inputs.</p>
           <div class="module-group">
             <div class="group-heading"><h3>ALG · Recursion, searching and sorting methods</h3><span class="group-count"></span></div>
             <div class="module-grid">
               <article class="module-card available" data-keywords="recursao recursividade recursivo recursiva pilha de chamadas caso base soma fatorial vetor maior string inverter stack overflow estouro iterativo laco recursion recursive call stack base case sum factorial array largest string reverse stack overflow iterative loop">
                 <div class="module-number"><span>ALG · 01</span></div>
-                <div class="module-icon" aria-hidden="true">↻</div>
+                <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="2" y="2" width="20" height="20" rx="1.2" /><rect x="6" y="6" width="12" height="12" rx="1.2" /><rect x="10" y="10" width="4" height="4" rx="1.2" /></svg></div>
                 <h4>Recursion</h4>
                 <p>Sum, factorial, the largest element of an array and reversing a string, each with the call stack step by step; a loop instead of recursion and the unreachable base case (stack overflow).</p>
-                <div class="module-footer"><span>6 simulators</span><strong>Open →</strong></div>
+                <div class="module-footer"><span>6 simulators</span></div>
                 <a class="module-link" href="./simuladores/recursao/">Open the Recursion simulators</a>
               </article>
               <article class="module-card available" data-keywords="busca buscas buscar pesquisa sequencial linear binaria binario dividir conquistar iterativa recursiva logaritmo complexidade vetor ordenado search searching find sequential linear binary divide conquer iterative recursive logarithm complexity array sorted">
                 <div class="module-number"><span>ALG · 02</span></div>
-                <div class="module-icon" aria-hidden="true">⌕</div>
+                <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.500 15.500L21 21" /></svg></div>
                 <h4>Searching</h4>
                 <p>Sequential search (plain and on a sorted array) and binary search (iterative and recursive, with the call stack), and the cost comparison: best, average and worst case and the logarithmic growth.</p>
-                <div class="module-footer"><span>7 simulators</span><strong>Open →</strong></div>
+                <div class="module-footer"><span>7 simulators</span></div>
                 <a class="module-link" href="./simuladores/buscas/">Open the Searching simulators</a>
               </article>
               <article class="module-card available" data-keywords="bogosort bogo aleatorio embaralhar ordenar ordenacao fatorial bogosort bogo random shuffle sort sorting factorial shotgun">
                 <div class="module-number"><span>ALG · 03</span></div>
-                <div class="module-icon" aria-hidden="true">⚄</div>
+                <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="3" width="18" height="18" rx="1.2" /><circle cx="8" cy="8" r="1.1" fill="currentColor"/><circle cx="16" cy="8" r="1.1" fill="currentColor"/><circle cx="12" cy="12" r="1.1" fill="currentColor"/><circle cx="8" cy="16" r="1.1" fill="currentColor"/><circle cx="16" cy="16" r="1.1" fill="currentColor"/></svg></div>
                 <h4>Shotgun Sort</h4>
                 <p>The isSorted check, shuffling until it gets lucky and the cost analysis: why n! makes it the worst sorting algorithm.</p>
-                <div class="module-footer"><span>3 simulators</span><strong>Open →</strong></div>
+                <div class="module-footer"><span>3 simulators</span></div>
                 <a class="module-link" href="./simuladores/shotgun-sort/">Open the Shotgun Sort simulators</a>
               </article>
               <article class="module-card available" data-keywords="selecao ordenar ordenacao selection sort sorting">
                 <div class="module-number"><span>ALG · 04</span></div>
-                <div class="module-icon" aria-hidden="true">⇅</div>
+                <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 14V9M9 14V3M14 14v-3M19 14V6M14 22v-5M11.500 19.500L14 17l2.500 2.500" /></svg></div>
                 <h4>Selection Sort</h4>
                 <p>Finding the smallest value, swapping it with the first position of the sub-array, time and space complexity, adaptivity and stability.</p>
-                <div class="module-footer"><span>5 simulators</span><strong>Open →</strong></div>
+                <div class="module-footer"><span>5 simulators</span></div>
                 <a class="module-link" href="./simuladores/selection-sort/">Open the Selection Sort simulators</a>
               </article>
               <article class="module-card available" data-keywords="bolha ordenar ordenacao bubble sort sorting">
                 <div class="module-number"><span>ALG · 05</span></div>
-                <div class="module-icon" aria-hidden="true">◌</div>
+                <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="6" cy="17" r="3"/><circle cx="14" cy="13" r="4.5"/><circle cx="17" cy="4.5" r="2.5"/><circle cx="7" cy="7" r="1.8"/></svg></div>
                 <h4>Bubble Sort</h4>
                 <p>The sweep that pushes the largest value to the end, the classroom algorithm and its optimized version, time and space complexity, adaptivity and stability.</p>
-                <div class="module-footer"><span>6 simulators</span><strong>Open →</strong></div>
+                <div class="module-footer"><span>6 simulators</span></div>
                 <a class="module-link" href="./simuladores/bubble-sort/">Open the Bubble Sort simulators</a>
               </article>
               <article class="module-card available" data-keywords="insercao ordenar ordenacao insertion sort sorting">
                 <div class="module-number"><span>ALG · 06</span></div>
-                <div class="module-icon" aria-hidden="true">⤵</div>
+                <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 21v-5M8 21v-8M18 21V8M13 2v12M10.500 11.500L13 14l2.500-2.500" /><path d="M13 21v-4" stroke-dasharray="2.5 2.5"/></svg></div>
                 <h4>Insertion Sort</h4>
                 <p>Inserting an element into the sorted sub-array, the full algorithm, time (best and worst case) and space complexity, adaptivity and stability.</p>
-                <div class="module-footer"><span>5 simulators</span><strong>Open →</strong></div>
+                <div class="module-footer"><span>5 simulators</span></div>
                 <a class="module-link" href="./simuladores/insertion-sort/">Open the Insertion Sort simulators</a>
               </article>
               <article class="module-card available" data-keywords="mergesort intercalacao intercalar dividir conquistar recursao recursivo ordenar ordenacao mergesort merge divide conquer recursion recursive sort sorting">
                 <div class="module-number"><span>ALG · 07</span></div>
-                <div class="module-icon" aria-hidden="true">⋈</div>
+                <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 3c0 7 8 6 8 12M20 3c0 7-8 6-8 12M12 15v6M9 18.500l3 3 3-3" /></svg></div>
                 <h4>Merge Sort</h4>
                 <p>Splitting the array in half, merging two halves with the auxiliary array B, the full algorithm with the call stack, time and space complexity, adaptivity and stability.</p>
-                <div class="module-footer"><span>6 simulators</span><strong>Open →</strong></div>
+                <div class="module-footer"><span>6 simulators</span></div>
                 <a class="module-link" href="./simuladores/merge-sort/">Open the Merge Sort simulators</a>
               </article>
               <article class="module-card available" data-keywords="quicksort rapido pivo particionar particao dividir conquistar recursao recursivo ordenar ordenacao quicksort quick pivot partition divide conquer recursion recursive sort sorting">
                 <div class="module-number"><span>ALG · 08</span></div>
-                <div class="module-icon" aria-hidden="true">⇋</div>
+                <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M13 2L4 14h7l-1 8 9-12h-7z" /></svg></div>
                 <h4>Quick Sort</h4>
                 <p>Partitioning the array around the pivot, the full algorithm with the call stack, time complexity (best and worst case), adaptivity and stability.</p>
-                <div class="module-footer"><span>5 simulators</span><strong>Open →</strong></div>
+                <div class="module-footer"><span>5 simulators</span></div>
                 <a class="module-link" href="./simuladores/quick-sort/">Open the Quick Sort simulators</a>
               </article>
               <article class="module-card available" data-keywords="heapsort heap monte arvore binaria completa max-heap criaheap arrumaheap selecao ordenar ordenacao heapsort heap binary tree complete max-heap buildheap heapify selection sort sorting">
                 <div class="module-number"><span>ALG · 09</span></div>
-                <div class="module-icon" aria-hidden="true">△</div>
+                <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3L2 21h20zM8.700 9h6.600M5.400 15h13.200" /></svg></div>
                 <h4>Heap Sort</h4>
                 <p>The binary heap (array and tree), heapify and buildHeap, the full algorithm with the call stack, time complexity, adaptivity and stability.</p>
-                <div class="module-footer"><span>7 simulators</span><strong>Open →</strong></div>
+                <div class="module-footer"><span>7 simulators</span></div>
                 <a class="module-link" href="./simuladores/heap-sort/">Open the Heap Sort simulators</a>
               </article>
               <article class="module-card available" data-keywords="bucket baldes buckets distribuicao faixa ordenar ordenacao linear sem comparacao insertion bucket buckets distribution range sort sorting linear no comparison insertion">
                 <div class="module-number"><span>ALG · 10</span></div>
-                <div class="module-icon" aria-hidden="true">▤</div>
+                <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 8h18l-2.500 13h-13zM7 8a5 5 0 0110 0" /></svg></div>
                 <h4>Bucket Sort</h4>
                 <p>The bucket formula, the distribution, the sorting of each list and the merge, the full algorithm, time complexity (best and worst case), adaptivity and stability.</p>
-                <div class="module-footer"><span>4 simulators</span><strong>Open →</strong></div>
+                <div class="module-footer"><span>4 simulators</span></div>
                 <a class="module-link" href="./simuladores/bucket-sort/">Open the Bucket Sort simulators</a>
               </article>
               <article class="module-card available" data-keywords="counting contagem contar vetor auxiliar count ordenar ordenacao linear sem comparacao inteiros estavel soma acumulada counting count auxiliary array sort sorting linear no comparison integers stable running sum">
                 <div class="module-number"><span>ALG · 11</span></div>
-                <div class="module-icon" aria-hidden="true">∑</div>
+                <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 5v14M8 5v14M12 5v14M16 5v14M2 16l18-8" /></svg></div>
                 <h4>Counting Sort</h4>
                 <p>The counting array, rewriting the sorted array, the stable version with a running sum, time complexity (n + largest), adaptivity and stability.</p>
-                <div class="module-footer"><span>4 simulators</span><strong>Open →</strong></div>
+                <div class="module-footer"><span>4 simulators</span></div>
                 <a class="module-link" href="./simuladores/counting-sort/">Open the Counting Sort simulators</a>
               </article>
               <article class="module-card available" data-keywords="radix digitos digito lsd msd unidades dezenas centenas ordenar ordenacao linear sem comparacao buckets counting radix digits digit lsd msd units tens hundreds sort sorting linear no comparison buckets counting">
                 <div class="module-number"><span>ALG · 12</span></div>
-                <div class="module-icon" aria-hidden="true">⇵</div>
+                <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="2" y="6" width="6" height="12" rx="1.2" /><rect x="9" y="6" width="6" height="12" rx="1.2" /><rect x="16" y="6" width="6" height="12" rx="1.2" fill="currentColor" fill-opacity=".35"/><path d="M5 9.500v5M12 9.500v5M19 9.500v5" /></svg></div>
                 <h4>Radix Sort</h4>
                 <p>Sorting digit by digit with buckets and with Counting Sort, LSD × MSD, time complexity (k · n), adaptivity and why stability is indispensable.</p>
-                <div class="module-footer"><span>6 simulators</span><strong>Open →</strong></div>
+                <div class="module-footer"><span>6 simulators</span></div>
                 <a class="module-link" href="./simuladores/radix-sort/">Open the Radix Sort simulators</a>
               </article>
               <article class="module-card available" data-keywords="parcial partial partialsort top n k menores maiores selecao insercao heap quick ordenar ordenacao banco de dados partial partialsort top n k smallest largest selection insertion heap quick sort sorting database">
                 <div class="module-number"><span>ALG · 13</span></div>
-                <div class="module-icon" aria-hidden="true">⇤</div>
+                <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 21v-4M8 21v-9M13 21V7" /><path d="M18 21V11M22 21v-6" stroke-dasharray="2.5 2.5"/><path d="M2 4h13" /></svg></div>
                 <h4>Partial Sorting</h4>
                 <p>Getting only the k smallest: partial Selection, Insertion, Heapsort and Quicksort step by step, and the cost comparison for each value of k.</p>
-                <div class="module-footer"><span>5 simulators</span><strong>Open →</strong></div>
+                <div class="module-footer"><span>5 simulators</span></div>
                 <a class="module-link" href="./simuladores/ordenacao-parcial/">Open the Partial Sorting simulators</a>
               </article>
               <article class="module-card available" data-keywords="mista hibrida hibrido hybrid introsort quicksort mergesort insertion cutoff mediana de tres profundidade heapsort ordenar ordenacao hybrid mixed introsort quicksort mergesort insertion cutoff median of three depth limit heapsort sort sorting">
                 <div class="module-number"><span>ALG · 14</span></div>
-                <div class="module-icon" aria-hidden="true">⊕</div>
+                <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="9" cy="12" r="6.5"/><circle cx="15" cy="12" r="6.5"/></svg></div>
                 <h4>Hybrid Sorting</h4>
                 <p>Quick + Insertion, Merge + Insertion and Introsort (Quick Sort with Heap Sort as a backup), with the CUTOFF, the median-of-three, adaptivity and stability.</p>
-                <div class="module-footer"><span>5 simulators</span><strong>Open →</strong></div>
+                <div class="module-footer"><span>5 simulators</span></div>
                 <a class="module-link" href="./simuladores/ordenacao-mista/">Open the Hybrid Sorting simulators</a>
               </article>
             </div>
@@ -364,34 +361,34 @@
             <div class="module-grid">
               <article class="module-card available" data-keywords="guloso gulosos greedy escolha gulosa troco moedas coin change selecao de atividades agenda intervalos mochila fracionaria knapsack razao valor peso otimo programacao dinamica greedy algorithm greedy choice coin change coins making change activity selection scheduling intervals fractional knapsack value weight ratio optimal dynamic programming">
                 <div class="module-number"><span>ALG · 15</span></div>
-                <div class="module-icon" aria-hidden="true">¢</div>
+                <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.700 3.600 3 8 3s8-1.300 8-3V6M4 12v6c0 1.700 3.600 3 8 3s8-1.300 8-3v-6" /></svg></div>
                 <h4>Greedy Algorithms</h4>
                 <p>The greedy choice in coin change, the pseudocode step by step, when greedy fails and coin systems, activity selection on the timeline and the fractional and 0/1 knapsack.</p>
-                <div class="module-footer"><span>8 simulators</span><strong>Open →</strong></div>
+                <div class="module-footer"><span>8 simulators</span></div>
                 <a class="module-link" href="./simuladores/algoritmos-gulosos/">Open the Greedy Algorithms simulators</a>
               </article>
               <article class="module-card available" data-keywords="programacao dinamica pd dynamic programming dp memoization memorizacao top down bottom up tabulacao subproblemas sobrepostos subestrutura otima fibonacci caminhos grade troco moedas formas corte de hastes barra mochila 0/1 knapsack arvore de chamadas dynamic programming dp memoization top down bottom up tabulation overlapping subproblems optimal substructure fibonacci grid paths unique paths coin change ways rod cutting 0/1 knapsack call tree">
                 <div class="module-number"><span>ALG · 16</span></div>
-                <div class="module-icon" aria-hidden="true">▦</div>
+                <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="3" width="18" height="18" rx="1.2" /><path d="M9 3v18M15 3v18M3 9h18M3 15h18" /><rect x="3" y="3" width="6" height="6" rx="1.2" fill="currentColor" fill-opacity=".4" stroke="none"/><rect x="9" y="9" width="6" height="6" rx="1.2" fill="currentColor" fill-opacity=".4" stroke="none"/><rect x="15" y="15" width="6" height="6" rx="1.2" fill="currentColor" fill-opacity=".4" stroke="none"/></svg></div>
                 <h4>Dynamic Programming</h4>
                 <p>Fibonacci, grid paths, coin change, rod cutting and the 0/1 knapsack: plain recursion with the call tree, top-down (memoization) and bottom-up (tabulation), step by step.</p>
-                <div class="module-footer"><span>14 simulators</span><strong>Open →</strong></div>
+                <div class="module-footer"><span>14 simulators</span></div>
                 <a class="module-link" href="./simuladores/programacao-dinamica/">Open the Dynamic Programming simulators</a>
               </article>
               <article class="module-card available" data-keywords="backtracking retrocesso voltar atras busca em profundidade dfs labirinto n rainhas oito rainhas tabuleiro xadrez subset sum soma de subconjuntos subconjunto poda arvore de busca forca bruta combinatoria backtracking go back depth first search dfs maze n queens eight queens chessboard board subset sum subsets pruning search tree brute force combinatorics">
                 <div class="module-number"><span>ALG · 17</span></div>
-                <div class="module-icon" aria-hidden="true">↩</div>
+                <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9 5L4 10l5 5M4 10h10a6 6 0 010 12h-3" /></svg></div>
                 <h4>Backtracking</h4>
                 <p>The maze with the generic pseudocode, N-Queens (all solutions, the first solution and the count) and Subset-Sum: try, check, advance and go back, with the search tree and pruning.</p>
-                <div class="module-footer"><span>6 simulators</span><strong>Open →</strong></div>
+                <div class="module-footer"><span>6 simulators</span></div>
                 <a class="module-link" href="./simuladores/backtracking/">Open the Backtracking simulators</a>
               </article>
               <article class="module-card available" data-keywords="branch and bound ramificacao e limitacao limite bound poda otimista melhor solucao mochila 0/1 knapsack razao valor peso caixeiro viajante tsp rota menor custo arvore de busca backtracking otimizacao combinatoria branch and bound bound pruning optimistic best solution 0/1 knapsack value weight ratio traveling salesman tsp route lowest cost search tree backtracking combinatorial optimization">
                 <div class="module-number"><span>ALG · 18</span></div>
-                <div class="module-icon" aria-hidden="true">✂</div>
+                <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.500 8L20 19M8.500 16L20 5" /></svg></div>
                 <h4>Branch and Bound</h4>
                 <p>The 0/1 knapsack with the simple bound and the value/weight ratio bound, the comparison with backtracking and the traveling salesman: branch, bound and prune the branches that cannot beat the best solution.</p>
-                <div class="module-footer"><span>4 simulators</span><strong>Open →</strong></div>
+                <div class="module-footer"><span>4 simulators</span></div>
                 <a class="module-link" href="./simuladores/branch-and-bound/">Open the Branch and Bound simulators</a>
               </article>
             </div>
