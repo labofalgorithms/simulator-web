@@ -51,7 +51,7 @@ const ALT = {
   name: 'alt',
   lines: [
     [tr('Função altura(nó)', 'Function height(node)'), 'head'],
-    tr('  Se nó é NULL então', '  If node is NULL then'),
+    [tr('  Se nó é NULL então', '  If node is NULL then'), 'test'],
     tr('    // Para nós inexistentes, a altura é -1', '    // For nonexistent nodes, the height is -1'),
     [tr('    Retornar -1', '    Return -1'), 'nullRet'],
     tr('  Fim se', '  End if'),
@@ -64,7 +64,7 @@ const FB = {
   name: 'fb',
   lines: [
     [tr('Função fatorDeBalanceamento(nó)', 'Function balanceFactor(node)'), 'head'],
-    tr('  Se nó é NULL então', '  If node is NULL then'),
+    [tr('  Se nó é NULL então', '  If node is NULL then'), 'test'],
     [tr('    Retornar 0', '    Return 0'), 'nullRet'],
     tr('  Fim se', '  End if'),
     [tr('  Retornar altura(nó.esquerdo) - altura(nó.direito)', '  Return height(node.left) - height(node.right)'), 'ret'],
@@ -240,12 +240,12 @@ const REM = {
 const MENOR = {
   name: 'min',
   lines: [
-    tr('Função menorValorNo(nó)', 'Function minValueNode(node)'),
-    tr('  atual ← nó', '  current ← node'),
-    tr('  Enquanto atual.esquerdo ≠ NULL faça', '  While current.left ≠ NULL do'),
-    tr('    atual ← atual.esquerdo', '    current ← current.left'),
+    [tr('Função menorValorNo(nó)', 'Function minValueNode(node)'), 'head'],
+    [tr('  atual ← nó', '  current ← node'), 'init'],
+    [tr('  Enquanto atual.esquerdo ≠ NULL faça', '  While current.left ≠ NULL do'), 'loop'],
+    [tr('    atual ← atual.esquerdo', '    current ← current.left'), 'body'],
     tr('  Fim Enquanto', '  End While'),
-    tr('  Retornar atual', '  Return current'),
+    [tr('  Retornar atual', '  Return current'), 'ret'],
     tr('Fim Função', 'End Function'),
   ],
 };
@@ -261,11 +261,9 @@ const PROGRAMS = {
   rotLeft: program([ROT_ESQ, ALT]),
   cases: program([CASES, ROT_DIR, ROT_ESQ]),
   insert: program([INS_WRAP, INS, ROT_DIR, ROT_ESQ, ALT, FB]),
-  build: program([BUILD]),
+  build: program([BUILD, INS_WRAP, INS, ROT_DIR, ROT_ESQ, ALT, FB]),
   remove: program([REM_WRAP, REM, MENOR, ROT_DIR, ROT_ESQ, ALT, FB]),
 };
-// Em "Construir a árvore" todos os passos ficam na linha `inserir(valor)`.
-const BUILD_AT = new Proxy({}, { get: () => 1 });
 
 export const algorithms = [
   {
@@ -471,6 +469,100 @@ const alt = (t, id) => (isId(id) ? t.node(id).h : -1);
 const factor = (t, id) => (isId(id) ? alt(t, t.node(id).left) - alt(t, t.node(id).right) : 0);
 const heightFrom = (t, id) => 1 + Math.max(alt(t, t.node(id).left), alt(t, t.node(id).right));
 
+const asNode = (ctx, id) => (isId(id) ? tr(`o nó ${ctx.val(id)}`, `node ${ctx.val(id)}`) : 'NULL');
+const truth = (value) => (value ? tr('verdadeira', 'true') : tr('falsa', 'false'));
+
+/**
+ * Dentro de uma função auxiliar, o nó atual é o parâmetro `nó` (ou o `nulo` para onde ele aponta).
+ * Devolve a função que volta a apontar `nó` para o de quem chamou.
+ */
+function enterNode({ t }, id, at = null) {
+  const had = 'nó' in t.st.refs;
+  const before = t.st.refs['nó'];
+  const beforeAt = t.st.nullAt['nó'];
+  t.set('nó', isId(id) ? id : null, at);
+  return () => {
+    if (had) t.set('nó', before, beforeAt);
+    else t.clear(['nó']);
+  };
+}
+
+/** Executa `altura(pai.esquerdo)` ou `altura(pai.direito)`: entra na função, testa o nó nulo e retorna. */
+function callHeight(ctx, parentId, side) {
+  const { t, frames, snap, val } = ctx;
+  if (ctx.at('alt.head') === undefined) return;
+  const id = t.node(parentId)[side] ?? null;
+  const marks = { activeIndices: isId(id) ? [id] : [] };
+  const leave = enterNode(ctx, id, { parent: parentId, side });
+  frames.push({ text: tr(`altura(${val(id)})`, `height(${val(id)})`), id: isId(id) ? id : undefined });
+  snap(ctx.at('alt.head'), tr(`Chamando altura(${val(id)})`, `Calling height(${val(id)})`), tr(`O parâmetro nó recebe ${asNode(ctx, id)}.`, `The parameter node receives ${asNode(ctx, id)}.`), 'neutral', marks);
+  snap(ctx.at('alt.test'), tr('Se nó é NULL', 'If node is NULL'), tr(`A condição é ${truth(!isId(id))}.`, `The condition is ${truth(!isId(id))}.`), 'comparison', marks);
+  snap(ctx.at(isId(id) ? 'alt.ret' : 'alt.nullRet'), tr(`Retornar ${alt(t, id)}`, `Return ${alt(t, id)}`), isId(id)
+    ? tr(`A altura guardada no nó ${val(id)} é ${alt(t, id)}.`, `The height stored in node ${val(id)} is ${alt(t, id)}.`)
+    : tr('Um nó que não existe tem altura −1.', 'A node that does not exist has height −1.'), 'success', marks);
+  frames.pop();
+  leave();
+}
+
+/**
+ * `altura(nó.esquerdo)` e `altura(nó.direito)` na mesma linha: entre as duas chamadas a execução volta
+ * para essa linha, com `nó` de novo no nó de quem chamou.
+ */
+function callHeights(ctx, id, line) {
+  const { t, snap, val } = ctx;
+  if (ctx.at('alt.head') === undefined) return;
+  callHeight(ctx, id, 'left');
+  const left = alt(t, t.node(id).left);
+  snap(line, tr(`altura da esquerda = ${left}`, `left height = ${left}`), tr(`A primeira chamada devolveu ${left}. De volta ao nó ${val(id)}, a mesma linha chama altura para o filho direito.`, `The first call returned ${left}. Back at node ${val(id)}, the same line calls height for the right child.`), 'reading', { activeIndices: [id] });
+  callHeight(ctx, id, 'right');
+}
+
+/** Executa `fatorDeBalanceamento(nó)`, entrando nas duas chamadas de `altura`. */
+function callFactor(ctx, id) {
+  const { t, frames, snap, val } = ctx;
+  if (ctx.at('fb.head') === undefined) return;
+  const marks = { activeIndices: isId(id) ? [id] : [] };
+  const leave = enterNode(ctx, id);
+  frames.push({ text: tr(`fatorDeBalanceamento(${val(id)})`, `balanceFactor(${val(id)})`), id: isId(id) ? id : undefined });
+  snap(ctx.at('fb.head'), tr(`Chamando fatorDeBalanceamento(${val(id)})`, `Calling balanceFactor(${val(id)})`), tr(`O parâmetro nó recebe ${asNode(ctx, id)}.`, `The parameter node receives ${asNode(ctx, id)}.`), 'neutral', marks);
+  snap(ctx.at('fb.test'), tr('Se nó é NULL', 'If node is NULL'), tr(`A condição é ${truth(!isId(id))}.`, `The condition is ${truth(!isId(id))}.`), 'comparison', marks);
+  if (isId(id)) {
+    const { left, right } = t.node(id);
+    snap(ctx.at('fb.ret'), tr('Calculando altura(esquerda) − altura(direita)', 'Computing height(left) − height(right)'), tr('Para retornar, a função chama altura duas vezes: primeiro para a subárvore esquerda, depois para a direita.', 'To return, the function calls height twice: first for the left subtree, then for the right one.'), 'reading', marks);
+    callHeights(ctx, id, ctx.at('fb.ret'));
+    snap(ctx.at('fb.ret'), tr(`Retornar ${factor(t, id)}`, `Return ${factor(t, id)}`), tr(`${alt(t, left)} − ${alt(t, right)} = ${factor(t, id)}.`, `${alt(t, left)} − ${alt(t, right)} = ${factor(t, id)}.`), 'success', marks);
+  } else {
+    snap(ctx.at('fb.nullRet'), tr('Retornar 0', 'Return 0'), tr('O fator de balanceamento de um nó nulo é 0.', 'The balance factor of a null node is 0.'), 'success', marks);
+  }
+  frames.pop();
+  leave();
+}
+
+/** Executa `menorValorNo(nó)`: desce pela esquerda até o fim. */
+function callMinimum(ctx, path) {
+  const { frames, snap, val } = ctx;
+  if (ctx.at('min.head') === undefined) return;
+  const { t } = ctx;
+  const leave = enterNode(ctx, path[0]);
+  frames.push({ text: tr(`menorValorNo(${val(path[0])})`, `minValueNode(${val(path[0])})`), id: path[0] });
+  snap(ctx.at('min.head'), tr(`Chamando menorValorNo(${val(path[0])})`, `Calling minValueNode(${val(path[0])})`), tr(`O parâmetro nó recebe o nó ${val(path[0])}, a raiz da subárvore direita.`, `The parameter node receives node ${val(path[0])}, the root of the right subtree.`), 'neutral', { activeIndices: [path[0]] });
+  t.set('atual', path[0]);
+  snap(ctx.at('min.init'), tr('atual ← nó', 'current ← node'), tr(`atual começa no nó ${val(path[0])}.`, `current starts at node ${val(path[0])}.`), 'update', { activeIndices: [path[0]] });
+  path.forEach((id, index) => {
+    const goes = index < path.length - 1;
+    snap(ctx.at('min.loop'), tr('Enquanto atual.esquerdo ≠ NULL', 'While current.left ≠ NULL'), goes
+      ? tr(`${val(id)} tem filho esquerdo: a condição é verdadeira.`, `${val(id)} has a left child: the condition is true.`)
+      : tr(`${val(id)} não tem filho esquerdo: a condição é falsa e o laço termina.`, `${val(id)} has no left child: the condition is false and the loop ends.`), 'comparison', { activeIndices: [id] });
+    if (!goes) return;
+    t.set('atual', path[index + 1]);
+    snap(ctx.at('min.body'), tr('atual ← atual.esquerdo', 'current ← current.left'), tr(`atual desce para o nó ${val(path[index + 1])}.`, `current goes down to node ${val(path[index + 1])}.`), 'update', { activeIndices: [path[index + 1]] });
+  });
+  snap(ctx.at('min.ret'), tr('Retornar atual', 'Return current'), tr(`A função devolve o nó ${val(path.at(-1))}, o menor valor da subárvore.`, `The function returns node ${val(path.at(-1))}, the smallest value of the subtree.`), 'success', { activeIndices: [path.at(-1)], foundIndices: [path.at(-1)] });
+  frames.pop();
+  t.clear(['atual']);
+  leave();
+}
+
 const ROTATION = {
   right: {
     fn: tr('rotacaoDireita', 'rotateRight'), block: 'rotR', pivot: 'y', child: 'x', childSide: 'left', t2Side: 'right',
@@ -541,25 +633,31 @@ function rotate(ctx, dir, pivotId, why = '') {
       : tr(`${pivotValue} passa a ter filho ${field(r.childSide)} nulo, como era T2.`, `${pivotValue} now has a null ${field(r.childSide)} child, just as T2 was.`), 'update', { changedIndices: [pivotId], activeIndices: [pivotId], foundIndices: [childId] });
   }
 
+  if (verbose) {
+    callHeights(ctx, pivotId, L('h1'));
+  }
   const pivotBefore = t.node(pivotId).h;
   const pivotNew = heightFrom(t, pivotId);
   t.setHeight(pivotId, pivotNew);
   if (verbose) {
-    snap(L('h1'), tr(`Atualizando a altura de ${P}`, `Updating the height of ${P}`), tr(`altura(${P}.esquerdo) = ${alt(t, t.node(pivotId).left)} e altura(${P}.direito) = ${alt(t, t.node(pivotId).right)}: nova altura de ${pivotValue} = ${pivotNew} (era ${pivotBefore}). Primeiro o nó que desceu, porque a altura do que sobe depende dela.`, `height(${P}.left) = ${alt(t, t.node(pivotId).left)} and height(${P}.right) = ${alt(t, t.node(pivotId).right)}: new height of ${pivotValue} = ${pivotNew} (it was ${pivotBefore}). First the node that went down, because the height of the one that goes up depends on it.`), 'update', { changedIndices: [pivotId], variables: { 'nova altura': pivotNew } });
+    snap(L('h1'), tr(`Atualizando a altura de ${P}`, `Updating the height of ${P}`), tr(`altura(${P}.esquerdo) = ${alt(t, t.node(pivotId).left)} e altura(${P}.direito) = ${alt(t, t.node(pivotId).right)}: nova altura de ${pivotValue} = ${pivotNew} (era ${pivotBefore}). Primeiro o nó que desceu, porque a altura do que sobe depende dela.`, `height(${P}.left) = ${alt(t, t.node(pivotId).left)} and height(${P}.right) = ${alt(t, t.node(pivotId).right)}: new height of ${pivotValue} = ${pivotNew} (it was ${pivotBefore}). First the node that went down, because the height of the one that goes up depends on it.`), 'update', { activeIndices: [pivotId], changedIndices: [pivotId], variables: { 'nova altura': pivotNew } });
   }
 
+  if (verbose) {
+    callHeights(ctx, childId, L('h2'));
+  }
   const childBefore = t.node(childId).h;
   const childNew = heightFrom(t, childId);
   t.setHeight(childId, childNew);
   if (verbose) {
-    snap(L('h2'), tr(`Atualizando a altura de ${C}`, `Updating the height of ${C}`), tr(`altura(${C}.esquerdo) = ${alt(t, t.node(childId).left)} e altura(${C}.direito) = ${alt(t, t.node(childId).right)}: nova altura de ${val(childId)} = ${childNew} (era ${childBefore}).`, `height(${C}.left) = ${alt(t, t.node(childId).left)} and height(${C}.right) = ${alt(t, t.node(childId).right)}: new height of ${val(childId)} = ${childNew} (it was ${childBefore}).`), 'update', { changedIndices: [childId], variables: { 'nova altura': childNew } });
+    snap(L('h2'), tr(`Atualizando a altura de ${C}`, `Updating the height of ${C}`), tr(`altura(${C}.esquerdo) = ${alt(t, t.node(childId).left)} e altura(${C}.direito) = ${alt(t, t.node(childId).right)}: nova altura de ${val(childId)} = ${childNew} (era ${childBefore}).`, `height(${C}.left) = ${alt(t, t.node(childId).left)} and height(${C}.right) = ${alt(t, t.node(childId).right)}: new height of ${val(childId)} = ${childNew} (it was ${childBefore}).`), 'update', { activeIndices: [childId], changedIndices: [childId], variables: { 'nova altura': childNew } });
   }
 
   const summary = tr(`${r.fn} em ${pivotValue}: ${val(childId)} sobe e ${pivotValue} desce para o ${field(opposite)}. As alturas agora são ${val(childId)} = ${childNew} e ${pivotValue} = ${pivotNew}.`, `${r.fn} at ${pivotValue}: ${val(childId)} goes up and ${pivotValue} goes down to the ${field(opposite)}. The heights are now ${val(childId)} = ${childNew} and ${pivotValue} = ${pivotNew}.`);
   snap(L('ret'), verbose ? tr(`Retornando ${C}`, `Returning ${C}`) : tr(`Rotação em ${pivotValue}`, `Rotation at ${pivotValue}`), verbose
     ? tr(`Retornar ${C}: a função devolve ${val(childId)}, a nova raiz desta subárvore. Quem chamou vai ligar esse nó no lugar de ${pivotValue}.`, `Return ${C}: the function returns ${val(childId)}, the new root of this subtree. The caller will link that node in place of ${pivotValue}.`)
     : `${summary}${why ? ` ${why}` : ''}`, 'update', {
-    foundIndices: [childId], changedIndices: [pivotId], rotation: true, variables: { retorno: val(childId) },
+    activeIndices: [childId], foundIndices: [childId], changedIndices: [pivotId], rotation: true, variables: { retorno: val(childId) },
   });
   frames.pop();
   t.clear([P, C, 'T2']);
@@ -611,6 +709,7 @@ function rebalance(ctx, id, kind, valor) {
   const testLine = (c) => K(`${c.toLowerCase()}Test`);
 
   t.clearFb();
+  if (verbose) callFactor(ctx, id);
   t.setFb(id, bal);
   const mark = { activeIndices: [id], errorIndices: bad ? [id] : [], variables: { [name]: bal } };
   if (verbose || bad) {
@@ -647,6 +746,7 @@ function rebalance(ctx, id, kind, valor) {
         : tr(`${info.heavyText} (FB = ${bal}) é verdadeiro, mas ${info.insert.text(v, fmt(childValue))} é falso: não é o caso ${c}.`, `${info.heavyText} (BF = ${bal}) is true, but ${info.insert.text(v, fmt(childValue))} is false: it is not case ${c}.`);
     } else {
       const childFactor = factor(t, childId);
+      if (verbose) callFactor(ctx, childId);
       t.setFb(childId, childFactor);
       ok = info.remove.pass(childFactor);
       why = ok
@@ -709,7 +809,7 @@ function balanceSteps(tree) {
   };
   walk(tree.root);
 
-  snap(at('alt.head'), tr('A altura guardada em cada nó', 'The height stored in each node'), tr(`Cada nó guarda a própria altura (selo "alt"): altura(nó) devolve nó.altura, ou −1 se o nó for NULO. A árvore tem ${plural(tree.nodes.length, tr('nó', 'node'), tr('nós', 'nodes'))} e altura ${tree.nodes[tree.root].h}. Vamos calcular o FB de cada nó, dos de baixo para os de cima.`, `Each node stores its own height ("h" badge): height(node) returns node.height, or −1 if the node is NULL. The tree has ${plural(tree.nodes.length, tr('nó', 'node'), tr('nós', 'nodes'))} and height ${tree.nodes[tree.root].h}. We will calculate the BF of each node, from the bottom up.`), 'neutral');
+  snap(-1, tr('A altura guardada em cada nó', 'The height stored in each node'), tr(`Cada nó guarda a própria altura (selo "alt"): altura(nó) devolve nó.altura, ou −1 se o nó for NULO. A árvore tem ${plural(tree.nodes.length, tr('nó', 'node'), tr('nós', 'nodes'))} e altura ${tree.nodes[tree.root].h}. Vamos calcular o FB de cada nó, dos de baixo para os de cima.`, `Each node stores its own height ("h" badge): height(node) returns node.height, or −1 if the node is NULL. The tree has ${plural(tree.nodes.length, tr('nó', 'node'), tr('nós', 'nodes'))} and height ${tree.nodes[tree.root].h}. We will calculate the BF of each node, from the bottom up.`), 'neutral');
 
   const good = [];
   const bad = [];
@@ -718,18 +818,21 @@ function balanceSteps(tree) {
     const a = alt(t, left);
     const b = alt(t, right);
     const bal = a - b;
+    t.set('nó', id);
+    callFactor(ctx, id);
     t.setFb(id, bal);
     const wrong = Math.abs(bal) > 1;
     const text = tr(`altura(nó.esquerdo) = ${a}${isId(left) ? '' : ' (sem filho: −1)'} e altura(nó.direito) = ${b}${isId(right) ? '' : ' (sem filho: −1)'}, então FB(${val(id)}) = ${a} − ${b} = ${bal}.`, `height(node.left) = ${a}${isId(left) ? '' : ' (no child: −1)'} and height(node.right) = ${b}${isId(right) ? '' : ' (no child: −1)'}, so BF(${val(id)}) = ${a} − ${b} = ${bal}.`);
     const verdict = wrong
       ? tr(` |FB| > 1: ${val(id)} está desbalanceado (${bal > 0 ? 'esquerda' : 'direita'} mais alta).`, ` |BF| > 1: ${val(id)} is unbalanced (${bal > 0 ? 'left' : 'right'} taller).`)
       : bal === 0 ? tr(' As duas subárvores têm a mesma altura.', ' Both subtrees have the same height.') : tr(` Balanceado: ${bal > 0 ? 'a esquerda' : 'a direita'} é uma mais alta.`, ` Balanced: ${bal > 0 ? 'the left' : 'the right'} is one taller.`);
-    snap([at('fb.ret'), at(isId(left) && isId(right) ? 'alt.ret' : 'alt.nullRet')], tr(`Calculando o FB de ${val(id)}`, `Calculating the BF of ${val(id)}`), `${text}${verdict}`, wrong ? 'warning' : 'comparison', {
+    snap(at('fb.ret'), tr(`Calculando o FB de ${val(id)}`, `Calculating the BF of ${val(id)}`), `${text}${verdict}`, wrong ? 'warning' : 'comparison', {
       activeIndices: [id], foundIndices: [...good], errorIndices: [...bad], variables: { 'nó': val(id), 'FB': bal, 'altura(esq)': a, 'altura(dir)': b },
     });
     if (wrong) bad.push(id); else good.push(id);
   });
 
+  t.clear(['nó']);
   const worst = Math.max(...order.map((id) => Math.abs(factor(t, id))));
   const isAvl = bad.length === 0;
   snap(at('fb.ret'), isAvl ? tr('É uma árvore AVL', 'It is an AVL tree') : tr('Não é uma árvore AVL', 'It is not an AVL tree'), isAvl
@@ -791,7 +894,7 @@ function rotationSteps(tree, dir, wanted) {
   snap(ctx.at(`${r.block}.ret`), tr('O chamador liga o retorno', 'The caller links the return value'), tr(`${link
     ? `O código que chamou ${r.fn} (por exemplo, nó.${sideName(link.side)} ← ${r.fn}(...)) guarda o retorno: ${val(link.parent)}.${sideName(link.side)} passa a ser ${val(up)}.`
     : `O código que chamou ${r.fn} (raiz ← ${r.fn}(raiz)) guarda o retorno: raiz passa a apontar para ${val(up)}.`} A subárvore girada está no lugar.${refreshed.length ? ` A altura dos ancestrais é recalculada na volta (${refreshedList}).` : ''} Percurso em ordem: ${before} antes, ${after} depois — ${before === after ? 'a mesma sequência' : 'diferente (algo deu errado)'}.`, `${link ? `The code that called ${r.fn} (for example, node.${sideName(link.side)} ← ${r.fn}(...)) stores the return value: ${val(link.parent)}.${sideName(link.side)} becomes ${val(up)}.` : `The code that called ${r.fn} (root ← ${r.fn}(root)) stores the return value: root now points to ${val(up)}.`} The rotated subtree is in place.${refreshed.length ? ` The height of the ancestors is recalculated on the way back (${refreshedList}).` : ''} In-order traversal: ${before} before, ${after} after — ${before === after ? 'the same sequence' : 'different (something went wrong)'}.`), 'done', {
-    foundIndices: [up], changedIndices: link ? [link.parent, ...refreshed.map((item) => item.id)] : [], output: [tr(`em ordem antes: ${before}`, `in-order before: ${before}`), tr(`em ordem depois: ${after}`, `in-order after: ${after}`)],
+    activeIndices: [up], foundIndices: [up], changedIndices: link ? [link.parent, ...refreshed.map((item) => item.id)] : [], output: [tr(`em ordem antes: ${before}`, `in-order before: ${before}`), tr(`em ordem depois: ${after}`, `in-order after: ${after}`)],
   });
   return t.finish();
 }
@@ -808,7 +911,7 @@ function casesSteps(caseId) {
   const { values, insert } = CASE_TREES[caseId] ?? CASE_TREES.LL;
   const tree = abbTree(values);
   const ctx = makeContext({
-    tree, layout: valueLayout(entriesOf(tree)), params: { valor: fmt(insert) }, locals: ['raiz', tr('nó', 'node'), 'y', 'x', 'T2'], prog: PROGRAMS.cases, main: 'cases',
+    tree, layout: valueLayout(entriesOf(tree)), params: { valor: fmt(insert) }, locals: ['raiz', 'nó', 'y', 'x', 'T2'], prog: PROGRAMS.cases, main: 'cases',
   });
   const { t, snap, val } = ctx;
   const info = CASE_INFO[caseId];
@@ -823,14 +926,14 @@ function casesSteps(caseId) {
   const { id: up, line } = rebalance(ctx, root, 'insert', insert);
   t.set('raiz', up);
   t.setAlias();
-  t.clear([tr('nó', 'node')]);
+  t.clear(['nó']);
   ctx.frames.pop();
   const after = inorder({ nodes: t.st.nodes, root: up }).map((id) => fmt(t.node(id).value)).join(' ');
   const heightAfter = t.node(up).h;
   snap(line, tr(`Caso ${caseId} resolvido`, `Case ${caseId} solved`), tr(`${info.fix.charAt(0).toUpperCase()}${info.fix.slice(1)} deixou ${val(up)} na raiz, com altura ${heightAfter}. O percurso em ordem não mudou (${before}), e agora todos os FB estão entre −1 e 1. ${caseId === 'LL' || caseId === 'RR'
     ? 'Rotação simples: o filho pesado pendia para o mesmo lado do nó.'
     : 'Rotação dupla: o filho pesado pendia para o lado oposto, então uma rotação só deixaria o desequilíbrio do outro lado.'}`, `${info.fix.charAt(0).toUpperCase()}${info.fix.slice(1)} left ${val(up)} at the root, with height ${heightAfter}. The in-order traversal did not change (${before}), and now every BF is between −1 and 1. ${caseId === 'LL' || caseId === 'RR' ? 'Single rotation: the heavy child leaned to the same side as the node.' : 'Double rotation: the heavy child leaned to the opposite side, so a single rotation would only move the imbalance to the other side.'}`), 'done', {
-    foundIndices: [up], output: [tr(`caso ${caseId}: ${info.fix}`, `case ${caseId}: ${info.fix}`), tr(`em ordem: ${after}`, `in-order: ${after}`)],
+    activeIndices: [up], foundIndices: [up], output: [tr(`caso ${caseId}: ${info.fix}`, `case ${caseId}: ${info.fix}`), tr(`em ordem: ${after}`, `in-order: ${after}`)],
   });
   return t.finish();
 }
@@ -894,7 +997,7 @@ function insertCore(ctx, valor) {
         : tr(`inserir é chamada de novo para o filho ${sideName(key)} de ${val(id)}, que é nulo. A chamada de ${val(id)} fica esperando na pilha.`, `insert is called again for the ${sideName(key)} child of ${val(id)}, which is null. The call of ${val(id)} waits on the stack.`), 'neutral', { changedIndices: isId(child) ? [child] : [] });
     }
     frames.push({ text: tr(`inserir(${val(child)}, ${v})`, `insert(${val(child)}, ${v})`), id: child });
-    t.follow(tr('nó', 'node'), id, key);
+    t.follow('nó', id, key);
     const returned = ins(child);
     frames.pop();
     t.set('nó', id);
@@ -910,6 +1013,9 @@ function insertCore(ctx, valor) {
         : tr(`A chamada devolveu o mesmo nó (${val(returned)}): a ligação de ${val(id)} não muda.`, `The call returned the same node (${val(returned)}): the link of ${val(id)} does not change.`), 'update', { changedIndices: changed ? [id] : [], foundIndices: [returned] });
     }
 
+    if (verbose) {
+      callHeights(ctx, id, K('height'));
+    }
     const before = node.h;
     const next = heightFrom(t, id);
     t.setHeight(id, next);
@@ -926,20 +1032,20 @@ function insertCore(ctx, valor) {
   }
   frames.push({ text: tr(`inserir(${v})`, `insert(${v})`), id: undefined });
   const root = t.st.refs.raiz;
+  t.set('nó', root);
   if (verbose) {
     snap(L('body'), tr('Chamando inserir(raiz, valor)', 'Calling insert(root, value)'), isId(root)
       ? tr(`raiz ← inserir(raiz, valor) chama a função recursiva para o nó ${val(root)}, a raiz. O parâmetro nó recebe a raiz.`, `root ← insert(root, value) calls the recursive function for node ${val(root)}, the root. The parameter node receives the root.`)
       : tr('raiz ← inserir(raiz, valor) chama a função recursiva com a árvore vazia: o parâmetro nó recebe NULO.', 'root ← insert(root, value) calls the recursive function with the empty tree: the parameter node receives NULL.'), 'neutral');
   }
   frames.push({ text: tr(`inserir(${val(root)}, ${v})`, `insert(${val(root)}, ${v})`), id: root });
-  t.set('nó', root);
   const returned = ins(root);
   frames.pop();
   t.set('raiz', returned);
   t.setAlias();
-  t.clear([tr('nó', 'node')]);
+  t.clear(['nó']);
   t.clearFb();
-  snap(L('body'), tr('Atribuindo à raiz', 'Assigning to the root'), tr(`raiz ← ${val(returned)}: a raiz recebe o retorno da chamada${returned === root ? ' (o mesmo nó que já era a raiz)' : `, que agora é o nó ${val(returned)}`}.`, `root ← ${val(returned)}: the root receives the return value of the call${returned === root ? ' (the same node that was already the root)' : `, which is now node ${val(returned)}`}.`), 'update', { changedIndices: [returned], foundIndices: [returned] });
+  snap(L('body'), tr('Atribuindo à raiz', 'Assigning to the root'), tr(`raiz ← ${val(returned)}: a raiz recebe o retorno da chamada${returned === root ? ' (o mesmo nó que já era a raiz)' : `, que agora é o nó ${val(returned)}`}.`, `root ← ${val(returned)}: the root receives the return value of the call${returned === root ? ' (the same node that was already the root)' : `, which is now node ${val(returned)}`}.`), 'update', { activeIndices: [returned], changedIndices: [returned], foundIndices: [returned] });
   frames.pop();
 
   const root2 = t.st.refs.raiz;
@@ -959,7 +1065,7 @@ function insertSteps(tree, valor) {
   const entries = entriesOf(tree);
   if (!duplicate) entries.push({ id: tree.nodes.length, value: valor });
   const ctx = makeContext({
-    tree, layout: valueLayout(entries), params: { valor: fmt(valor) }, locals: ['raiz', tr('nó', 'node'), 'y', 'x', 'T2'], prog: PROGRAMS.insert, main: 'ins',
+    tree, layout: valueLayout(entries), params: { valor: fmt(valor) }, locals: ['raiz', 'nó', 'y', 'x', 'T2'], prog: PROGRAMS.insert, main: 'ins',
   });
   insertCore(ctx, valor);
   return ctx.t.finish();
@@ -970,10 +1076,9 @@ function buildAllSteps(values) {
     tree: emptyTree(),
     layout: valueLayout(values.map((value, id) => ({ id, value }))),
     params: { valor: '—' },
-    locals: ['raiz', tr('nó', 'node'), 'y', 'x', 'T2'],
-    prog: { code: PROGRAMS.build.code, at: BUILD_AT },
+    locals: ['raiz', 'nó', 'y', 'x', 'T2'],
+    prog: PROGRAMS.build,
     main: 'ins',
-    verbose: false,
   });
   const { t, snap } = ctx;
 
@@ -987,7 +1092,8 @@ function buildAllSteps(values) {
     t.setParams({ valor: fmt(valor) });
     ctx.frames.length = 0;
     ctx.rotations = [];
-    t.clear([tr('nó', 'node'), 'y', 'x', 'T2']);
+    t.clear(['nó', 'y', 'x', 'T2']);
+    snap(0, tr(`Próximo valor: ${fmt(valor)}`, `Next value: ${fmt(valor)}`), tr(`O laço pega o valor ${fmt(valor)} da sequência (${index + 1} de ${values.length}).`, `The loop takes the value ${fmt(valor)} from the sequence (${index + 1} of ${values.length}).`), 'reading');
     insertCore(ctx, valor);
     total += turnsOf(ctx.rotations);
     const root = t.st.refs.raiz;
@@ -1015,7 +1121,7 @@ function buildAllSteps(values) {
 
 function removeSteps(tree, valor) {
   const ctx = makeContext({
-    tree, layout: valueLayout(entriesOf(tree)), params: { valor: fmt(valor) }, locals: ['raiz', tr('nó', 'node'), 'temp', 'y', 'x', 'T2'], prog: PROGRAMS.remove, main: 'rem',
+    tree, layout: valueLayout(entriesOf(tree)), params: { valor: fmt(valor) }, locals: ['raiz', 'nó', 'temp', 'y', 'x', 'T2'], prog: PROGRAMS.remove, main: 'rem',
   });
   const {
     t, frames, val, snap, K,
@@ -1037,7 +1143,7 @@ function removeSteps(tree, valor) {
   const descend = (frame, cur, key, callLine, valueText, valorAlvo) => {
     const child = t.node(cur)[key];
     frames.push({ text: tr(`remover(${val(child)}, ${valueText})`, `remove(${val(child)}, ${valueText})`), id: child });
-    t.follow(tr('nó', 'node'), cur, key);
+    t.follow('nó', cur, key);
     const inner = rem(frames.at(-1), valorAlvo);
     frames.pop();
     resume(frame);
@@ -1125,6 +1231,7 @@ function removeSteps(tree, valor) {
           suc = t.node(suc).left;
           path.push(suc);
         }
+        callMinimum(ctx, path);
         t.set('temp', suc);
         frame.temp = suc;
         kind = tr('um nó com dois filhos', 'a node with two children');
@@ -1149,6 +1256,7 @@ function removeSteps(tree, valor) {
     }
 
     const node = t.node(cur);
+    callHeights(ctx, cur, K('height'));
     const before = node.h;
     const next = heightFrom(t, cur);
     t.setHeight(cur, next);
@@ -1161,6 +1269,7 @@ function removeSteps(tree, valor) {
   snap(L('head'), tr('Chamando remover(valor)', 'Calling remove(value)'), tr(`remover(${v}) é executada pelo programa principal. Ela só chama a versão recursiva, a partir da raiz.`, `remove(${v}) is executed by the main program. It only calls the recursive version, starting at the root.`), 'neutral');
   frames.push({ text: tr(`remover(${v})`, `remove(${v})`), id: undefined });
   const root = t.st.refs.raiz;
+  t.set('nó', root);
   snap(L('body'), tr('Chamando remover(raiz, valor)', 'Calling remove(root, value)'), isId(root)
     ? tr(`raiz ← remover(raiz, valor) chama a função recursiva para a raiz, o nó ${val(root)}.`, `root ← remove(root, value) calls the recursive function for the root, node ${val(root)}.`)
     : tr('raiz ← remover(raiz, valor) chama a função recursiva com a árvore vazia: o parâmetro nó recebe NULO.', 'root ← remove(root, value) calls the recursive function with the empty tree: the parameter node receives NULL.'), 'neutral');
@@ -1171,7 +1280,7 @@ function removeSteps(tree, valor) {
   frames.pop();
   t.set('raiz', result.id);
   t.setAlias();
-  t.clear([tr('nó', 'node'), 'temp', 'y', 'x', 'T2']);
+  t.clear(['nó', 'temp', 'y', 'x', 'T2']);
   t.clearFb();
   snap(L('body'), tr('Atribuindo à raiz', 'Assigning to the root'), tr(`raiz ← ${val(result.id)}: a raiz recebe o retorno da chamada${!isId(result.id) ? ': a árvore ficou vazia' : result.id === root ? ' (o mesmo nó que já era a raiz)' : `, que agora é o nó ${val(result.id)}`}.`, `root ← ${val(result.id)}: the root receives the return value of the call${!isId(result.id) ? ': the tree became empty' : result.id === root ? ' (the same node that was already the root)' : `, which is now node ${val(result.id)}`}.`), 'update', { foundIndices: isId(result.id) ? [result.id] : [] });
   if (isId(result.removed)) t.drop(result.removed);

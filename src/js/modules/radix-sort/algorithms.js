@@ -91,7 +91,7 @@ const C = {
   head: 8, make: [9, 10, 11], count: [13, 14], inc: 15, sum: [17, 18], back: [20, 21], place: 22, dec: 23, copy: [24, 25], end: 26,
 };
 const COUNT_MAX = {
-  head: 29, init: 30, loop: 31, test: 32, set: 33, ret: 34,
+  head: 28, init: 29, loop: 30, test: 31, set: 32, ret: 33,
 };
 
 export const algorithms = [
@@ -110,28 +110,28 @@ export const algorithms = [
     pseudocode: COUNT_FULL,
   },
   {
-    id: 'lsd-msd', title: tr('LSD × MSD', 'LSD × MSD'), menuLabel: tr('LSD × MSD', 'LSD × MSD'), group: tr('Como funciona', 'How it works'), number: '03',
+    id: 'lsd-msd', summary: true, title: tr('LSD × MSD', 'LSD × MSD'), menuLabel: tr('LSD × MSD', 'LSD × MSD'), group: tr('Como funciona', 'How it works'), number: '03',
     description: tr('LSD (Least Significant Digit) começa pelo dígito da direita; MSD (Most Significant Digit) começa pelo da esquerda. Com números de tamanhos diferentes, o MSD trata os números como texto: 10 vem antes de 2.', 'LSD (Least Significant Digit) starts with the rightmost digit; MSD (Most Significant Digit) starts with the leftmost one. With numbers of different lengths, MSD treats the numbers as text: 10 comes before 2.'),
     interaction: tr('Use o exemplo "1 a 10" (slide 8) e compare as duas linhas passada por passada. O LSD termina em ordem numérica; o MSD termina em ordem de texto.', 'Use the "1 to 10" example (slide 8) and compare the two rows pass by pass. LSD ends in numeric order; MSD ends in text order.'),
     complexity: { time: 'O(k · n)', space: 'O(n)', note: tr('Os dois fazem k passadas sobre os n elementos. A diferença está no resultado: o LSD, com passadas estáveis, ordena números pelo valor; o MSD ordena pela ordem dos dígitos lidos da esquerda para a direita (lexicográfica), como as palavras de um dicionário.', 'Both make k passes over the n elements. The difference is in the result: LSD, with stable passes, sorts numbers by value; MSD sorts by the order of the digits read from left to right (lexicographic), like the words of a dictionary.') },
     pseudocode: BUCKET_FULL,
   },
   {
-    id: 'complexity', title: tr('Passadas e dígitos', 'Passes and digits'), menuLabel: tr('Complexidade de tempo', 'Time complexity'), group: tr('Análise do algoritmo', 'Analysis of the algorithm'), number: '04',
+    id: 'complexity', summary: true, title: tr('Passadas e dígitos', 'Passes and digits'), menuLabel: tr('Complexidade de tempo', 'Time complexity'), group: tr('Análise do algoritmo', 'Analysis of the algorithm'), number: '04',
     description: tr('O custo é O(k · n): k passadas (os dígitos do maior número) de n elementos cada. Aumente os dígitos do maior valor sem mudar n e compare com o Counting Sort simples, que paga o valor inteiro.', 'The cost is O(k · n): k passes (the digits of the largest number) of n elements each. Increase the digits of the largest value without changing n and compare it with plain Counting Sort, which pays for the whole value.'),
     interaction: tr('Veja a barra de cada passada: todas custam o mesmo (10 buckets + n + n). Um maior valor de 9 dígitos custa só 9 passadas, enquanto o Counting Sort precisaria de um count com um bilhão de posições.', 'See the bar of each pass: they all cost the same (10 buckets + n + n). A largest value with 9 digits costs only 9 passes, while Counting Sort would need a count with a billion positions.'),
     complexity: { time: 'O(k · n)', space: 'O(n)', note: tr('O algoritmo tem a mesma complexidade em todos os casos: O(k · n), com n elementos e k dígitos no maior número. Quando k é constante (inteiros de 32 bits têm no máximo 10 dígitos), é linear: O(n).', 'The algorithm has the same complexity in every case: O(k · n), with n elements and k digits in the largest number. When k is constant (32-bit integers have at most 10 digits), it is linear: O(n).') },
     pseudocode: BUCKET_FULL,
   },
   {
-    id: 'adaptability', title: tr('Adaptabilidade', 'Adaptivity'), menuLabel: tr('Adaptabilidade', 'Adaptivity'), group: tr('Análise do algoritmo', 'Analysis of the algorithm'), number: '05',
+    id: 'adaptability', summary: true, title: tr('Adaptabilidade', 'Adaptivity'), menuLabel: tr('Adaptabilidade', 'Adaptivity'), group: tr('Análise do algoritmo', 'Analysis of the algorithm'), number: '05',
     description: tr('Execute o algoritmo em quatro vetores com os mesmos valores em ordens diferentes. O Radix Sort não é adaptável: sempre faz as k passadas, mesmo que o vetor já esteja ordenado.', 'Run the algorithm on four arrays with the same values in different orders. Radix Sort is not adaptive: it always makes the k passes, even if the array is already sorted.'),
     interaction: tr('As quatro barras são iguais. Em cada passada o vetor ordenado é desfeito e refeito como qualquer outro: a ordem que já existe não é aproveitada.', 'The four bars are equal. In each pass the sorted array is undone and rebuilt like any other: the order that already exists is not used.'),
     complexity: { time: 'O(k · n)', space: 'O(n)', note: tr('O número de passadas depende só do maior valor, e cada passada percorre todos os elementos, sem nunca olhar se o vetor já está ordenado. O custo é o mesmo em qualquer ordem inicial.', 'The number of passes depends only on the largest value, and each pass goes through all the elements, never checking whether the array is already sorted. The cost is the same in any initial order.') },
     pseudocode: BUCKET_FULL,
   },
   {
-    id: 'stability', title: tr('Estabilidade', 'Stability'), menuLabel: tr('Estabilidade', 'Stability'), group: tr('Análise do algoritmo', 'Analysis of the algorithm'), number: '06',
+    id: 'stability', summary: true, title: tr('Estabilidade', 'Stability'), menuLabel: tr('Estabilidade', 'Stability'), group: tr('Análise do algoritmo', 'Analysis of the algorithm'), number: '06',
     description: tr('O Radix Sort só funciona porque cada passada é estável. Compare a versão da aula (cada bucket é uma fila) com uma versão em que a passada inverte os iguais (cada bucket é uma pilha).', 'Radix Sort only works because each pass is stable. Compare the version from the lesson (each bucket is a queue) with a version in which the pass reverses the equals (each bucket is a stack).'),
     interaction: tr('Use "Gerar exemplo" e compare as duas linhas. Com a pilha, números que têm o mesmo dígito atual saem na ordem contrária à da passada anterior, e o vetor termina fora de ordem.', 'Use "Generate example" and compare the two rows. With the stack, numbers that have the same current digit come out in the opposite order to the previous pass, and the array ends up out of order.'),
     complexity: { time: 'O(k · n)', space: 'O(n)', note: tr('Na passada do dígito d, dois números com o mesmo dígito d só ficam na ordem certa se a passada anterior (que olhou os dígitos menores) for preservada. Por isso o Radix Sort exige uma passada estável, e com ela o Radix Sort é estável: iguais saem na ordem original.', 'In the pass of digit d, two numbers with the same digit d only stay in the right order if the previous pass (which looked at the lower digits) is preserved. That is why Radix Sort demands a stable pass, and with it Radix Sort is stable: equals come out in the original order.') },
@@ -230,8 +230,11 @@ export function runRadix(source, { record = false, variant = 'bucket' } = {}) {
     if (!useCount) {
       buckets = ten();
       emit(B.make, tr('Cria o vetor de listas', 'Creates the array of lists'), tr('buckets tem 10 posições, uma para cada dígito de 0 a 9, ainda sem lista.', 'buckets has 10 positions, one for each digit from 0 to 9, still without a list.'), 'neutral');
-      buckets = Array.from({ length: 10 }, () => []);
-      emit(B.lists, tr('buckets[0..9] ← lista vazia', 'buckets[0..9] ← empty list'), tr('O laço cria as 10 listas vazias, do bucket 0 ao 9.', 'The loop creates the 10 empty lists, from bucket 0 to 9.'), 'neutral');
+      for (let k = 0; k < 10; k += 1) {
+        emit(B.lists[0], `${tr('PARA', 'FOR')} i = ${k}`, tr(`O laço cria as listas vazias: agora a do bucket ${k}.`, `The loop creates the empty lists: now the one of bucket ${k}.`), 'neutral');
+        buckets = Array.from({ length: 10 }, (_, index) => (index <= k ? [] : buckets[index]));
+        emit(B.lists[1], tr(`buckets[${k}] ← lista vazia`, `buckets[${k}] ← empty list`), tr(`O bucket ${k} passa a ter uma lista vazia.`, `Bucket ${k} now has an empty list.`), 'neutral');
+      }
       a.forEach((item, idx) => {
         v.num = item.v;
         emit(B.each, `num = ${item.v}`, tr(`O laço lê A[${idx}] = ${item.v}.`, `The loop reads A[${idx}] = ${item.v}.`), 'comparison', { pointers: { num: idx }, activeIndices: [idx] });

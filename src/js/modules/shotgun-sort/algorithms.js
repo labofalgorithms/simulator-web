@@ -43,7 +43,7 @@ export const algorithms = [
     pseudocode: SHOTGUN_CODE,
   },
   {
-    id: 'why-worst', title: tr('Por que é o pior algoritmo?', 'Why is it the worst algorithm?'), menuLabel: tr('Por que é o pior?', 'Why is it the worst?'), group: tr('Análise do algoritmo', 'Analysis of the algorithm'), number: '03',
+    id: 'why-worst', summary: true, title: tr('Por que é o pior algoritmo?', 'Why is it the worst algorithm?'), menuLabel: tr('Por que é o pior?', 'Why is it the worst?'), group: tr('Análise do algoritmo', 'Analysis of the algorithm'), number: '03',
     description: tr('Conte quantas ordens possíveis existem, a chance de acertar a certa e como o custo explode quando n cresce.', 'Count how many possible orders there are, the chance of getting the right one and how the cost explodes as n grows.'),
     interaction: tr('Gere vetores de tamanhos diferentes e compare com o Selection Sort, que sempre faz n(n−1)/2 comparações.', 'Generate arrays of different sizes and compare with Selection Sort, which always makes n(n−1)/2 comparisons.'),
     complexity: { time: tr('O(n · n!)', 'O(n · n!)'), space: 'O(1)', note: tr('n! cresce mais depressa que qualquer polinômio ou exponencial: 10! já passa de 3 milhões e 20! de 2 quintilhões.', 'n! grows faster than any polynomial or exponential: 10! already exceeds 3 million and 20! exceeds 2 quintillion.') },

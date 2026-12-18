@@ -526,6 +526,35 @@ function scanText(keys, key) {
   return `${parts.join('; ')} → i = ${i}`;
 }
 
+/** Executa `posição(nó, chave)` linha a linha; quem chama já mostrou a linha da chamada. */
+function callPosition(ctx, node, key) {
+  const { snap } = ctx;
+  const P = (name) => `pos.${name}`;
+  const { keys } = nd(ctx.T, node);
+  const marks = { nodes: [[node, 'current']] };
+  snap(P('head'), tr(`posição(${ctx.txt(node)}, ${key})`, `position(${ctx.txt(node)}, ${key})`), tr(`A função posição começa: o parâmetro nó recebe ${ctx.txt(node)} e chave recebe ${key}.`, `The function position starts: the parameter node receives ${ctx.txt(node)} and key receives ${key}.`), 'neutral', marks);
+  let i = 0;
+  ctx.set('i', 0);
+  snap(P('init'), tr('i ← 0', 'i ← 0'), tr(`i começa em 0: a primeira chave de ${ctx.txt(node)} é a primeira a ser comparada.`, `i starts at 0: the first key of ${ctx.txt(node)} is the first to be compared.`), 'update', marks);
+  for (;;) {
+    const within = i < keys.length;
+    const greater = within && key > keys[i];
+    snap(P('scan'), tr('Comparando a chave com nó.chaves[i]', 'Comparing the key with node.keys[i]'), within
+      ? (greater
+        ? tr(`${key} > ${keys[i]} é verdadeiro: a chave procurada está depois de ${keys[i]}, então i avança.`, `${key} > ${keys[i]} is true: the key we want is after ${keys[i]}, so i moves forward.`)
+        : tr(`${key} > ${keys[i]} é falso: ${key} ${key === keys[i] ? `é igual a ${keys[i]}` : `é menor que ${keys[i]}`}, o laço termina com i = ${i}.`, `${key} > ${keys[i]} is false: ${key} ${key === keys[i] ? `is equal to ${keys[i]}` : `is smaller than ${keys[i]}`}, the loop ends with i = ${i}.`))
+      : tr(`i = ${i} = nó.numChaves: não há mais chaves para comparar e o laço termina.`, `i = ${i} = node.numKeys: there are no more keys to compare and the loop ends.`), 'comparison', {
+      keys: within ? [[node, i, 'cmp']] : [], ...marks, variables: { 'i < nó.numChaves e chave > nó.chaves[i]': yn(greater) },
+    });
+    if (!greater) break;
+    i += 1;
+    ctx.set('i', i);
+    snap(P('inc'), tr('i ← i + 1', 'i ← i + 1'), tr(`i passa a ser ${i}.`, `i becomes ${i}.`), 'update', { keys: i < keys.length ? [[node, i, 'cmp']] : [], ...marks });
+  }
+  snap(P('ret'), tr(`Retornar ${i}`, `Return ${i}`), tr(`posição devolve ${i}: ${scanText(keys, key)}. Se a chave existir no nó, está em nó.chaves[${i}]; senão, ela só pode estar no filho ${i}.`, `position returns ${i}: ${scanText(keys, key)}. If the key exists in the node, it is at node.keys[${i}]; otherwise it can only be in child ${i}.`), 'neutral', marks);
+  return i;
+}
+
 // ---------------------------------------------------------------------------------------------
 // BUSCAR (slides 30–32 e 101)
 // ---------------------------------------------------------------------------------------------
@@ -552,25 +581,7 @@ function searchSteps(T, key) {
     ctx.set('nós lidos', reads);
     const { keys } = nd(T, node);
     snap(L('pos'), tr('Chamando posição(nó, chave)', 'Calling position(node, key)'), tr(`posição percorre as chaves de ${ctx.txt(node)} até achar a primeira que não é menor que ${key}.`, `position goes through the keys of ${ctx.txt(node)} until it finds the first one that is not smaller than ${key}.`), 'neutral', { nodes: [[node, 'current']] });
-    let i = 0;
-    ctx.set('i', 0);
-    snap(P('init'), tr('i ← 0', 'i ← 0'), tr(`i começa em 0: a primeira chave de ${ctx.txt(node)} é a primeira a ser comparada.`, `i starts at 0: the first key of ${ctx.txt(node)} is the first to be compared.`), 'update', { nodes: [[node, 'current']] });
-    for (;;) {
-      const within = i < keys.length;
-      const greater = within && key > keys[i];
-      snap(P('scan'), tr('Comparando a chave com nó.chaves[i]', 'Comparing the key with node.keys[i]'), within
-        ? (greater
-          ? tr(`${key} > ${keys[i]} é verdadeiro: a chave procurada está depois de ${keys[i]}, então i avança.`, `${key} > ${keys[i]} is true: the key we want is after ${keys[i]}, so i moves forward.`)
-          : tr(`${key} > ${keys[i]} é falso: ${key} ${key === keys[i] ? `é igual a ${keys[i]}` : `é menor que ${keys[i]}`}, o laço termina com i = ${i}.`, `${key} > ${keys[i]} is false: ${key} ${key === keys[i] ? `is equal to ${keys[i]}` : `is smaller than ${keys[i]}`}, the loop ends with i = ${i}.`))
-        : tr(`i = ${i} = nó.numChaves: não há mais chaves para comparar e o laço termina.`, `i = ${i} = node.numKeys: there are no more keys to compare and the loop ends.`), 'comparison', {
-        keys: within ? [[node, i, 'cmp']] : [], nodes: [[node, 'current']], variables: { 'i < nó.numChaves e chave > nó.chaves[i]': yn(greater) },
-      });
-      if (!greater) break;
-      i += 1;
-      ctx.set('i', i);
-      snap(P('inc'), tr('i ← i + 1', 'i ← i + 1'), tr(`i passa a ser ${i}.`, `i becomes ${i}.`), 'update', { keys: i < keys.length ? [[node, i, 'cmp']] : [], nodes: [[node, 'current']] });
-    }
-    snap(P('ret'), tr(`Retornar ${i}`, `Return ${i}`), tr(`posição devolve ${i}: ${scanText(keys, key)}. Se a chave existir no nó, está em nó.chaves[${i}]; senão, ela só pode estar no filho ${i}.`, `position returns ${i}: ${scanText(keys, key)}. If the key exists in the node, it is at node.keys[${i}]; otherwise it can only be in child ${i}.`), 'neutral', { nodes: [[node, 'current']] });
+    const i = callPosition(ctx, node, key);
     const hit = i < keys.length && keys[i] === key;
     snap(L('eq'), tr('Testando se a chave está em nó.chaves[i]', 'Testing whether the key is at node.keys[i]'), hit
       ? tr(`nó.chaves[${i}] = ${key}: encontramos a chave.`, `node.keys[${i}] = ${key}: we found the key.`)
@@ -652,8 +663,9 @@ function insertCore(ctx, key, { brief = false } = {}) {
       node = nd(T, node).kids[i];
       continue;
     }
-    ctx.set('i', i);
-    snap(L('pos'), tr(`i ← posição(nó, ${key})`, `i ← position(node, ${key})`), tr(`${scanText(keys, key)}. (O passo a passo desta função está no simulador de busca.)`, `${scanText(keys, key)}. (The step by step of this function is in the search simulator.)`), 'comparison', { keys: i < keys.length ? [[node, i, 'cmp']] : [], nodes: [[node, 'current']] });
+    snap(L('pos'), tr('Chamando posição(nó, chave)', 'Calling position(node, key)'), tr(`posição procura onde ${key} fica em ${ctx.txt(node)}.`, `position finds where ${key} belongs in ${ctx.txt(node)}.`), 'neutral', { nodes: [[node, 'current']] });
+    callPosition(ctx, node, key);
+    snap(L('pos'), tr(`i ← ${i}`, `i ← ${i}`), `${scanText(keys, key)}.`, 'update', { keys: i < keys.length ? [[node, i, 'cmp']] : [], nodes: [[node, 'current']] });
     snap(L('dup'), tr('Testando se a chave já está no nó', 'Testing whether the key is already in the node'), duplicate
       ? tr(`nó.chaves[${i}] = ${key}: a chave já existe.`, `node.keys[${i}] = ${key}: the key already exists.`)
       : tr(`${i < keys.length ? `nó.chaves[${i}] = ${keys[i]}, diferente de ${key}` : `i = ${i} está além da última chave`}: a chave ainda não está neste nó.`, `${i < keys.length ? `node.keys[${i}] = ${keys[i]}, different from ${key}` : `i = ${i} is beyond the last key`}: the key is not in this node yet.`), 'comparison', { keys: duplicate ? [[node, i, 'hit']] : [], nodes: [[node, 'current']] });
@@ -831,7 +843,7 @@ function buildSteps(T, keys) {
     ctx.view.path = [];
     snap('bld.loop', tr(`Chave ${index + 1} de ${keys.length}: ${key}`, `Key ${index + 1} of ${keys.length}: ${key}`), tr(`A próxima chave da lista é ${key}.`, `The next key in the list is ${key}.`), 'neutral', merged());
     snap('bld.call', tr(`inserir(${key})`, `insert(${key})`), tr(`Chamando inserir(${key}) sobre a árvore atual.`, `Calling insert(${key}) on the current tree.`), 'neutral', merged());
-    const result = insertCore(ctx, key, { brief: true });
+    const result = insertCore(ctx, key);
     if (!result.inserted) skipped += 1;
     progress.divisões = ctx.stats.splits;
     progress['divisões da raiz'] = ctx.stats.rootSplits;
@@ -873,6 +885,7 @@ function removeCore(ctx, key) {
     const zId = node.kids[j + 1];
     const sep = node.keys[j];
     snap(callLine, tr(`fundir(x, ${j})`, `merge(x, ${j})`), tr(`Fusão: ${ctx.txt(yId)}, a chave ${sep} do pai e ${ctx.txt(zId)} vão virar um nó só.`, `Merge: ${ctx.txt(yId)}, the parent key ${sep} and ${ctx.txt(zId)} are going to become a single node.`), 'neutral', { nodes: [[yId, 'current'], [zId, 'current']], keys: [[x, j, 'moved']] });
+    snap(M('head'), tr(`fundir(x, ${j})`, `merge(x, ${j})`), tr(`A função fundir começa: x é o nó ${ctx.txt(x)} e j = ${j}.`, `The function merge starts: x is node ${ctx.txt(x)} and j = ${j}.`), 'neutral', { nodes: [[x, 'current']] });
     ctx.ref('y', yId);
     ctx.ref('z', zId);
     snap(M('y'), tr(`y ← x.filhos[${j}]`, `y ← x.children[${j}]`), tr(`y aponta para ${ctx.txt(yId)}.`, `y points to ${ctx.txt(yId)}.`), 'update', { nodes: [[yId, 'current']] });
@@ -962,10 +975,11 @@ function removeCore(ctx, key) {
       ? tr(`Nova chamada: remover(${ctx.txt(x)}, ${target}). A chamada anterior fica esperando na pilha.`, `New call: remove(${ctx.txt(x)}, ${target}). The previous call waits on the stack.`)
       : tr(`remover(${ctx.txt(x)}, ${target}) começa na raiz. t = ⌈${T.m}/2⌉ = ${t}: um nó tem no mínimo ${t - 1} ${t - 1 === 1 ? 'chave' : 'chaves'} e, antes de descermos para um filho, ele precisa ter pelo menos ${t}.`, `remove(${ctx.txt(x)}, ${target}) starts at the root. t = ⌈${T.m}/2⌉ = ${t}: a node has at least ${t - 1} ${t - 1 === 1 ? 'key' : 'keys'} and, before we go down into a child, it must have at least ${t}.`), 'neutral', { nodes: [[x, 'current']] });
 
-    const i = position(node().keys, target);
+    snap(R('pos'), tr(`Chamando posição(x, ${target})`, `Calling position(x, ${target})`), tr(`posição procura onde ${target} fica em ${ctx.txt(x)}.`, `position finds where ${target} belongs in ${ctx.txt(x)}.`), 'neutral', { nodes: [[x, 'current']] });
+    const i = callPosition(ctx, x, target);
     frame.i = i;
     ctx.set('i', i);
-    snap(R('pos'), tr(`i ← posição(x, ${target})`, `i ← position(x, ${target})`), `${scanText(node().keys, target)}.`, 'comparison', { keys: i < node().keys.length ? [[x, i, 'cmp']] : [], nodes: [[x, 'current']] });
+    snap(R('pos'), tr(`i ← ${i}`, `i ← ${i}`), `${scanText(node().keys, target)}.`, 'comparison', { keys: i < node().keys.length ? [[x, i, 'cmp']] : [], nodes: [[x, 'current']] });
     const found = i < node().keys.length && node().keys[i] === target;
     snap(R('in'), tr('Testando se k está em x', 'Testing whether k is in x'), found
       ? tr(`x.chaves[${i}] = ${target}: a chave está neste nó (Caso 1 ou 2).`, `x.keys[${i}] = ${target}: the key is in this node (Case 1 or 2).`)
@@ -1174,10 +1188,11 @@ function removeCore(ctx, key) {
       ? tr(`Nova chamada: remover(${ctx.txt(x)}, ${target}). A chamada anterior fica esperando na pilha e, quando esta voltar, vai conferir o filho de onde a chave saiu.`, `New call: remove(${ctx.txt(x)}, ${target}). The previous call waits on the stack and, when this one returns, will check the child the key was taken from.`)
       : tr(`remover(${ctx.txt(x)}, ${target}) começa na raiz. t = ⌈${T.m}/2⌉ = ${t}: um nó tem no mínimo ${t - 1} ${t - 1 === 1 ? 'chave' : 'chaves'}. Aqui a chave sai primeiro, e cada chamada confere na volta se o filho ficou abaixo disso.`, `remove(${ctx.txt(x)}, ${target}) starts at the root. t = ⌈${T.m}/2⌉ = ${t}: a node has at least ${t - 1} ${t - 1 === 1 ? 'key' : 'keys'}. Here the key leaves first, and on the way back each call checks whether the child fell below that.`), 'neutral', { nodes: [[x, 'current']] });
 
-    const i = position(node().keys, target);
+    snap(Q('pos'), tr(`Chamando posição(x, ${target})`, `Calling position(x, ${target})`), tr(`posição procura onde ${target} fica em ${ctx.txt(x)}.`, `position finds where ${target} belongs in ${ctx.txt(x)}.`), 'neutral', { nodes: [[x, 'current']] });
+    const i = callPosition(ctx, x, target);
     frame.i = i;
     ctx.set('i', i);
-    snap(Q('pos'), tr(`i ← posição(x, ${target})`, `i ← position(x, ${target})`), `${scanText(node().keys, target)}.`, 'comparison', { keys: i < node().keys.length ? [[x, i, 'cmp']] : [], nodes: [[x, 'current']] });
+    snap(Q('pos'), tr(`i ← ${i}`, `i ← ${i}`), `${scanText(node().keys, target)}.`, 'comparison', { keys: i < node().keys.length ? [[x, i, 'cmp']] : [], nodes: [[x, 'current']] });
     const found = i < node().keys.length && node().keys[i] === target;
     snap(Q('in'), tr('Testando se k está em x', 'Testing whether k is in x'), found
       ? tr(`x.chaves[${i}] = ${target}: a chave está neste nó (Caso 1 ou 2).`, `x.keys[${i}] = ${target}: the key is in this node (Case 1 or 2).`)

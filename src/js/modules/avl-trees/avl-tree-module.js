@@ -30,14 +30,14 @@ const CASE_LABELS = {
   RL: tr('RL: direita-esquerda', 'RL: right-left'),
 };
 
-const ROTATION_LEGEND = [['current', tr('nó que desce (pivô)', 'node going down (pivot)')], ['result', tr('nó que sobe', 'node going up')], ['compared', tr('ligação alterada', 'changed link')], ['lost', tr('solto: só uma variável aponta', 'loose: only a variable points to it')]];
+const ROTATION_LEGEND = [['current', tr('nó atual', 'current node')], ['result', tr('nó que sobe', 'node going up')], ['compared', tr('ligação alterada', 'changed link')], ['lost', tr('solto: só uma variável aponta', 'loose: only a variable points to it')]];
 const LEGENDS = {
-  balance: [['current', tr('nó conferido', 'checked node')], ['result', tr('|FB| ≤ 1', '|BF| ≤ 1')], ['error', tr('|FB| > 1', '|BF| > 1')]],
+  balance: [['current', tr('nó atual', 'current node')], ['left', tr('esperando a chamada voltar', 'waiting for the call to return')], ['result', tr('|FB| ≤ 1', '|BF| ≤ 1')], ['error', tr('|FB| > 1', '|BF| > 1')]],
   rotRight: ROTATION_LEGEND,
   rotLeft: ROTATION_LEGEND,
-  cases: [['current', tr('nó', 'node')], ['compared', tr('alterado', 'changed')], ['error', tr('|FB| > 1', '|BF| > 1')], ['result', tr('novo nó / nó que sobe', 'new node / node going up')], ['lost', tr('solto', 'loose')]],
+  cases: [['current', tr('nó atual', 'current node')], ['compared', tr('alterado', 'changed')], ['error', tr('|FB| > 1', '|BF| > 1')], ['result', tr('novo nó / nó que sobe', 'new node / node going up')], ['lost', tr('solto', 'loose')]],
   insert: [['current', tr('nó (chamada atual)', 'node (current call)')], ['left', tr('esperando na pilha', 'waiting on the stack')], ['compared', tr('alterado', 'changed')], ['error', tr('|FB| > 1', '|BF| > 1')], ['result', tr('novo nó / retornado', 'new node / returned')], ['detached', tr('isolado', 'isolated')], ['lost', tr('solto', 'loose')]],
-  build: [['current', tr('nó', 'node')], ['compared', tr('alterado', 'changed')], ['error', tr('|FB| > 1', '|BF| > 1')], ['result', tr('novo nó / nó que sobe', 'new node / node going up')], ['detached', tr('isolado', 'isolated')], ['lost', tr('solto', 'loose')]],
+  build: [['current', tr('nó atual', 'current node')], ['left', tr('esperando na pilha', 'waiting on the stack')], ['compared', tr('alterado', 'changed')], ['error', tr('|FB| > 1', '|BF| > 1')], ['result', tr('novo nó / nó que sobe', 'new node / node going up')], ['detached', tr('isolado', 'isolated')], ['lost', tr('solto', 'loose')]],
   remove: [['current', tr('nó (chamada atual)', 'node (current call)')], ['left', tr('esperando na pilha', 'waiting on the stack')], ['compared', tr('alterado', 'changed')], ['error', tr('|FB| > 1', '|BF| > 1')], ['result', tr('sucessor / retornado', 'successor / returned')], ['lost', tr('fora da árvore', 'outside the tree')]],
 };
 const WITH_STACK = ['rotRight', 'rotLeft', 'cases', 'insert', 'remove'];

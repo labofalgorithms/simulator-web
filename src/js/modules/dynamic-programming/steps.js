@@ -504,10 +504,18 @@ function gridDpSteps({ m, n }) {
   steps.push(step(GRID_DP.head, tr(`Chamada caminhosDP(${m}, ${n})`, `Call pathsDP(${m}, ${n})`), tr(`Agora cada posição (i, j) da grade é resolvida uma vez só e guardada em dp[i][j], o número de caminhos de (0, 0) até (i, j).`, `Now each grid position (i, j) is solved only once and kept in dp[i][j], the number of paths from (0, 0) to (i, j).`), 'neutral'));
   dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(null));
   steps.push(step(GRID_DP.create, tr(`criar dp[0..${m}][0..${n}]`, `create dp[0..${m}][0..${n}]`), tr(`A tabela tem ${m + 1} linhas (i de 0 a ${m}) e ${n + 1} colunas (j de 0 a ${n}).`, `The table has ${m + 1} rows (i from 0 to ${m}) and ${n + 1} columns (j from 0 to ${n}).`), 'update'));
-  for (let r = 0; r <= m; r += 1) dp[r][0] = 1;
-  steps.push(step(GRID_DP.column, tr('dp[i][0] ← 1 (coluna 0 inteira)', 'dp[i][0] ← 1 (whole column 0)'), tr(`O laço PARA i DE 0 ATÉ ${m} preenche toda a coluna 0 com 1: para descer pela borda esquerda só há um caminho.`, `The loop FOR i FROM 0 TO ${m} fills the whole column 0 with 1: there is only one path down the left edge.`), 'update', { write: range(0, m).map((r) => [r, 0]) }));
-  for (let c = 0; c <= n; c += 1) dp[0][c] = 1;
-  steps.push(step(GRID_DP.row, tr('dp[0][j] ← 1 (linha 0 inteira)', 'dp[0][j] ← 1 (whole row 0)'), tr(`O laço PARA j DE 0 ATÉ ${n} preenche toda a linha 0 com 1: pela borda de cima também só há um caminho.`, `The loop FOR j FROM 0 TO ${n} fills the whole row 0 with 1: along the top edge there is also only one path.`), 'update', { write: range(0, n).map((c) => [0, c]) }));
+  for (i = 0; i <= m; i += 1) {
+    steps.push(step(GRID_DP.column - 1, tr(`PARA i = ${i}`, `FOR i = ${i}`), tr(`O laço preenche a coluna 0, de i = 0 a ${m}.`, `The loop fills column 0, from i = 0 to ${m}.`), 'reading'));
+    dp[i][0] = 1;
+    steps.push(step(GRID_DP.column, tr(`dp[${i}][0] ← 1`, `dp[${i}][0] ← 1`), tr('Para descer pela borda esquerda só há um caminho.', 'There is only one path down the left edge.'), 'update', { write: [[i, 0]] }));
+  }
+  i = null;
+  for (j = 0; j <= n; j += 1) {
+    steps.push(step(GRID_DP.row - 1, tr(`PARA j = ${j}`, `FOR j = ${j}`), tr(`O laço preenche a linha 0, de j = 0 a ${n}.`, `The loop fills row 0, from j = 0 to ${n}.`), 'reading'));
+    dp[0][j] = 1;
+    steps.push(step(GRID_DP.row, tr(`dp[0][${j}] ← 1`, `dp[0][${j}] ← 1`), tr('Pela borda de cima também só há um caminho.', 'Along the top edge there is also only one path.'), 'update', { write: [[0, j]] }));
+  }
+  j = null;
 
   for (i = 1; i <= m; i += 1) {
     j = null;
@@ -1208,9 +1216,15 @@ function knap2dSteps({ itens, W }) {
   w = 0;
   steps.push(step(KNAP_2D.loopW, tr('PARA w = 0', 'FOR w = 0'), tr('Coluna 0.', 'Column 0.'), 'reading'));
   steps.push(step(KNAP_2D.base, tr('SE i == 0 OU w == 0: verdadeiro', 'IF i == 0 OR w == 0: true'), tr('i = 0: sem itens, nada entra na mochila.', 'i = 0: with no items, nothing goes into the knapsack.'), 'comparison', {}, { calc: calc([tr('i == 0 OU w == 0', 'i == 0 OR w == 0'), tr('0 == 0 OU 0 == 0', '0 == 0 OR 0 == 0')], true) }));
-  for (let c = 0; c <= W; c += 1) tabela[0][c] = 0;
-  cells += W + 1;
-  steps.push(step(KNAP_2D.zero, tr('tabela[0][w] ← 0 (linha 0 inteira)', 'table[0][w] ← 0 (whole row 0)'), tr(`Com i = 0 o teste é verdadeiro para todo w, e o laço preenche a linha 0 inteira com 0 (este passo resume as voltas de w = 0 a ${W}).`, `With i = 0 the test is true for every w, and the loop fills the whole row 0 with 0 (this step sums up the turns from w = 0 to ${W}).`), 'update', { write: range(0, W).map((c) => [0, c]) }));
+  for (w = 0; w <= W; w += 1) {
+    if (w) {
+      steps.push(step(KNAP_2D.loopW, tr(`PARA w = ${w}`, `FOR w = ${w}`), tr(`Coluna ${w}.`, `Column ${w}.`), 'reading'));
+      steps.push(step(KNAP_2D.base, tr('SE i == 0 OU w == 0: verdadeiro', 'IF i == 0 OR w == 0: true'), tr('i = 0: sem itens, nada entra na mochila.', 'i = 0: with no items, nothing goes into the knapsack.'), 'comparison'));
+    }
+    tabela[0][w] = 0;
+    cells += 1;
+    steps.push(step(KNAP_2D.zero, tr(`tabela[0][${w}] ← 0`, `table[0][${w}] ← 0`), tr('Sem itens, o melhor valor é 0.', 'With no items, the best value is 0.'), 'update', { write: [[0, w]] }));
+  }
 
   for (i = 1; i <= n; i += 1) {
     const { peso, valor } = itens[i - 1];

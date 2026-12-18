@@ -97,7 +97,7 @@ export const algorithms = [
     ],
   },
   {
-    id: 'compare', title: tr('Comparando os quatro percursos', 'Comparing the four traversals'), menuLabel: tr('DFS × BFS', 'DFS × BFS'), group: tr('Comparação', 'Comparison'), number: '06',
+    id: 'compare', summary: true, title: tr('Comparando os quatro percursos', 'Comparing the four traversals'), menuLabel: tr('DFS × BFS', 'DFS × BFS'), group: tr('Comparação', 'Comparison'), number: '06',
     description: tr('Os três percursos em profundidade e o percurso em largura visitam os mesmos nós, só que em ordens diferentes, e usam estruturas diferentes: a pilha de chamadas (DFS) e a fila (BFS).', 'The three depth-first traversals and the breadth-first traversal visit the same nodes, only in different orders, and use different structures: the call stack (DFS) and the queue (BFS).'),
     interaction: tr('Use o exercício 1 da aula: anote a sequência de cada percurso no papel e confira aqui. Depois tente a árvore em ordem crescente e veja o que muda na pilha e na fila.', 'Use the lesson\'s exercise 1: write down the sequence of each traversal on paper and check it here. Then try the ascending tree and see what changes in the stack and the queue.'),
     complexity: { time: 'O(n)', space: 'O(h) · O(w)', note: tr('Os quatro visitam cada nó uma vez. O que muda é a memória auxiliar: a pilha de chamadas do DFS cresce com a altura h e a fila do BFS cresce com a largura w.', 'All four visit each node once. What changes is the auxiliary memory: the DFS call stack grows with the height h and the BFS queue grows with the width w.') },
@@ -224,7 +224,7 @@ function dfsSteps(kind, valores) {
   const { name, order } = DFS[kind];
   const line = (action) => 4 + order.indexOf(action);
   const tree = buildTree(valores);
-  const t = treeTrace({ tree, layout: layoutOf(tree), locals: ['raiz', tr('No', 'Node')] });
+  const t = treeTrace({ tree, layout: layoutOf(tree), locals: ['raiz', 'No'] });
   const frames = []; // ids dos nós (ou null) das chamadas em andamento, da primeira até a do topo
   const printed = [];
   const val = (id) => fmt(t.node(id).value);
@@ -260,6 +260,8 @@ function dfsSteps(kind, valores) {
     snap(index, title, tr(`${description} A chamada sai da pilha e a execução volta para ${frameText(back.caller)}, que segue para a linha “${nextText(back.next)}”.`, `${description} The call leaves the stack and the execution goes back to ${frameText(back.caller)}, which continues to the line “${nextText(back.next)}”.`), tone);
     frames.pop();
     t.set('No', back.caller);
+    // De volta a quem chamou: No volta a ser o nó dele, e é ele que fica marcado.
+    snap(back.line, tr(`Volta para ${frameText(back.caller)}`, `Back to ${frameText(back.caller)}`), tr(`A chamada do filho terminou. No volta a apontar para o nó ${val(back.caller)}.`, `The call for the child has finished. Node points to node ${val(back.caller)} again.`), 'neutral');
   };
 
   const print = (id) => {
@@ -296,8 +298,8 @@ function dfsSteps(kind, valores) {
         changedIndices: isId(child) ? [child] : [],
       });
       frames.push(child);
-      t.follow(tr('No', 'Node'), id, action);
-      visit(child, { caller: id, next: order[index + 1] });
+      t.follow('No', id, action);
+      visit(child, { caller: id, next: order[index + 1], line: line(action) });
     });
     const text = tr(`${frameText(id)} chegou ao fim da função.`, `${frameText(id)} reached the end of the function.`);
     leave(7, tr(`Fim de ${frameText(id)}`, `End of ${frameText(id)}`), back ? text : tr(`${text} Era a primeira chamada: ao sair, a pilha esvazia e o percurso está completo.`, `${text} It was the first call: when it leaves, the stack empties and the traversal is complete.`), back);
@@ -331,7 +333,7 @@ function dfsSteps(kind, valores) {
 
 function bfsSteps(valores) {
   const tree = buildTree(valores);
-  const t = treeTrace({ tree, layout: layoutOf(tree), locals: ['raiz', tr('No', 'Node')] });
+  const t = treeTrace({ tree, layout: layoutOf(tree), locals: ['raiz', 'No'] });
   const queue = [];
   const printed = [];
   let created = false;
@@ -404,7 +406,7 @@ function bfsSteps(valores) {
     });
   }
 
-  t.clear([tr('No', 'Node')]);
+  t.clear(['No']);
   snap(16, tr('Fim de bfs', 'End of bfs'), tr(`A função terminou. Percurso completo: ${sequence(tree, printed)}. Cada nível foi visitado por inteiro, da esquerda para a direita, antes do próximo. Serve para achar o caminho mais curto e para mostrar uma hierarquia nível por nível.`, `The function finished. Complete traversal: ${sequence(tree, printed)}. Each level was visited entirely, from left to right, before the next. It is used to find the shortest path and to show a hierarchy level by level.`), 'done');
   return t.finish();
 }

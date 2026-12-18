@@ -147,9 +147,9 @@ function dequeueSteps(valores, capacidade) {
 
   const novosValores = working.slice(0, fim);
   const novoFim = fim - 1;
-  steps.push(frame(working, capacidade, 6, tr('Fim do laço PARA', 'End of the FOR loop'), fim > 0 ? tr('Todos os demais elementos já foram deslocados uma posição para a esquerda.', 'All the other elements have already been shifted one position to the left.') : tr('Era o único elemento; não havia nada para deslocar.', 'It was the only element; there was nothing to shift.'), 'reading', { variables: { fim, n } }));
-  steps.push(frame(novosValores, capacidade, 7, tr('Decrementando fim', 'Decrementing rear'), tr(`fim passa de ${fim} para ${novoFim}.`, `rear goes from ${fim} to ${novoFim}.`), 'update', { variables: { fim: novoFim, n } }));
-  steps.push(frame(novosValores, capacidade, 8, tr('Retornando o valor removido', 'Returning the removed value'), tr(`dequeue() retorna ${fmt(n)}.`, `dequeue() returns ${fmt(n)}.`), 'success', { variables: { fim: novoFim, n }, output: [tr(`dequeue() retornou ${fmt(n)}.`, `dequeue() returned ${fmt(n)}.`)] }));
+  steps.push(frame(working, capacidade, 5, tr('Fim do laço PARA', 'End of the FOR loop'), fim > 0 ? tr('Todos os demais elementos já foram deslocados uma posição para a esquerda.', 'All the other elements have already been shifted one position to the left.') : tr('Era o único elemento; não havia nada para deslocar.', 'It was the only element; there was nothing to shift.'), 'reading', { variables: { fim, n } }));
+  steps.push(frame(novosValores, capacidade, 6, tr('Decrementando fim', 'Decrementing rear'), tr(`fim passa de ${fim} para ${novoFim}.`, `rear goes from ${fim} to ${novoFim}.`), 'update', { variables: { fim: novoFim, n } }));
+  steps.push(frame(novosValores, capacidade, 7, tr('Retornando o valor removido', 'Returning the removed value'), tr(`dequeue() retorna ${fmt(n)}.`, `dequeue() returns ${fmt(n)}.`), 'success', { variables: { fim: novoFim, n }, output: [tr(`dequeue() retornou ${fmt(n)}.`, `dequeue() returned ${fmt(n)}.`)] }));
   steps.push(frame(novosValores, capacidade, 11, tr('dequeue() concluído', 'dequeue() finished'), tr(`O elemento removido foi ${fmt(n)}; os demais avançaram uma posição.`, `The removed element was ${fmt(n)}; the others moved up one position.`), 'done', { variables: { fim: novoFim, n }, output: [tr(`dequeue() retornou ${fmt(n)}.`, `dequeue() returned ${fmt(n)}.`)] }));
   return steps;
 }

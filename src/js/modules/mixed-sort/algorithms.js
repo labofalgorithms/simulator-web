@@ -162,14 +162,14 @@ export const algorithms = [
     pseudocode: IS_CODE,
   },
   {
-    id: 'adaptability', title: tr('Adaptabilidade', 'Adaptivity'), menuLabel: tr('Adaptabilidade', 'Adaptivity'), group: GROUP_ANALYSIS, number: '04',
+    id: 'adaptability', summary: true, title: tr('Adaptabilidade', 'Adaptivity'), menuLabel: tr('Adaptabilidade', 'Adaptivity'), group: GROUP_ANALYSIS, number: '04',
     description: tr('Os três híbridos em quatro vetores com os mesmos valores em ordens diferentes (ordenado, quase ordenado, invertido e o seu): veja quanto cada ordem inicial muda o custo.', 'The three hybrids on four arrays with the same values in different orders (sorted, almost sorted, reversed and yours): see how much each initial order changes the cost.'),
     interaction: tr('Desligue a mediana-de-três e compare o Quick + Insertion no vetor ordenado: é o pior caso do pivô final, e o Introsort o contorna com o Heap Sort.', 'Turn the median-of-three off and compare Quick + Insertion on the sorted array: it is the worst case of the last-value pivot, and Introsort works around it with Heap Sort.'),
     complexity: { time: 'O(n log n)', space: 'O(n)', note: tr('O Merge + Insertion é o mais regular (a ordem pouco muda o número de comparações; o Insertion Sort ganha nos blocos já ordenados). O Quick + Insertion depende dos pivôs, e o Introsort limita o estrago com o Heap Sort. A adaptabilidade dos híbridos é parcial.', 'Merge + Insertion is the most regular (the order barely changes the number of comparisons; Insertion Sort gains on blocks that are already sorted). Quick + Insertion depends on the pivots, and Introsort limits the damage with Heap Sort. The adaptivity of the hybrids is partial.') },
     pseudocode: ADAPT_CODE,
   },
   {
-    id: 'stability', title: tr('Estabilidade', 'Stability'), menuLabel: tr('Estabilidade', 'Stability'), group: GROUP_ANALYSIS, number: '05',
+    id: 'stability', summary: true, title: tr('Estabilidade', 'Stability'), menuLabel: tr('Estabilidade', 'Stability'), group: GROUP_ANALYSIS, number: '05',
     description: tr('Valores repetidos recebem uma letra que marca a ordem original. Rode os três híbridos no mesmo vetor e veja quais preservam essa ordem.', 'Repeated values get a letter that marks the original order. Run the three hybrids on the same array and see which ones preserve that order.'),
     interaction: tr('Use "Gerar exemplo" para criar um vetor com repetidos em que o Quick + Insertion e o Introsort invertem a ordem e o Merge + Insertion não.', 'Use "Generate example" to create an array with repeated values where Quick + Insertion and Introsort reverse the order and Merge + Insertion does not.'),
     complexity: { time: 'O(n log n)', space: 'O(n)', note: tr('O Merge Sort e o Insertion Sort são estáveis, então o Merge + Insertion também é. O Quick Sort e o Heap Sort movem valores por cima de iguais, então o Quick + Insertion e o Introsort são instáveis.', 'Merge Sort and Insertion Sort are stable, so Merge + Insertion is too. Quick Sort and Heap Sort move values over equals, so Quick + Insertion and Introsort are unstable.') },

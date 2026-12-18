@@ -52,7 +52,7 @@ const I = {
 
 export const algorithms = [
   {
-    id: 'divide', title: tr('Dividir o vetor', 'Split the array'), menuLabel: tr('Dividir o vetor', 'Split the array'), group: tr('Como funciona', 'How it works'), number: '01',
+    id: 'divide', summary: true, title: tr('Dividir o vetor', 'Split the array'), menuLabel: tr('Dividir o vetor', 'Split the array'), group: tr('Como funciona', 'How it works'), number: '01',
     description: tr('Divida o vetor ao meio e, depois, cada metade de novo, até sobrarem trechos de um só elemento. É a estratégia dividir e conquistar: um problema grande vira vários problemas triviais.', 'Split the array in half and then each half again, until only one-element ranges are left. It is the divide-and-conquer strategy: one big problem becomes many trivial problems.'),
     interaction: tr('Avance nível por nível e veja o meio de cada trecho. Com 8 elementos são 4 níveis; com 16, apenas 5.', 'Go level by level and see the middle of each range. With 8 elements there are 4 levels; with 16, only 5.'),
     complexity: { time: 'O(n)', space: 'O(log n)', note: tr('Dividir não compara nada: são 2n − 1 chamadas (n trechos de um elemento e n − 1 divisões), e a pilha de chamadas chega a ⌈log₂ n⌉ + 1 níveis de profundidade.', 'Splitting compares nothing: there are 2n − 1 calls (n one-element ranges and n − 1 splits), and the call stack reaches ⌈log₂ n⌉ + 1 levels deep.') },
@@ -73,21 +73,21 @@ export const algorithms = [
     pseudocode: FULL_CODE,
   },
   {
-    id: 'counting', title: tr('Contando as operações', 'Counting the operations'), menuLabel: tr('Complexidade de tempo', 'Time complexity'), group: tr('Análise do algoritmo', 'Analysis of the algorithm'), number: '04',
+    id: 'counting', summary: true, title: tr('Contando as operações', 'Counting the operations'), menuLabel: tr('Complexidade de tempo', 'Time complexity'), group: tr('Análise do algoritmo', 'Analysis of the algorithm'), number: '04',
     description: tr('Conte as comparações do intercala em cada nível da recursão e veja por que o total é da ordem de n · log₂ n.', 'Count the comparisons of merge at each level of the recursion and see why the total is of the order of n · log₂ n.'),
     interaction: tr('Gere vetores de tamanhos diferentes: dobrar n acrescenta apenas um nível de intercalações.', 'Generate arrays of different sizes: doubling n adds only one level of merges.'),
     complexity: { time: 'O(n log n)', space: 'O(n)', note: tr('Cada nível intercala todos os elementos que não estão sozinhos (no máximo n comparações), e há ⌈log₂ n⌉ níveis de intercalação: T(n) ≤ n · ⌈log₂ n⌉.', 'Each level merges all the elements that are not alone (at most n comparisons), and there are ⌈log₂ n⌉ levels of merging: T(n) ≤ n · ⌈log₂ n⌉.') },
     pseudocode: FULL_CODE,
   },
   {
-    id: 'adaptability', title: tr('Adaptabilidade', 'Adaptivity'), menuLabel: tr('Adaptabilidade', 'Adaptivity'), group: tr('Análise do algoritmo', 'Analysis of the algorithm'), number: '05',
+    id: 'adaptability', summary: true, title: tr('Adaptabilidade', 'Adaptivity'), menuLabel: tr('Adaptabilidade', 'Adaptivity'), group: tr('Análise do algoritmo', 'Analysis of the algorithm'), number: '05',
     description: tr('Execute o algoritmo em três vetores com os mesmos valores em ordens diferentes e compare os contadores.', 'Run the algorithm on three arrays with the same values in different orders and compare the counters.'),
     interaction: tr('Avance intercalação por intercalação e observe que as comparações e as cópias são idênticas nos três vetores.', 'Step through merge by merge and notice that the comparisons and the copies are identical in the three arrays.'),
     complexity: { time: 'O(n log n)', space: 'O(n)', note: tr('Melhor, médio e pior caso fazem exatamente as mesmas comparações e cópias: o algoritmo sempre divide e intercala tudo, qualquer que seja a ordem inicial. O Merge Sort não é adaptável.', 'Best, average and worst case make exactly the same comparisons and copies: the algorithm always splits and merges everything, whatever the initial order. Merge Sort is not adaptive.') },
     pseudocode: FULL_CODE,
   },
   {
-    id: 'stability', title: tr('Estabilidade', 'Stability'), menuLabel: tr('Estabilidade', 'Stability'), group: tr('Análise do algoritmo', 'Analysis of the algorithm'), number: '06',
+    id: 'stability', summary: true, title: tr('Estabilidade', 'Stability'), menuLabel: tr('Estabilidade', 'Stability'), group: tr('Análise do algoritmo', 'Analysis of the algorithm'), number: '06',
     description: tr('Valores repetidos recebem uma letra que marca a ordem original. Veja se o algoritmo preserva essa ordem.', 'Repeated values get a letter that marks the original order. See whether the algorithm preserves that order.'),
     interaction: tr('Use "Gerar exemplo" para criar um vetor com valores repetidos e acompanhe o encontro de dois iguais: o teste ≤ leva o da esquerda primeiro. "Ver o caso que inverte" mostra a exceção da cópia invertida.', 'Use "Generate example" to create an array with repeated values and follow the meeting of two equals: the ≤ test takes the left one first. "See the case that reverses" shows the exception of the reversed copy.'),
     complexity: { time: 'O(n log n)', space: 'O(n)', note: tr('No empate, B[i] ≤ B[j] leva o da esquerda, que veio antes, e a ordem dos iguais de metades diferentes é preservada. Mas a 2ª metade é copiada invertida: quando a 1ª metade acaba, i passa a apontar o último valor da 2ª metade e, se ele for igual aos que sobram ali, sai antes deles. Este intercala não é estável em todos os vetores.', 'On a tie, B[i] ≤ B[j] takes the left one, which came before, and the order of equals from different halves is preserved. But the 2nd half is copied reversed: when the 1st half runs out, i starts pointing to the last value of the 2nd half and, if it is equal to the ones left there, it comes out before them. This merge is not stable on every array.') },

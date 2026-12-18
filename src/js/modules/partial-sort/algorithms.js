@@ -239,7 +239,7 @@ export const algorithms = [
     pseudocode: QUICK_CODE,
   },
   {
-    id: 'compare', title: tr('Comparando por k', 'Comparing by k'), menuLabel: tr('Comparando por k', 'Comparing by k'), group: GROUP_ANALYSIS, number: '05',
+    id: 'compare', summary: true, title: tr('Comparando por k', 'Comparing by k'), menuLabel: tr('Comparando por k', 'Comparing by k'), group: GROUP_ANALYSIS, number: '05',
     description: tr('Os quatro métodos sobre o mesmo vetor aleatório, para vários valores de k: a conclusão dos slides 106 e 107 vista em números (comparações + movimentações).', 'The four methods on the same random array, for several values of k: the conclusion of slides 106 and 107 seen in numbers (comparisons + moves).'),
     interaction: tr('Avance de k em k e veja quem fica com a barra menor: a inserção parcial para k pequeno, o Quicksort parcial quando k cresce. Mude o tamanho n para ver o efeito.', 'Move from k to k and see who has the shortest bar: partial insertion for a small k, partial quicksort as k grows. Change the size n to see the effect.'),
     complexity: { time: tr('depende de k', 'depends on k'), space: 'O(1) – O(log n)', note: tr('Para k pequeno a inserção parcial faz cerca de n comparações; a seleção parcial faz n · k; o Heapsort parcial paga a construção do heap (O(n)) e o Quicksort parcial paga cerca de 2n. Quanto maior o k, mais a inserção parcial sofre (até k deslocamentos por valor).', 'For a small k, partial insertion makes about n comparisons; partial selection makes n · k; partial heapsort pays for building the heap (O(n)) and partial quicksort pays about 2n. The larger the k, the more partial insertion suffers (up to k shifts per value).') },

@@ -43,7 +43,7 @@ const SIMPLE_FIND = {
   head: 17, init: 18, loop: 19, test: 20, set: 21, ret: 22,
 };
 const S = {
-  head: 0, call: 1, create: [2, 3], loopCount: 4, inc: 5, index: 7, loopScan: 8, test: 9, write: 10, next: 11, dec: 12, end: 15,
+  head: 0, call: 1, create: 3, loopCount: 4, inc: 5, index: 7, loopScan: 8, test: 9, write: 10, next: 11, dec: 12, end: 15,
 };
 
 // A versão estável (soma acumulada) é a do código de exemplo do Radix Sort, sem o dígito: os slides
@@ -92,14 +92,14 @@ export const algorithms = [
     pseudocode: STABLE_CODE,
   },
   {
-    id: 'complexity', title: tr('Custo de n e do maior valor', 'Cost of n and of the largest value'), menuLabel: tr('Complexidade de tempo', 'Time complexity'), group: tr('Análise do algoritmo', 'Analysis of the algorithm'), number: '03',
+    id: 'complexity', summary: true, title: tr('Custo de n e do maior valor', 'Cost of n and of the largest value'), menuLabel: tr('Complexidade de tempo', 'Time complexity'), group: tr('Análise do algoritmo', 'Analysis of the algorithm'), number: '03',
     description: tr('Compare o seu vetor com o mesmo vetor em que o maior valor foi trocado por um número muito maior. O tempo é O(n + maior): com poucos elementos e um valor enorme, o vetor auxiliar domina o custo.', 'Compare your array with the same array in which the largest value was replaced by a much larger number. The time is O(n + largest): with few elements and a huge value, the auxiliary array dominates the cost.'),
     interaction: tr('Veja cada fase em barras: as fases que passam pelo vetor A custam n; as que passam por count custam maior + 1. É a desvantagem do slide 104.', 'See each phase in bars: the phases that go through array A cost n; those that go through count cost largest + 1. It is the disadvantage of slide 104.'),
     complexity: { time: tr('O(n + maior)', 'O(n + largest)'), space: tr('O(maior)', 'O(largest)'), note: tr('O algoritmo tem o mesmo custo em todos os casos: n + maior. Quando maior é da ordem de n, o Counting Sort é linear, O(n). Quando maior é muito maior que n, o tempo e a memória do vetor count passam a dominar.', 'The algorithm has the same cost in every case: n + largest. When largest is of the order of n, Counting Sort is linear, O(n). When largest is much greater than n, the time and memory of the count array start to dominate.') },
     pseudocode: SIMPLE_CODE,
   },
   {
-    id: 'adaptability', title: tr('Adaptabilidade', 'Adaptivity'), menuLabel: tr('Adaptabilidade', 'Adaptivity'), group: tr('Análise do algoritmo', 'Analysis of the algorithm'), number: '04',
+    id: 'adaptability', summary: true, title: tr('Adaptabilidade', 'Adaptivity'), menuLabel: tr('Adaptabilidade', 'Adaptivity'), group: tr('Análise do algoritmo', 'Analysis of the algorithm'), number: '04',
     description: tr('Execute o algoritmo em quatro vetores com os mesmos valores em ordens diferentes. O Counting Sort não é adaptável: a ordem que já existe não muda nada.', 'Run the algorithm on four arrays with the same values in different orders. Counting Sort is not adaptive: the order that already exists changes nothing.'),
     interaction: tr('Compare as quatro barras: são idênticas, porque count só depende de quais valores existem e de quantas vezes, nunca de onde eles estão.', 'Compare the four bars: they are identical, because count only depends on which values exist and how many times, never on where they are.'),
     complexity: { time: tr('O(n + maior)', 'O(n + largest)'), space: tr('O(maior)', 'O(largest)'), note: tr('O vetor count recebe as mesmas contagens em qualquer ordem inicial, e o algoritmo sempre percorre A e count inteiros. O Counting Sort processa os dados de forma linear, independentemente da ordenação pré-existente.', 'The count array receives the same counts in any initial order, and the algorithm always goes through all of A and count. Counting Sort processes the data linearly, regardless of the pre-existing order.') },

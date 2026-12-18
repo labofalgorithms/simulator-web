@@ -235,7 +235,7 @@ export function treeTrace({ tree, layout, params = {}, locals, allNulls = false 
       ...Object.entries(st.params).map(([name, text]) => ({ name, text, status: 'param' })),
       ...locals.map((name) => {
         const target = st.refs[name];
-        return { name, target, text: shown(target), status: target === undefined ? 'unset' : target === null ? 'null' : 'set', changed: assigned.has(name) };
+        return { name: variableName(name), kind: CHIP_KIND[name], target, text: shown(target), status: target === undefined ? 'unset' : target === null ? 'null' : 'set', changed: assigned.has(name) };
       }),
     ];
     const nullAt = {};
@@ -601,6 +601,9 @@ export function renderTree({
   const hotEdges = new Set(step.hotEdges || []);
   const fresh = new Set(scene.fresh);
   const dimmed = new Set(step.dimIndices || []);
+  // O nó atual sempre fica marcado: sem indicação do passo, vale o nó da variável que percorre a árvore.
+  const cursor = [scene.refs.atual, scene.refs['nó'], scene.refs.No].find((id) => typeof id === 'number' && !dimmed.has(id));
+  const current = step.activeIndices?.length ? step.activeIndices : [cursor];
   const edge = (from, to, cls) => {
     const dx = to.x - from.x;
     const dy = to.y - from.y;
@@ -632,11 +635,14 @@ export function renderTree({
     });
   });
   let stubsHtml = '';
+  // Quando o nó atual é nulo, é o selo `nulo` que fica marcado.
+  const atNull = scene.nullAt['nó'] ?? scene.nullAt.No;
   stubs.forEach((stub) => {
     const p = stubPos(stub);
+    const here = atNull && atNull.parent === stub.parent && atNull.side === stub.side ? ' current' : '';
     wires += edge(pos.get(stub.parent), { x: p.x, y: p.y, r: STUB.h / 2 + 1 }, 'null');
     const { cls, vars } = motion(`s:${stub.parent}:${stub.side}`, p);
-    stubsHtml += `<span class="tree-null${cls}" style="left:${p.x - STUB.w / 2}px;top:${p.y - STUB.h / 2}px${vars}">${NULO}</span>`;
+    stubsHtml += `<span class="tree-null${here}${cls}" style="left:${p.x - STUB.w / 2}px;top:${p.y - STUB.h / 2}px${vars}">${NULO}</span>`;
   });
   // A árvore vazia (raiz = NULO) mostra o selo `nulo` onde ficaria a raiz.
   const pill = scene.refs.raiz === null
@@ -653,7 +659,7 @@ export function renderTree({
     if (hasIndex(step.leftIndices, node.id)) classes.push('zone-left');
     if (hasIndex(step.rightIndices, node.id)) classes.push('zone-right');
     if (hasIndex(step.changedIndices, node.id)) classes.push('changed');
-    if (hasIndex(step.activeIndices, node.id)) classes.push('active');
+    if (hasIndex(current, node.id)) classes.push('active');
     if (hasIndex(step.foundIndices, node.id)) classes.push('found');
     if (hasIndex(step.errorIndices, node.id)) classes.push('error');
     if (dimmed.has(node.id)) classes.push('dim');
@@ -680,9 +686,9 @@ export function renderTree({
   }).join('');
 
   const varsHtml = scene.vars.map((item) => {
-    const kind = item.status === 'param' ? 'param' : CHIP_KIND[item.name] || 'cursor';
+    const kind = item.status === 'param' ? 'param' : item.kind || 'cursor';
     const classes = ['circ-var', kind, item.status === 'unset' || item.status === 'null' ? item.status : '', item.changed ? 'changed' : ''].filter(Boolean).join(' ');
-    return `<span class="${classes}"><b>${escapeText(variableName(item.name))}</b><i>${item.status === 'param' ? '=' : '→'}</i><span>${escapeText(item.text)}</span></span>`;
+    return `<span class="${classes}"><b>${escapeText(item.name)}</b><i>${item.status === 'param' ? '=' : '→'}</i><span>${escapeText(item.text)}</span></span>`;
   }).join('');
 
   const inspected = state.inspectedItem === null || state.inspectedItem === undefined ? null : nodeOf(state.inspectedItem);
