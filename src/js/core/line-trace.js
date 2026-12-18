@@ -22,6 +22,9 @@ const RX = {
   inlineRet: /\s(então|then)\s+(retorne|retornar|return|lance|throw)\b/i,
   ctor: /^\s*(construtor|constructor)\b/i,
   create: /^(criar_n[óo]|create_node)$/i,
+  // Condição escrita em várias linhas: o conectivo fecha uma linha ou abre a seguinte.
+  joinsNext: /\s(e|ou|and|or)\s*(\/\/.*)?$/i,
+  joinsPrevious: /^\s*(e|ou|and|or)\s+(?![←=])/i,
 };
 const END = 'end';
 
@@ -137,7 +140,22 @@ export function analyze(code) {
     return owner !== null && RX.repeat.test(code[owner]) ? owner : null;
   };
 
-  function successors(i) {
+  /** Última linha da condição que começa em `h` (a própria `h` quando ela cabe numa linha). */
+  const spanOf = (h) => {
+    if (!RX.cond.test(code[h]) && !RX.elseIf.test(code[h]) && !RX.loop.test(code[h])) return h;
+    let t = h;
+    while (t + 1 < code.length && indent[t + 1] > indent[h] && (RX.joinsNext.test(code[t]) || RX.joinsPrevious.test(code[t + 1]))) t += 1;
+    return t;
+  };
+  const continued = new Map();
+  code.forEach((_, h) => {
+    for (let j = h + 1; j <= spanOf(h); j += 1) continued.set(j, h);
+  });
+
+  function successors(at) {
+    const i = continued.get(at) ?? at;
+    const last = spanOf(i);
+    if (at < last) return [at + 1];
     const text = code[i];
     if (RX.inlineRet.test(text)) return [END, ...after(i)];
     if (tailOf(i) !== null) return from(i + 1);
@@ -145,12 +163,12 @@ export function analyze(code) {
     if (start !== null) return [...from(start + 1), ...next(i + 1, indent[i], i)];
     if (RX.cond.test(text) || RX.elseIf.test(text)) {
       const end = blockEnd(i);
-      const body = from(i + 1);
+      const body = from(last + 1);
       if (sibling(end, indent[i], RX.elseIf)) return [...body, end];
       if (sibling(end, indent[i], RX.elseOnly)) return [...body, ...from(end + 1)];
       return [...body, ...after(i)];
     }
-    if (RX.loop.test(text)) return [...from(i + 1), ...afterLoop(i)];
+    if (RX.loop.test(text)) return [...from(last + 1), ...afterLoop(i)];
     if (RX.brk.test(text)) {
       for (let k = i - 1, level = indent[i]; k >= 0; k -= 1) {
         if (skip(k) || indent[k] >= level) continue;
@@ -320,4 +338,25 @@ export function expandTrace(code, steps) {
     out.push(step);
   }
   return out;
+}
+
+/** Linhas que só controlam o laço: o elemento em uso continua o mesmo. */
+const LOOP_CONTROL = /^\s*(para|enquanto|for|while)\b|^\s*(fim|end)[\s_-]+(para|enquanto|for|while)\b|novaLinha|newLine/i;
+
+/** Campos de um passo que dizem qual é o elemento atual (vetores e matrizes). */
+const CURRENT = ['activeIndices', 'activeCells', 'activeRows', 'activeCols', 'secondaryActiveCells'];
+
+/** Nos vetores e matrizes, mantém o elemento atual marcado enquanto o laço passa à próxima volta. */
+export function holdCurrent(code, steps) {
+  let held = null;
+  return steps.map((step) => {
+    const marked = CURRENT.filter((key) => step[key]?.length);
+    if (marked.length) {
+      held = Object.fromEntries(marked.map((key) => [key, step[key]]));
+      return step;
+    }
+    if (held && LOOP_CONTROL.test(code[[].concat(step.line)[0]] ?? '')) return { ...step, ...held };
+    held = null;
+    return step;
+  });
 }

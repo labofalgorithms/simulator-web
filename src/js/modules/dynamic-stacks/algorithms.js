@@ -80,7 +80,7 @@ function pushSteps(valores, dado) {
   const steps = [
     frame(valores, 0, tr('Chamando push(dado)', 'Calling push(data)'), tr(`push(${fmt(dado)}) é executado.`, `push(${fmt(dado)}) is executed.`)),
     frame(valores, 1, tr('Criando o novo nó', 'Creating the new node'), tr(`novoNo armazena o valor ${fmt(dado)}.`, `newNode stores the value ${fmt(dado)}.`), 'reading', { variables: { dado } }),
-    frame(valores, 2, tr('Apontando para o topo antigo', 'Pointing to the old top'), tr(`novoNo passa a apontar para ${valores.length ? `o nó ${fmt(valores[0])}` : 'nulo'}.`, `newNode now points to ${valores.length ? `node ${fmt(valores[0])}` : 'null'}.`), 'reading', { variables: { dado, proximo: valores.length ? fmt(valores[0]) : 'nulo' } }),
+    frame(valores, 2, tr('Apontando para o topo antigo', 'Pointing to the old top'), tr(`novoNo passa a apontar para ${valores.length ? `o nó ${fmt(valores[0])}` : 'nulo'}.`, `newNode now points to ${valores.length ? `node ${fmt(valores[0])}` : 'null'}.`), 'reading', { activeIndices: valores.length ? [0] : [], variables: { dado, proximo: valores.length ? fmt(valores[0]) : 'nulo' } }),
   ];
   const novosValores = [dado, ...valores];
   steps.push(frame(novosValores, 3, tr('Atualizando o topo', 'Updating the top'), tr('topo passa a apontar para o novo nó.', 'top now points to the new node.'), 'update', { activeIndices: [0], changedIndices: [0], variables: { dado } }));
@@ -103,7 +103,7 @@ function popSteps(valores) {
   const valor = valores[0];
   steps.push(frame(valores, 4, tr('Guardando o nó do topo', 'Saving the top node'), tr(`temp recebe o nó que contém ${fmt(valor)}.`, `temp receives the node that holds ${fmt(valor)}.`), 'reading', { activeIndices: [0], foundIndices: [0], variables: { temp: valor } }));
   const novosValores = valores.slice(1);
-  steps.push(frame(novosValores, 5, tr('Atualizando o topo', 'Updating the top'), tr(`topo passa a apontar para ${novosValores.length ? `o nó ${fmt(novosValores[0])}` : 'nulo'}.`, `top now points to ${novosValores.length ? `node ${fmt(novosValores[0])}` : 'null'}.`), 'update', { variables: { temp: valor } }));
+  steps.push(frame(novosValores, 5, tr('Atualizando o topo', 'Updating the top'), tr(`topo passa a apontar para ${novosValores.length ? `o nó ${fmt(novosValores[0])}` : 'nulo'}.`, `top now points to ${novosValores.length ? `node ${fmt(novosValores[0])}` : 'null'}.`), 'update', { variables: { temp: valor }, activeIndices: novosValores.length ? [0] : [] }));
   steps.push(frame(novosValores, 6, tr('Retornando o valor removido', 'Returning the removed value'), tr(`pop() retorna ${fmt(valor)}.`, `pop() returns ${fmt(valor)}.`), 'success', { variables: { temp: valor, retorno: valor }, output: [tr(`pop() retornou ${fmt(valor)}.`, `pop() returned ${fmt(valor)}.`)] }));
   steps.push(frame(novosValores, 7, tr('pop() concluído', 'pop() finished'), tr(`O nó removido continha o valor ${fmt(valor)}.`, `The removed node held the value ${fmt(valor)}.`), 'done', { variables: { temp: valor, retorno: valor }, output: [tr(`pop() retornou ${fmt(valor)}.`, `pop() returned ${fmt(valor)}.`)] }));
   return steps;

@@ -25,6 +25,7 @@ export const listModule = {
   version: '1.0',
   visualizationTitle: tr('Lista na memória', 'List in memory'),
   defaultAlgorithmId: 'creation',
+  holdCurrent: true,
   defaultData: DEFAULT_DATA,
   defaultRandomCount: 4,
   algorithms,

@@ -1,7 +1,7 @@
 import { initAnalytics, trackEvent } from './analytics.js';
 import { icons } from './icons.js';
 import { SimulationController } from './simulation-controller.js';
-import { expandTrace } from './line-trace.js';
+import { expandTrace, holdCurrent } from './line-trace.js';
 import { initStage } from './stage.js';
 import { storage } from './storage.js';
 import {
@@ -54,7 +54,8 @@ export class SimulatorApp {
     const steps = this.module.buildSteps(this.state.algorithmId, this.state.data, this.state.config);
     // Telas de análise (`summary`) resumem passadas inteiras; as demais andam uma linha por vez.
     const { summary, pseudocode } = this.algorithm;
-    this.controller.load(summary ? steps : expandTrace(pseudocode, steps), { notify: false });
+    const trace = summary ? steps : expandTrace(pseudocode, steps);
+    this.controller.load(this.module.holdCurrent ? holdCurrent(pseudocode, trace) : trace, { notify: false });
     if (shouldRender) this.renderSimulation();
   }
 

@@ -133,7 +133,7 @@ function popSteps(valores, capacidade) {
   const novosValores = valores.slice(0, -1);
   const novoTopo = topo - 1;
   steps.push(frame(valores, capacidade, 2, tr('Lendo o valor do topo', 'Reading the value at the top'), tr(`retorno recebe pilha[${topo}] = ${fmt(valor)}.`, `result receives stack[${topo}] = ${fmt(valor)}.`), 'reading', { activeIndices: [topo], foundIndices: [topo], variables: { topo, retorno: valor } }));
-  steps.push(frame(valores, capacidade, 3, tr('Decrementando o topo', 'Decrementing the top'), tr(`topo passa de ${topo} para ${novoTopo}.`, `top goes from ${topo} to ${novoTopo}.`), 'update', { topo: novoTopo, changedIndices: [topo], variables: { topo: novoTopo, retorno: valor } }));
+  steps.push(frame(valores, capacidade, 3, tr('Decrementando o topo', 'Decrementing the top'), tr(`topo passa de ${topo} para ${novoTopo}.`, `top goes from ${topo} to ${novoTopo}.`), 'update', { topo: novoTopo, activeIndices: novoTopo >= 0 ? [novoTopo] : [], changedIndices: [topo], variables: { topo: novoTopo, retorno: valor } }));
   steps.push(frame(novosValores, capacidade, 4, tr('Retornando o valor', 'Returning the value'), tr(`pop() retorna ${fmt(valor)}.`, `pop() returns ${fmt(valor)}.`), 'success', { variables: { topo: novoTopo, retorno: valor }, output: [tr(`pop() retornou ${fmt(valor)}.`, `pop() returned ${fmt(valor)}.`)] }));
   steps.push(frame(novosValores, capacidade, 8, tr('pop() concluído', 'pop() finished'), tr(`O elemento removido foi ${fmt(valor)}.`, `The removed element was ${fmt(valor)}.`), 'done', { variables: { topo: novoTopo, retorno: valor }, output: [tr(`pop() retornou ${fmt(valor)}.`, `pop() returned ${fmt(valor)}.`)] }));
   return steps;

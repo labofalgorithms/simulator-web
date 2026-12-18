@@ -84,6 +84,7 @@ export const matrixModule = {
   version: '1.0',
   visualizationTitle: tr('Matriz na memória', 'Matrix in memory'),
   defaultAlgorithmId: 'dimensions',
+  holdCurrent: true,
   defaultData: DEFAULT_MATRIX,
   defaultRandomCount: 3,
   algorithms,

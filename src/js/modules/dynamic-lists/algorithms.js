@@ -114,7 +114,7 @@ function insertAtFrontSteps(valores, item) {
     steps.push(frame(novosValores, 9, tr('insertAtFront() concluído', 'insertAtFront() finished'), tr(`${fmt(item)} agora ocupa a lista inteira (início e fim).`, `${fmt(item)} now fills the whole list (head and tail).`), 'done', { foundIndices: [0], variables: { item }, output: [tr(`insertAtFront(${fmt(item)}) inseriu o valor no início.`, `insertAtFront(${fmt(item)}) inserted the value at the front.`)] }));
     return steps;
   }
-  steps.push(frame(valores, 6, tr('Apontando para o antigo início', 'Pointing to the old head'), tr(`novoNo passa a apontar para o nó ${fmt(valores[0])}.`, `newNode now points to node ${fmt(valores[0])}.`), 'reading', { variables: { item, proximo: fmt(valores[0]) } }));
+  steps.push(frame(valores, 6, tr('Apontando para o antigo início', 'Pointing to the old head'), tr(`novoNo passa a apontar para o nó ${fmt(valores[0])}.`, `newNode now points to node ${fmt(valores[0])}.`), 'reading', { variables: { item, proximo: fmt(valores[0]) }, activeIndices: [0] }));
   const novosValores = [item, ...valores];
   steps.push(frame(novosValores, 7, tr('Atualizando o início', 'Updating the head'), tr('início passa a apontar para o novo nó.', 'head now points to the new node.'), 'update', { activeIndices: [0], changedIndices: [0], variables: { item } }));
   steps.push(frame(novosValores, 9, tr('insertAtFront() concluído', 'insertAtFront() finished'), tr(`${fmt(item)} agora é o primeiro nó da lista.`, `${fmt(item)} is now the first node of the list.`), 'done', { foundIndices: [0], variables: { item }, output: [tr(`insertAtFront(${fmt(item)}) inseriu o valor no início.`, `insertAtFront(${fmt(item)}) inserted the value at the front.`)] }));
@@ -217,7 +217,7 @@ function removeAtFrontSteps(valores) {
   if (unico) {
     steps.push(frame(novosValores, 6, tr('Esvaziando a lista', 'Emptying the list'), tr('início e fim voltam a ser nulo.', 'head and tail go back to null.'), 'update', { variables: { removItem: removido } }));
   } else {
-    steps.push(frame(novosValores, 9, tr('Atualizando o início', 'Updating the head'), tr(`início passa a apontar para ${fmt(novosValores[0])}.`, `head now points to ${fmt(novosValores[0])}.`), 'update', { variables: { removItem: removido } }));
+    steps.push(frame(novosValores, 9, tr('Atualizando o início', 'Updating the head'), tr(`início passa a apontar para ${fmt(novosValores[0])}.`, `head now points to ${fmt(novosValores[0])}.`), 'update', { variables: { removItem: removido }, activeIndices: novosValores.length ? [0] : [] }));
   }
   steps.push(frame(novosValores, 11, tr('removeAtFront() concluído', 'removeAtFront() finished'), tr(`O nó removido continha o valor ${fmt(removido)}.`, `The removed node held the value ${fmt(removido)}.`), 'done', { variables: { removItem: removido, retorno: removido }, output: [tr(`removeAtFront() retornou ${fmt(removido)}.`, `removeAtFront() returned ${fmt(removido)}.`)] }));
   return steps;
@@ -299,7 +299,7 @@ function removeSteps(valores, item) {
   const novosValores = [...valores.slice(0, atualIndex), ...valores.slice(atualIndex + 1)];
 
   if (ehInicio) {
-    steps.push(frame(novosValores, 14, tr('Atualizando o início', 'Updating the head'), tr(`início passa a apontar para ${novosValores.length ? fmt(novosValores[0]) : 'nulo'}.`, `head now points to ${novosValores.length ? fmt(novosValores[0]) : 'null'}.`), 'update', { variables: { item } }));
+    steps.push(frame(novosValores, 14, tr('Atualizando o início', 'Updating the head'), tr(`início passa a apontar para ${novosValores.length ? fmt(novosValores[0]) : 'nulo'}.`, `head now points to ${novosValores.length ? fmt(novosValores[0]) : 'null'}.`), 'update', { variables: { item }, activeIndices: novosValores.length ? [0] : [] }));
     if (novosValores.length === 0) {
       steps.push(frame(novosValores, 16, tr('Lista ficou vazia', 'The list became empty'), tr('Como início ficou nulo, fim também volta a ser nulo.', 'Since head became null, tail also goes back to null.'), 'update', { variables: { item } }));
     }

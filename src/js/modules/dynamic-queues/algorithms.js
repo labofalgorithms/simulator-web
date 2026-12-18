@@ -125,7 +125,7 @@ function dequeueSteps(valores) {
   const valorRemovido = valores[0];
   steps.push(frame(valores, 4, tr('Guardando o nó do início', 'Saving the front node'), tr(`temp recebe o nó que contém ${fmt(valorRemovido)}.`, `temp receives the node that holds ${fmt(valorRemovido)}.`), 'reading', { activeIndices: [0], foundIndices: [0], variables: { temp: valorRemovido } }));
   const novosValores = valores.slice(1);
-  steps.push(frame(novosValores, 5, tr('Atualizando o início', 'Updating the front'), tr(`início passa a apontar para ${novosValores.length ? `o nó ${fmt(novosValores[0])}` : 'nulo'}.`, `front now points to ${novosValores.length ? `node ${fmt(novosValores[0])}` : 'null'}.`), 'update', { variables: { temp: valorRemovido } }));
+  steps.push(frame(novosValores, 5, tr('Atualizando o início', 'Updating the front'), tr(`início passa a apontar para ${novosValores.length ? `o nó ${fmt(novosValores[0])}` : 'nulo'}.`, `front now points to ${novosValores.length ? `node ${fmt(novosValores[0])}` : 'null'}.`), 'update', { variables: { temp: valorRemovido }, activeIndices: novosValores.length ? [0] : [] }));
 
   const ficouVazia = novosValores.length === 0;
   steps.push(frame(novosValores, 6, tr('Verificando se a fila ficou vazia', 'Checking whether the queue became empty'), tr(`inicio == nulo é ${ficouVazia}.`, `front == null is ${ficouVazia}.`), 'comparison', { variables: { temp: valorRemovido, vazia: ficouVazia } }));

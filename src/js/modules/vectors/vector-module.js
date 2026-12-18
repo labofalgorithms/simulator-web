@@ -22,6 +22,7 @@ export const vectorModule = {
   version: '2.0',
   visualizationTitle: tr('Vetor na memória', 'Array in memory'),
   defaultAlgorithmId: 'indices',
+  holdCurrent: true,
   defaultData: DEFAULT_VECTOR,
   defaultRandomCount: 8,
   algorithms,

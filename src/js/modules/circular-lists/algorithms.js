@@ -61,7 +61,7 @@ function inserirNoInicioSteps(valores, dado) {
 
   step(0, tr('Chamando inserirNoInicio(dado)', 'Calling insertAtStart(data)'), tr(`inserirNoInicio(${fmt(dado)}) é executado.`, `insertAtStart(${fmt(dado)}) is executed.`));
   const novo = t.create(dado, 'start');
-  step(1, tr('Criando o novo nó', 'Creating the new node'), tr(`novoNo armazena o valor ${fmt(dado)}. O nó já existe na memória, mas ainda não está ligado à lista.`, `newNode stores the value ${fmt(dado)}. The node already exists in memory, but is not linked to the list yet.`), 'reading');
+  step(1, tr('Criando o novo nó', 'Creating the new node'), tr(`novoNo armazena o valor ${fmt(dado)}. O nó já existe na memória, mas ainda não está ligado à lista.`, `newNode stores the value ${fmt(dado)}. The node already exists in memory, but is not linked to the list yet.`), 'reading', { activeIndices: [novo] });
   step(2, tr('Verificando se a lista está vazia', 'Checking whether the list is empty'), tr(`inicio == nulo é ${vazia}.`, `head == null is ${vazia}.`), 'comparison', { activeIndices: vazia ? [] : [0] });
 
   if (vazia) {
@@ -106,7 +106,7 @@ function inserirNoFimSteps(valores, dado) {
 
   step(0, tr('Chamando inserirNoFim(dado)', 'Calling insertAtEnd(data)'), tr(`inserirNoFim(${fmt(dado)}) é executado.`, `insertAtEnd(${fmt(dado)}) is executed.`));
   const novo = t.create(dado, 'end');
-  step(1, tr('Criando o novo nó', 'Creating the new node'), tr(`novoNo armazena o valor ${fmt(dado)}. O nó já existe na memória, mas ainda não está ligado à lista.`, `newNode stores the value ${fmt(dado)}. The node already exists in memory, but is not linked to the list yet.`), 'reading');
+  step(1, tr('Criando o novo nó', 'Creating the new node'), tr(`novoNo armazena o valor ${fmt(dado)}. O nó já existe na memória, mas ainda não está ligado à lista.`, `newNode stores the value ${fmt(dado)}. The node already exists in memory, but is not linked to the list yet.`), 'reading', { activeIndices: [novo] });
   step(2, tr('Verificando se a lista está vazia', 'Checking whether the list is empty'), tr(`inicio == nulo é ${vazia}.`, `head == null is ${vazia}.`), 'comparison', { activeIndices: vazia ? [] : [n - 1] });
 
   if (vazia) {
@@ -188,7 +188,7 @@ function deletarNoSteps(valores, chave) {
   }
 
   st.refs.d = null;
-  step(16, tr('Iniciando d', 'Initializing d'), tr('d recebe nulo.', 'd receives null.'), 'update');
+  step(16, tr('Iniciando d', 'Initializing d'), tr('d recebe nulo.', 'd receives null.'), 'update', { activeIndices: [st.refs.auxiliar ?? 0] });
 
   let aux = 0;
   while (aux < last && valores[aux + 1] !== chave) {

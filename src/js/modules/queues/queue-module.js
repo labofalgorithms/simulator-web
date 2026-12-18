@@ -33,6 +33,7 @@ export const queueModule = {
   version: '1.0',
   visualizationTitle: tr('Fila na memória', 'Queue in memory'),
   defaultAlgorithmId: 'creation',
+  holdCurrent: true,
   defaultData: DEFAULT_DATA,
   defaultRandomCount: 3,
   algorithms,

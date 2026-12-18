@@ -118,6 +118,8 @@ function cellStates(step, index) {
   if (hasIndex(step.activeCells, index)) classes.push('active');
   if (hasIndex(step.foundCells, index)) classes.push('found');
   if (hasIndex(step.collisionCells, index)) classes.push('collision');
+  // A posição apontada por `indice` é a atual, mesmo nos passos que só mexem em variáveis.
+  if (step.scene.markers.some((marker) => marker.name === 'indice' && marker.at === index)) classes.push('here');
   return classes;
 }
 

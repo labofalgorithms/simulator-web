@@ -33,6 +33,7 @@ export const stackModule = {
   version: '1.0',
   visualizationTitle: tr('Pilha na memória', 'Stack in memory'),
   defaultAlgorithmId: 'creation',
+  holdCurrent: true,
   defaultData: DEFAULT_DATA,
   defaultRandomCount: 3,
   algorithms,
