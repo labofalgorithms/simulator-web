@@ -1,0 +1,224 @@
+/* Layout de "tela única" dos simuladores: operações em carrossel junto do título, entrada em uma barra,
+   visualização ao lado do pseudocódigo e controles sempre à mão. Comportamento em src/js/core/stage.js. */
+.stage-layout .app-shell{display:block}
+.stage-layout .main-content{max-width:1440px;margin:0 auto;padding:0 24px 16px}
+.stage-layout .topbar{min-height:48px}
+.stage-layout .topbar .brand-block{display:flex;align-items:center;padding:0;gap:9px;margin-right:22px}
+.stage-layout .topbar .brand-mark{width:30px;height:30px}
+.stage-layout .topbar .brand-block small{display:none}
+.stage-layout .breadcrumb{margin-right:auto}
+.stage-layout .theme-button{width:32px;height:32px}
+
+/* Cabeçalho compacto */
+.stage-layout .lesson-header{padding:12px 0 10px;align-items:center;gap:18px}
+.stage-layout .lesson-header h1{margin:0 0 3px;font-size:24px;line-height:1.15;letter-spacing:-.03em}
+.stage-layout .lesson-kicker{display:none}
+.stage-layout .lesson-header p{max-width:none;font-size:13px;line-height:1.45}
+.stage-layout .complexity-strip{box-shadow:none}
+.stage-layout .complexity-strip div{min-width:92px;padding:6px 12px}
+.stage-layout .complexity-strip strong{font-size:15px;margin-top:1px}
+
+/* Operações junto do assunto, em carrossel de uma linha */
+.stage-layout .stage-picker{display:flex;align-items:flex-end;gap:8px;margin-bottom:10px}
+.stage-layout .visually-hidden-chip{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.stage-layout .picker-arrow{flex:none;width:34px;height:32px;margin-bottom:2px;display:grid;place-items:center;border:1px solid var(--border-strong);border-radius:9px;background:var(--surface);color:var(--muted);cursor:pointer}
+.stage-layout .picker-arrow:hover:not(:disabled){color:var(--cyan);border-color:var(--cyan)}
+.stage-layout .picker-arrow:disabled{opacity:.3;cursor:default}
+.stage-layout .picker-arrow svg{width:18px;height:18px}
+.stage-layout .algorithm-nav{position:relative;flex:1;min-width:0;display:flex;flex-wrap:nowrap;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:2px}
+.stage-layout .algorithm-nav::-webkit-scrollbar{display:none}
+.stage-layout .algorithm-nav.more-left{-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px);mask-image:linear-gradient(90deg,transparent,#000 36px)}
+.stage-layout .algorithm-nav.more-right{-webkit-mask-image:linear-gradient(270deg,transparent,#000 36px);mask-image:linear-gradient(270deg,transparent,#000 36px)}
+.stage-layout .algorithm-nav.more-left.more-right{-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent)}
+.stage-layout .nav-group{display:block;flex:0 0 auto;margin:0;white-space:nowrap}
+/* Margens automáticas centralizam quando tudo cabe, sem cortar o começo quando não cabe. */
+.stage-layout .nav-group:first-child{margin-left:auto}
+.stage-layout .nav-group:last-child{margin-right:auto}
+.stage-layout .nav-group>p{display:block;margin:0 0 3px;font-size:10px}
+.stage-layout .nav-item{display:inline-flex;width:auto;gap:6px;margin-right:5px;padding:5px 9px;border:1px solid var(--border);border-radius:9px;background:var(--surface);font-size:12.5px;white-space:nowrap;scroll-snap-align:center}
+.stage-layout .nav-item:last-child{margin-right:0}
+.stage-layout .nav-item.active{background:var(--cyan-soft);border-color:var(--cyan);box-shadow:none}
+.stage-layout .nav-number{display:inline;width:auto}
+
+/* Entrada de dados e parâmetros em uma barra */
+.stage-layout .stage-inputs{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.stage-layout .stage-inputs>#data-editor{flex:1 1 620px;min-width:0;display:flex;flex-wrap:wrap;align-items:center;align-content:center;gap:8px 16px;padding:8px 12px}
+.stage-layout #data-editor>*{margin:0;padding-inline:0}
+.stage-layout #data-editor>.panel-heading{order:9;padding:0;border:0;gap:0}
+.stage-layout #data-editor>.panel-heading>div:not([class]),
+.stage-layout #data-editor>.panel-heading:not(:has(>:nth-child(2))),
+.stage-layout #data-editor:not(:has(>.field-label~.field-label))>.field-label,
+.stage-layout .stage-inputs:not(.show-help) .field-help,
+.stage-layout .config-panel>.panel-heading,
+.stage-layout .stage-inputs:not(.show-help) .config-field small{position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.stage-layout .stage-inputs .field-help{order:10;flex-basis:100%;margin:0;padding:0;font-size:12px}
+.stage-layout .stage-inputs .config-field small{font-size:11px;max-width:340px}
+.stage-layout #data-editor>.field-label{margin-right:-8px}
+.stage-layout #data-editor .input-action-row{flex:1 1 300px;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.stage-layout #data-editor>.random-row{flex:1 1 300px;padding-top:0;border:0;grid-template-columns:auto minmax(60px,1fr) 24px auto;gap:8px}
+.stage-layout #data-editor>.random-row.single{flex-grow:0;grid-template-columns:auto}
+.stage-layout #data-editor .random-row label{font-size:11px}
+.stage-layout #data-editor .random-row .button{grid-column:auto}
+.stage-layout #data-editor>.error-message{flex-basis:100%;order:8;min-height:0}
+.stage-layout #data-editor>.error-message:empty{display:none}
+.stage-layout #data-editor>.preset-row,.stage-layout .config-panel>.preset-row{flex:0 1 auto;gap:5px}
+.stage-layout #data-editor>textarea{flex:1 1 280px;width:auto;min-height:64px;height:74px}
+.stage-layout .preset-row>span{font-size:11px}
+.stage-layout .stage-inputs .button.compact{min-height:28px;padding:0 9px}
+.stage-layout .stage-inputs .text-input,.stage-layout .stage-inputs .config-field input{padding:7px 10px}
+.stage-layout .stage-inputs .button{min-height:34px}
+
+.stage-layout .config-panel:not([hidden]){flex:0 1 auto;min-width:0;max-width:100%;display:flex;flex-wrap:wrap;align-items:center;align-content:center;gap:8px 14px;padding:8px 12px}
+.stage-layout .config-panel>*{margin:0;padding-inline:0}
+.stage-layout .config-panel .config-grid{display:flex;flex-wrap:wrap;gap:8px 14px;padding:0}
+.stage-layout .config-panel .config-field{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0}
+.stage-layout .config-panel .config-field input[type=number]{width:84px}
+.stage-layout .config-panel .config-note,.stage-layout .config-panel .matrix-config-note{flex:1 1 320px;margin:0;padding:0;border:0;background:none;font-size:12px;line-height:1.45}
+/* Recolhidas, as notas longas mostram só o começo. */
+.stage-layout .stage-inputs:not(.show-help) .config-note,.stage-layout .stage-inputs:not(.show-help) .matrix-config-note{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.stage-layout .stage-inputs:not(.show-help)~.stage-hint #complexity-note{display:none}
+.stage-layout #data-editor .input-action-row{align-items:center}
+.stage-layout #data-editor>.matrix-random-controls{flex:1 1 420px;margin:0;padding:0;border:0}
+.stage-layout #data-editor .matrix-textarea{min-height:64px;height:74px}
+
+.stage-layout .stage-hint{display:flex;gap:8px;align-items:baseline;margin:8px 2px 10px;color:var(--muted);font-size:12px;line-height:1.45}
+.stage-layout .stage-hint svg{width:14px;height:14px;color:var(--cyan);position:relative;top:2px}
+.stage-layout .stage-hint strong{color:var(--text)}
+.stage-layout .stage-hint strong::after{content:":"}
+.stage-layout #complexity-note{margin-left:auto;max-width:42%;text-align:right;color:var(--subtle)}
+.stage-layout .help-button{flex:none;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--muted);font-size:11px;padding:2px 10px;cursor:pointer}
+.stage-layout .help-button:hover,.stage-layout .help-button[aria-expanded=true]{color:var(--cyan);border-color:var(--cyan)}
+
+/* Área de trabalho: visualização à esquerda, pseudocódigo à direita */
+.stage-layout .stage-grid{--stage-height:520px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"vis code" "explain code" "stack code" "memory code";grid-template-rows:auto auto auto 1fr;align-items:start;gap:10px}
+.stage-layout .stage-side{display:contents}
+.stage-layout .simulator-panel{grid-area:vis;min-width:0;min-height:0}
+.stage-layout .explanation-card{grid-area:explain}
+.stage-layout #stack-slot{grid-area:stack;min-width:0}
+.stage-layout #stack-slot:empty{display:none}
+.stage-layout .stage-memory{grid-area:memory;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}
+.stage-layout .stage-code{grid-area:code;position:sticky;top:8px;height:var(--stage-height);display:flex;flex-direction:column;gap:10px;min-width:0}
+.stage-layout .stage-code .explanation-card{flex:none;max-height:42%;overflow:auto;scrollbar-width:thin}
+.stage-layout .code-panel{flex:1;min-height:0;display:flex;flex-direction:column;min-width:0}
+.stage-layout .code-panel .panel-heading{flex:none}
+.stage-layout .code-lines{position:relative;flex:1;min-height:0;max-height:none;overflow:auto}
+
+.stage-layout .panel-heading{padding:9px 14px}
+.stage-layout .panel-heading h2{margin-top:1px;font-size:13px}
+.stage-layout .eyebrow{font-size:10px}
+
+/* Vetor: as células se ajustam à largura */
+.stage-layout .array-stage{min-height:0;padding:2px 14px 8px}
+.stage-layout .array-stage .memory-label{display:none}
+.stage-layout .array-scroll{padding:8px 0 24px}
+.stage-layout .array-scroll>.array-row{min-width:0;width:100%}
+.stage-layout .array-scroll>.array-row>.array-cell{flex:1 1 0;width:auto;min-width:30px;max-width:68px;height:58px;padding:0}
+.stage-layout .array-cell .cell-value{font-size:clamp(14px,1.5vw,20px)}
+.stage-layout .cell-index{font-size:11px}
+.stage-layout .array-legend{margin-top:0;gap:14px;font-size:11px}
+.stage-layout .inspection-card{margin:0 14px 8px;padding:6px 10px;font-size:11px}
+
+.stage-layout .explanation-card{padding:10px 14px;min-height:0}
+.stage-layout .explanation-card h2{margin:2px 0 0;font-size:14px}
+.stage-layout .explanation-card p{margin-top:3px;font-size:13px;line-height:1.5;min-height:3em}
+.stage-layout .mini-progress{display:none}
+
+.stage-layout .stage-memory article{padding:10px 14px;min-width:0;min-height:0}
+.stage-layout .stage-memory h2{margin:2px 0 0;font-size:13px}
+.stage-layout .variables-card dl{margin-top:6px;gap:3px}
+.stage-layout .variables-card dl div{padding-bottom:3px}
+.stage-layout .variables-card dt{font-size:12px;min-width:0;overflow-wrap:anywhere}
+.stage-layout .variables-card dd{min-width:0;overflow-wrap:anywhere;text-align:right}
+.stage-layout .empty-state{font-size:12px;margin:6px 0 0}
+.stage-layout .console-output{margin-top:6px;min-height:76px;max-height:118px;padding:8px 10px}
+.stage-layout .console-output p{margin-bottom:2px;font-size:11px;line-height:1.5}
+
+.stage-layout .code-lines{margin:0;padding:6px 0 8px}
+.stage-layout .code-lines li{min-height:28px;grid-template-columns:36px minmax(0,1fr)}
+.stage-layout .code-lines code{font-size:13px;line-height:1.4;padding:3px 10px 3px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* Controles sempre visíveis no rodapé da janela */
+.stage-layout .stage-controls{position:sticky;bottom:8px;z-index:6;margin-top:10px;background:var(--surface);border-color:var(--border-strong)}
+.stage-layout .stage-controls .progress-track{margin-top:4px}
+.stage-layout .playback-row{min-height:52px;padding:6px 14px}
+.stage-layout .step-counter,.stage-layout .speed-control{font-size:11px}
+.stage-layout .site-footer{margin-top:16px;padding-top:12px}
+
+/* Árvores (telas largas): árvore, pseudocódigo e uma coluna com passo, pilha e variáveis */
+@media(min-width:900px){
+  .stage-tall .stage-grid{grid-template-columns:minmax(0,1.45fr) minmax(0,1.05fr) minmax(0,.7fr);grid-template-areas:"vis code side";grid-template-rows:auto}
+  .stage-tall .stage-side{grid-area:side;position:sticky;top:8px;max-height:var(--stage-height);min-width:0;display:flex;flex-direction:column;gap:10px;overflow:auto;scrollbar-width:thin}
+  .stage-tall .stage-side>*{flex:none}
+  .stage-tall .node-stage{min-height:0;padding:6px 10px 8px;gap:6px}
+  .stage-tall .node-dimensions{display:none}
+  .stage-tall .node-scroll{padding:12px 2px 18px}
+  .stage-tall .node-legend{font-size:10.5px;gap:3px 10px}
+  .stage-tall .node-stage .circ-var{padding:2px 9px;font-size:11px}
+  .stage-tall .tree-meta{height:16px;font-size:11px;line-height:14px}
+  .stage-tall .tree-meta.fb{margin-top:21px}
+  .stage-tall .explanation-card p{min-height:0;font-size:12.5px}
+  .stage-tall #stack-slot .sort-stack{flex-direction:column;gap:6px;min-height:0}
+  .stage-tall #stack-slot .sort-stack-frames{flex-direction:column;align-items:flex-start;gap:3px}
+  .stage-tall #stack-slot .sort-frame-sep{display:none}
+  .stage-tall .stage-memory{grid-template-columns:minmax(0,1fr)}
+}
+@media(min-width:900px) and (max-width:1199px){
+  .stage-tall .stage-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-areas:"vis code" "vis side";grid-template-rows:auto 1fr}
+  .stage-tall .stage-code{position:static;height:calc(var(--stage-height) * .6)}
+  .stage-tall .stage-side{position:static;max-height:none}
+}
+
+@media(max-width:899px){
+  .stage-layout .stage-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"vis" "explain" "stack" "code" "memory";grid-template-rows:none}
+  .stage-layout .stage-code{position:static;height:auto}
+  .stage-layout .code-lines{max-height:50vh}
+}
+@media(max-width:759px){
+  .stage-layout .main-content{padding:0 12px 12px}
+  .stage-layout .breadcrumb,.stage-layout .module-home-link{display:none}
+  .stage-layout .topbar .brand-block{margin-right:auto}
+  .stage-layout .lesson-header{flex-direction:column;align-items:stretch;gap:8px}
+  .stage-layout .stage-inputs>#data-editor,.stage-layout .config-panel:not([hidden]){flex:1 1 100%}
+  .stage-layout #data-editor .input-action-row,.stage-layout #data-editor>.random-row,.stage-layout #data-editor>textarea{flex:1 1 100%}
+  .stage-layout #data-editor>.random-row{grid-template-columns:auto minmax(0,1fr) 24px}
+  .stage-layout #data-editor .random-row .button{grid-column:1/-1}
+  .stage-layout .stage-hint{flex-wrap:wrap}
+  .stage-layout .array-stage{padding-inline:8px}
+  .stage-layout .array-scroll>.array-row>.array-cell{min-width:0}
+  .stage-layout .array-cell .cell-value{font-size:13px}
+  .stage-layout .stage-memory{grid-template-columns:minmax(0,1fr)}
+  .stage-layout .stage-controls{bottom:4px}
+  .stage-layout .playback-row{grid-template-columns:1fr auto;gap:6px;padding:6px 10px}
+}
+
+/* Notebook com pouca altura útil: aperta mais. */
+@media(min-width:760px) and (max-height:820px){
+  .stage-layout .topbar{min-height:40px}
+  .stage-layout .theme-button{width:28px;height:28px}
+  .stage-layout .lesson-header{padding:6px 0}
+  .stage-layout .lesson-header h1{font-size:20px}
+  .stage-layout .stage-inputs>#data-editor,.stage-layout .config-panel:not([hidden]){padding-block:5px}
+  .stage-layout .stage-hint{margin-block:5px 6px}
+  .stage-layout .stage-grid,.stage-layout .stage-memory{gap:8px}
+  .stage-layout .panel-heading{padding-block:6px}
+  .stage-layout .array-scroll>.array-row>.array-cell{height:50px}
+  .stage-layout .array-scroll{padding-top:6px}
+  .stage-layout .explanation-card{padding-block:7px}
+  .stage-layout .stage-memory article{padding-block:7px}
+  .stage-layout .console-output{min-height:52px;max-height:70px;padding-block:5px}
+  .stage-layout .code-lines{padding-block:3px}
+  .stage-layout .code-lines li{min-height:23px}
+  .stage-layout .code-lines code{padding-block:1px}
+  .stage-layout .stage-controls{margin-top:8px;bottom:4px}
+  .stage-layout .playback-row{min-height:44px;padding-block:3px}
+  .stage-layout .play-button{height:34px}
+  .stage-layout .icon-button{width:32px;height:32px}
+  .stage-layout .stage-picker{margin-bottom:6px}
+  .stage-layout .nav-item{padding-block:3px}
+  .stage-layout .variables-card dl{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
+}
+/* Árvores em tela baixa: a dica sai para a árvore caber. */
+@media(min-width:900px) and (max-height:720px){
+  .stage-tall .stage-hint{display:none}
+  .stage-tall .stage-grid .panel-heading .eyebrow{display:none}
+}
