@@ -117,7 +117,7 @@ export function afterRenderBTree({ stage }) {
   const scale = width > available && available > 0 ? Math.max(MIN_SCALE, available / width) : 1;
   board.style.zoom = scale === 1 ? '' : String(scale);
   scroller.scrollLeft = savedScroll;
-  const focus = board.querySelector('.bt-node.overflow, .bt-node.detached, .bt-node.current, .bt-node.new');
+  const focus = board.querySelector('.bt-node.here') || board.querySelector('.bt-node.overflow, .bt-node.detached, .bt-node.current, .bt-node.new');
   if (focus && scroller.scrollWidth > scroller.clientWidth) {
     const box = focus.getBoundingClientRect();
     const view = scroller.getBoundingClientRect();
@@ -157,6 +157,8 @@ export function renderBTree({
     if (NODE_KINDS.has(kind)) nodeMarks.set(id, kind);
   });
   const hot = new Set(step.hotEdges || []);
+  // O nó da variável atual (`x` na remoção, `nó` na busca e na inserção) fica sempre destacado.
+  const here = scene.refs.x ?? scene.refs['nó'];
   const inspected = state.inspectedItem;
 
   // Arestas: do vão entre as chaves (k + 1 vãos) até o topo do filho; bolinhas marcam os vãos dos nós internos.
@@ -186,6 +188,8 @@ export function renderBTree({
     const kind = nodeMarks.get(node.id);
     const classes = ['bt-node'];
     if (kind) classes.push(kind);
+    if (node.id === here && kind !== 'absorbed') classes.push('here');
+    else if (kind === 'current' && typeof here === 'number') classes.push('involved');
     if (detached) classes.push('detached');
     if (inspected === node.id) classes.push('inspected');
     const slots = slotsOf(m, node.keys.length);

@@ -58,8 +58,8 @@ const INVALID = {
 const LEGENDS = {
   properties: [['bt-current', tr('nó conferido', 'node being checked')], ['bt-ok', tr('de acordo com as regras', 'follows the rules')], ['bt-error', tr('viola uma regra', 'breaks a rule')]],
   search: [['bt-current', tr('nó lido', 'node read')], ['bt-cmp', tr('chave comparada', 'key compared')], ['bt-hit', tr('chave encontrada', 'key found')]],
-  insert: [['bt-current', tr('nó atual', 'current node')], ['bt-new', tr('chave ou nó novo', 'new key or node')], ['bt-over', tr('overflow (m chaves)', 'overflow (m keys)')], ['bt-median', tr('mediana', 'median')], ['bt-ok', tr('concluído', 'done')]],
-  remove: [['bt-current', tr('nó atual', 'current node')], ['bt-hit', tr('chave procurada / k′', 'key we want / k′')], ['bt-under', tr('no mínimo (precisa de reforço)', 'at the minimum (needs reinforcing)')], ['bt-moved', tr('chave que mudou de lugar', 'key that moved')], ['bt-gone', tr('chave que sai de cima', 'key leaving the parent')], ['bt-ok', tr('concluído', 'done')]],
+  insert: [['bt-current', tr('nó atual', 'current node')], ['bt-involved', tr('outro nó da operação', 'other node in the operation')], ['bt-new', tr('chave ou nó novo', 'new key or node')], ['bt-over', tr('overflow (m chaves)', 'overflow (m keys)')], ['bt-median', tr('mediana', 'median')], ['bt-ok', tr('concluído', 'done')]],
+  remove: [['bt-current', tr('nó atual', 'current node')], ['bt-involved', tr('outro nó da operação', 'other node in the operation')], ['bt-hit', tr('chave procurada / k′', 'key we want / k′')], ['bt-under', tr('no mínimo (precisa de reforço)', 'at the minimum (needs reinforcing)')], ['bt-moved', tr('chave que mudou de lugar', 'key that moved')], ['bt-gone', tr('chave que sai de cima', 'key leaving the parent')], ['bt-ok', tr('concluído', 'done')]],
 };
 LEGENDS.build = LEGENDS.insert;
 const STRIPS = { insert: 'path', build: 'path', remove: 'stack' };

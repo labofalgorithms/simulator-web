@@ -841,6 +841,7 @@ function buildSteps(T, keys) {
   keys.forEach((key, index) => {
     ctx.set('chave', key);
     ctx.view.path = [];
+    ['nó', 'pai', 'irmão'].forEach((name) => ctx.unref(name)); // o nó da inserção anterior já não é o atual
     snap('bld.loop', tr(`Chave ${index + 1} de ${keys.length}: ${key}`, `Key ${index + 1} of ${keys.length}: ${key}`), tr(`A próxima chave da lista é ${key}.`, `The next key in the list is ${key}.`), 'neutral', merged());
     snap('bld.call', tr(`inserir(${key})`, `insert(${key})`), tr(`Chamando inserir(${key}) sobre a árvore atual.`, `Calling insert(${key}) on the current tree.`), 'neutral', merged());
     const result = insertCore(ctx, key);
@@ -856,6 +857,7 @@ function buildSteps(T, keys) {
   const plain = bstHeight(keys);
   const summary = tr(`${times(ctx.stats.splits, 'divisão', 'divisões')} no total, ${times(ctx.stats.rootSplits, 'delas da raiz', 'delas da raiz')}. Altura final: ${height} (${height + 1} níveis); uma ABB comum com as mesmas chaves, na mesma ordem, teria altura ${plain}${skipped ? `. ${times(skipped, 'chave repetida foi ignorada', 'chaves repetidas foram ignoradas')}` : ''}.`, `${times(ctx.stats.splits, 'split', 'splits')} in total, ${times(ctx.stats.rootSplits, 'of them at the root', 'of them at the root')}. Final height: ${height} (${height + 1} levels); a plain BST with the same keys, in the same order, would have height ${plain}${skipped ? `. ${times(skipped, 'repeated key was ignored', 'repeated keys were ignored')}` : ''}.`);
   ctx.view.path = [];
+  ['nó', 'pai', 'irmão'].forEach((name) => ctx.unref(name));
   snap('bld.end', tr('Árvore construída', 'Tree built'), summary, 'done', {
     ...merged({ altura: height, 'altura ABB': plain }),
     output: [tr(`divisões: ${ctx.stats.splits} (da raiz: ${ctx.stats.rootSplits})`, `splits: ${ctx.stats.splits} (at the root: ${ctx.stats.rootSplits})`), tr(`altura da Árvore B: ${height}`, `B-tree height: ${height}`), tr(`altura da ABB comum: ${plain}`, `plain BST height: ${plain}`)],
