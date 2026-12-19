@@ -64,4 +64,6 @@ export const variableNames = {
   lo: 'lo', hi: 'hi', mid: 'mid', depthLimit: 'depthLimit', pivotIndex: 'pivotIndex', CUTOFF: 'CUTOFF', 'deslocamentos': 'shifts', 'movimentações': 'moves',
   // fundamentos de grafos
   u: 'u', e: 'e', comp: 'comp',
+  // representações de grafos
+  v: 'v', x: 'x', a: 'a', b: 'b', w: 'w', V: 'V', E: 'E', R: 'R',
 };

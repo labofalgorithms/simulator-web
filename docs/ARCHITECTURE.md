@@ -145,6 +145,13 @@ modules/
 │   ├── pseudocode.js
 │   ├── steps.js
 │   └── views.js
+├── graph-representations/
+│   ├── algorithms.js
+│   ├── graph-representations-module.js
+│   ├── model.js
+│   ├── pseudocode.js
+│   ├── steps.js
+│   └── views.js
 └── shared/
     ├── debug-trace.js
     ├── sort-steps.js
@@ -207,7 +214,8 @@ modules/
 - `dynamic-programming-simulator.js`: conecta `SimulatorApp` ao `dynamicProgrammingModule`;
 - `backtracking-simulator.js`: conecta `SimulatorApp` ao `backtrackingModule`;
 - `branch-and-bound-simulator.js`: conecta `SimulatorApp` ao `branchAndBoundModule`;
-- `graph-basics-simulator.js`: conecta `SimulatorApp` ao `graphBasicsModule`.
+- `graph-basics-simulator.js`: conecta `SimulatorApp` ao `graphBasicsModule`;
+- `graph-representations-simulator.js`: conecta `SimulatorApp` ao `graphRepresentationsModule`.
 
 ## Idiomas
 
@@ -663,6 +671,18 @@ Aula 01 de Teoria dos Grafos e Pesquisa Operacional 1 (GRA · 01, o primeiro mó
 **Cena.** Arestas em SVG e vértices como botões HTML por cima (o motor só trata cliques em `button`). Paralelas se curvam, laços saem para fora e arcos ganham ponta. O CSS usa o prefixo `gf-`.
 
 **Conferência** (script descartável, fora do repositório). Em 4.000 grafos aleatórios de 1 a 8 vértices, com laços e paralelas: os graus contra uma contagem independente, as classes de cada sequência contra as definições, a conexidade depois das falhas contra um fecho transitivo, e o motor de execução linha a linha não precisou completar nenhum passo, em português e em inglês. O grafo da teoria é o dos slides 10 a 15 e 36 a 38, e o dirigido, o do slide 22; o exercício 4 repete as sequências dos slides 24 a 27, por isso os exemplos de `percurso` usam outro grafo.
+
+## Módulo de Representações de Grafos
+
+Aula 02 de TGPO1 (GRA · 02). Nove simuladores em três grupos: **Representações** (`matriz`, `lista`, `arestas`, `incidencia`), **Consultas e alterações** (`consultar`, `vizinhos`, `inserir`, `remover`) e **Comparação** (`memoria`). Usa `codeScroll`.
+
+**Arquivos.** `graph-representations/model.js` (grafo simples, listas, células da matriz), `pseudocode.js`, `steps.js`, `algorithms.js`, `views.js` e `graph-representations-module.js`. O desenho do grafo e a leitura do texto vêm de `graph-basics`.
+
+**Pseudocódigo variável.** Cada linha tem uma etiqueta (`program()` em `pseudocode.js`), porque o texto muda com o peso, a direção e a estrutura consultada. Nesses casos `algorithms.js` expõe `pseudocode` e `complexity` como `get`, a partir dos dados do último `buildSteps`.
+
+**Dados.** `{ vertices, edges, pos?, directed }`, mais `structure`, `u`, `v` nas consultas e alterações; `memoria` guarda `{ V, E, directed }`. Sem direção, AB e BA são a mesma aresta (`uniqueEdges`). Em `inserir` e `remover`, `u` e `v` podem ser o vértice que falta, para mostrar a validação.
+
+**Conferência** (script descartável). Grafos aleatórios nos dois idiomas: matriz, listas, arestas e incidência finais contra uma construção independente; respostas das consultas iguais nas três estruturas; inserção e remoção contra o conjunto de arestas esperado; nenhum passo completado pelo motor de execução linha a linha, fora a volta de `remover`.
 
 ## Módulo de Filas
 

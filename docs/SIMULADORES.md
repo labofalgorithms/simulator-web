@@ -481,3 +481,12 @@ Grafos de até 8 vértices (A a H) e 14 arestas ou arcos, digitados como `AB AC 
 - Passeio, trilha, caminho e ciclo: a sequência é montada clicando nos vértices ou digitada, e o pseudocódigo confere cada trecho (aresta existente, aresta repetida, vértice repetido, sequência fechada). Arestas paralelas contam como arestas diferentes. Os exemplos usam um grafo de 6 vértices, diferente do da teoria e dos exercícios
 - Falha de enlaces: derrubar e religar enlaces, escolher origem e destino, ver as componentes conexas e um caminho entre os dois. O cálculo das componentes é uma linha só (`componentes(G)`), porque depende das buscas em largura e em profundidade
 
+### Representações de Grafos
+
+Grafos simples (sem laços nem arestas repetidas) de até 8 vértices (A a H) e 16 arestas, dirigidos ou não, com ou sem peso. O grafo padrão é a rede logística de 6 vértices e 8 vias.
+
+- Matriz de adjacência, lista de adjacência e lista de arestas, montadas aresta por aresta; com peso, a matriz usa "–" para a ausência
+- Matriz de incidência (complementar): 1 nos extremos sem direção, −1 na origem e +1 no destino com direção
+- Existe a aresta (u, v)? e Listar vizinhos: a mesma consulta em cada uma das três estruturas, com o pseudocódigo da estrutura escolhida e a contagem de posições examinadas
+- Inserir aresta (validação, laço, duplicata e sentido inverso) e Remover aresta (busca pelo valor nas listas)
+- Memória e densidade: células da matriz, destinos das listas e registros de arestas a partir de V e E, até 1.000.000 de vértices

@@ -85,7 +85,9 @@ simulator-web/
 │   │   └── index.html
 │   ├── branch-and-bound/
 │   │   └── index.html
-│   └── grafos-fundamentos/
+│   ├── grafos-fundamentos/
+│   │   └── index.html
+│   └── grafos-representacoes/
 │       └── index.html
 ├── src/
 │   ├── css/
@@ -130,6 +132,7 @@ simulator-web/
 │       │   ├── backtracking/
 │       │   ├── branch-and-bound/
 │       │   ├── graph-basics/
+│       │   ├── graph-representations/
 │       │   └── shared/
 │       └── pages/
 ├── docs/                  (arquitetura, catálogo, guia de desenvolvimento e capturas de tela)
