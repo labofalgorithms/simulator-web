@@ -138,6 +138,13 @@ modules/
 │   ├── pseudocode.js
 │   ├── steps.js
 │   └── views.js
+├── graph-basics/
+│   ├── algorithms.js
+│   ├── graph.js
+│   ├── graph-basics-module.js
+│   ├── pseudocode.js
+│   ├── steps.js
+│   └── views.js
 └── shared/
     ├── debug-trace.js
     ├── sort-steps.js
@@ -165,7 +172,7 @@ modules/
 ### `src/js/pages`
 
 - `home.js`: página inicial (tema, contagem de acessos e catálogo);
-- `home-catalog.js`: abas (`#estruturas` e `#algoritmos`) e busca do catálogo da home;
+- `home-catalog.js`: abas (`#estruturas`, `#algoritmos` e `#grafos`) e busca do catálogo da home;
 - `vector-simulator.js`: conecta `SimulatorApp` ao `vectorModule`;
 - `matrix-simulator.js`: conecta `SimulatorApp` ao `matrixModule`;
 - `stack-simulator.js`: conecta `SimulatorApp` ao `stackModule`;
@@ -199,7 +206,8 @@ modules/
 - `greedy-simulator.js`: conecta `SimulatorApp` ao `greedyModule`;
 - `dynamic-programming-simulator.js`: conecta `SimulatorApp` ao `dynamicProgrammingModule`;
 - `backtracking-simulator.js`: conecta `SimulatorApp` ao `backtrackingModule`;
-- `branch-and-bound-simulator.js`: conecta `SimulatorApp` ao `branchAndBoundModule`.
+- `branch-and-bound-simulator.js`: conecta `SimulatorApp` ao `branchAndBoundModule`;
+- `graph-basics-simulator.js`: conecta `SimulatorApp` ao `graphBasicsModule`.
 
 ## Idiomas
 
@@ -207,11 +215,11 @@ O JavaScript e as páginas existem em português e em inglês com o mesmo códig
 
 ## Catálogo da home
 
-`index.html` organiza os módulos em duas abas, `#estruturas` e `#algoritmos`, e cada aba em grupos (dois de `ED` e dois de `ALG`, por assunto; a numeração `ED · 01` a `ED · 17` segue pelos dois grupos de ED, e `ALG · 01` a `ALG · 18` pelos dois de ALG). `pages/home-catalog.js` liga as abas e a busca:
+`index.html` organiza os módulos em três abas, `#estruturas`, `#algoritmos` e `#grafos`, e cada aba em grupos (dois de `ED`, dois de `ALG` e um de `GRA`, por assunto; a numeração `ED · 01` a `ED · 16` segue pelos dois grupos de ED, `ALG · 01` a `ALG · 18` pelos dois de ALG, e `GRA` começa em `GRA · 01`). `pages/home-catalog.js` liga as abas e a busca:
 
-- o HTML já traz a aba Estruturas de Dados aberta e o script só troca o estado. A aba escolhida fica no `localStorage` (`loa-home-tab`), e um hash `#estruturas` ou `#algoritmos` na URL tem prioridade, então o breadcrumb dos simuladores continua levando à aba certa;
+- o HTML já traz a aba Estruturas de Dados aberta e o script só troca o estado. A aba escolhida fica no `localStorage` (`loa-home-tab`), e um hash `#estruturas`, `#algoritmos` ou `#grafos` na URL tem prioridade, então o breadcrumb dos simuladores continua levando à aba certa;
 - os números das abas e dos grupos são contados a partir dos cards `.module-card.available`, sem precisar atualizar à mão;
-- a busca ignora acentos e maiúsculas, exige que todas as palavras apareçam e procura no título, na descrição e no `data-keywords` do card. Enquanto há texto na busca, os resultados das duas abas aparecem juntos; `/` foca a busca e `Esc` limpa.
+- a busca ignora acentos e maiúsculas, exige que todas as palavras apareçam e procura no título, na descrição e no `data-keywords` do card. Enquanto há texto na busca, os resultados de todas as abas aparecem juntos; `/` foca a busca e `Esc` limpa.
 
 Para incluir um módulo, copie um card `.module-card.available` para o grupo certo e ajuste o número (`ED · 14`, o seguinte ao último do catálogo), o título (`h4`), a descrição, a contagem de simuladores, o link e o `data-keywords` (sinônimos e termos em inglês que o aluno pode digitar). Os cards `.module-card` sem `available` são os "Em breve".
 
@@ -643,6 +651,18 @@ Aula 13 de Algoritmos 2 (ALG · 18, no grupo "Técnicas de projeto de algoritmos
 A mochila segue a execução linha a linha dos slides 17 a 148 (o PROCEDIMENTO só no primeiro passo; a chamada na linha que a faz; um passo por teste do PARA, inclusive o que sai do laço, e um por soma; a volta de uma chamada na linha seguinte de quem chamou; o FIM PROCEDIMENTO é um passo). A mochila pela razão segue o mesmo estilo; o caixeiro, que não tem execução nos slides, segue o do Backtracking (sem passo de saída do laço).
 
 **Conferência** (script descartável, fora do repositório). As linhas destacadas dos slides 17 a 148, lidas pela faixa amarela, são exatamente as 104 linhas da execução com os itens (2, 40), (3, 50), (4, 65) e W = 5 (sem os três slides que repetem o PROCEDIMENTO), com melhorValor indo a 40 e a 90 e a única poda por limite em Knapsack(2, 0, 0). Em português e em inglês, 1.500 mochilas sorteadas (1 a 10 itens) nas três versões contra todos os subconjuntos (o melhor valor e os itens), as chamadas dos passos contra `knapSearch` e os nós da árvore, e 600 caixeiros (2 a 5 clientes) contra todas as permutações (o melhor custo e a rota). Em cada passo a linha existe e não está em branco, nenhum texto tem `undefined` ou `NaN`, o inglês não tem acentos, e os exemplos e os dados sorteados passam pela validação.
+
+## Módulo de Fundamentos de Grafos
+
+Aula 01 de Teoria dos Grafos e Pesquisa Operacional 1 (GRA · 01, o primeiro módulo da aba Grafos). Quatro simuladores, em três grupos: **Anatomia do grafo** (`graus`, `dirigido`), **Percursos** (`percurso`) e **Conectividade** (`falha`). Usa `codeScroll`.
+
+**Arquivos.** `graph.js` tem o grafo sem DOM (`parseGraph`, `formatGraph`, `degrees`, `components`, `findRoute`), que os próximos módulos de grafos podem aproveitar; `pseudocode.js`, os pseudocódigos; `steps.js`, os passos; `algorithms.js`, o menu, os desenhos de exemplo (`LAYOUTS`) e os dados padrão; `views.js`, o desenho e os painéis; `graph-basics-module.js`, o editor, os exemplos e os cliques.
+
+**Dados.** Um objeto com uma chave por id, cada um com `{ vertices, edges, pos? }`; `edges` são pares `[u, v]` ou `[u, v, peso]`. `percurso` acrescenta `seq` e `falha`, `down` (índices das arestas fora do ar), `from` e `to`. `pos` guarda o desenho dos exemplos (área de 400 × 260); sem ele, os vértices vão em círculo.
+
+**Cena.** Arestas em SVG e vértices como botões HTML por cima (o motor só trata cliques em `button`). Paralelas se curvam, laços saem para fora e arcos ganham ponta. O CSS usa o prefixo `gf-`.
+
+**Conferência** (script descartável, fora do repositório). Em 4.000 grafos aleatórios de 1 a 8 vértices, com laços e paralelas: os graus contra uma contagem independente, as classes de cada sequência contra as definições, a conexidade depois das falhas contra um fecho transitivo, e o motor de execução linha a linha não precisou completar nenhum passo, em português e em inglês. O grafo da teoria é o dos slides 10 a 15 e 36 a 38, e o dirigido, o do slide 22; o exercício 4 repete as sequências dos slides 24 a 27, por isso os exemplos de `percurso` usam outro grafo.
 
 ## Módulo de Filas
 

@@ -420,4 +420,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://labofalgorithms.com/en/simuladores/vetores/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://labofalgorithms.com/simuladores/vetores/" />
   </url>
+  <url>
+    <loc>https://labofalgorithms.com/simuladores/grafos-fundamentos/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://labofalgorithms.com/simuladores/grafos-fundamentos/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://labofalgorithms.com/en/simuladores/grafos-fundamentos/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://labofalgorithms.com/simuladores/grafos-fundamentos/" />
+  </url>
+  <url>
+    <loc>https://labofalgorithms.com/en/simuladores/grafos-fundamentos/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://labofalgorithms.com/simuladores/grafos-fundamentos/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://labofalgorithms.com/en/simuladores/grafos-fundamentos/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://labofalgorithms.com/simuladores/grafos-fundamentos/" />
+  </url>
 </urlset>

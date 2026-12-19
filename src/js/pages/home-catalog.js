@@ -1,16 +1,16 @@
 import { storage } from '../core/storage.js';
 import { tr } from '../core/i18n.js';
 
-// Catálogo da home: abas (Estruturas de Dados / Algoritmos) e busca entre os módulos.
+// Catálogo da home: abas (Estruturas de Dados / Algoritmos / Grafos) e busca entre os módulos.
 // O HTML já traz o estado inicial (aba Estruturas de Dados aberta); este arquivo só o altera.
 
 const TAB_KEY = 'loa-home-tab';
-const TABS = ['estruturas', 'algoritmos'];
+const TABS = ['estruturas', 'algoritmos', 'grafos'];
 
 const normalize = (text) => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
 const count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
-/** Liga as abas e a busca do catálogo. Os ids `#estruturas` e `#algoritmos` abrem a aba correspondente. */
+/** Liga as abas e a busca do catálogo. Os ids `#estruturas`, `#algoritmos` e `#grafos` abrem a aba correspondente. */
 export function initCatalog() {
   const root = document.querySelector('#catalogo');
   if (!root) return;

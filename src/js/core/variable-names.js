@@ -62,4 +62,6 @@ export const variableNames = {
   // ordenação parcial e mista (os nomes dos slides são os mesmos nos dois idiomas)
   minIndex: 'minIndex', key: 'key', expelled: 'expelled', smallest: 'smallest', left: 'left', right: 'right', heapSize: 'heapSize', low: 'low', high: 'high', pi: 'pi', pivot: 'pivot',
   lo: 'lo', hi: 'hi', mid: 'mid', depthLimit: 'depthLimit', pivotIndex: 'pivotIndex', CUTOFF: 'CUTOFF', 'deslocamentos': 'shifts', 'movimentações': 'moves',
+  // fundamentos de grafos
+  u: 'u', e: 'e', comp: 'comp',
 };

@@ -469,3 +469,15 @@ Sobre os slides:
 - o pseudocódigo genérico do slide 12 poda com `limite ≤ melhorValor`, e o da mochila (slide 16) com `limite < melhorValor`; o simulador usa o `<` do slide 16 nas duas mochilas;
 - a tabela do slide 14 numera os itens de 1 a 3, mas o código e a árvore usam 0 a 2; o simulador usa 0 a 2;
 - o slide 155 define a estimativa como a menor distância de c até "qualquer ponto não visitado" mais a menor distância de um ponto não visitado até S; o simulador não conta o próprio c (que daria distância 0) e, quando c é o último cliente, usa só dist[c][S]. A chamada inicial, que o slide não mostra, é `busca(S, { }, 0)`.
+
+## Grafos
+
+### Fundamentos de Grafos
+
+Grafos de até 8 vértices (A a H) e 14 arestas ou arcos, digitados como `AB AC BC:7 F` (`:7` é o peso e uma letra sozinha é um vértice isolado).
+
+- Ordem, tamanho e graus: `n`, `m`, o contador de cada vértice aresta por aresta (um laço soma 2) e o lema do aperto de mãos. Clicar em um vértice mostra os adjacentes, as arestas incidentes e o grau
+- Grafo dirigido: graus de saída e de entrada, arco por arco, e as duas somas iguais ao número de arcos
+- Passeio, trilha, caminho e ciclo: a sequência é montada clicando nos vértices ou digitada, e o pseudocódigo confere cada trecho (aresta existente, aresta repetida, vértice repetido, sequência fechada). Arestas paralelas contam como arestas diferentes. Os exemplos usam um grafo de 6 vértices, diferente do da teoria e dos exercícios
+- Falha de enlaces: derrubar e religar enlaces, escolher origem e destino, ver as componentes conexas e um caminho entre os dois. O cálculo das componentes é uma linha só (`componentes(G)`), porque depende das buscas em largura e em profundidade
+

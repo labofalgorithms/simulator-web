@@ -21,7 +21,7 @@ Simuladores interativos para aprender estruturas de dados e algoritmos. Cada ope
 
 ## Simuladores
 
-São 34 simuladores, em português e em inglês, no navegador e sem cadastro. O que cada um cobre está no [catálogo detalhado](docs/SIMULADORES.md).
+São 35 simuladores, em português e em inglês, no navegador e sem cadastro. O que cada um cobre está no [catálogo detalhado](docs/SIMULADORES.md).
 
 ### Estruturas de Dados
 
@@ -63,6 +63,10 @@ São 34 simuladores, em português e em inglês, no navegador e sem cadastro. O 
 - [Backtracking](https://labofalgorithms.com/simuladores/backtracking/)
 - [Branch and Bound](https://labofalgorithms.com/simuladores/branch-and-bound/)
 
+### Grafos
+
+- [Fundamentos de Grafos](https://labofalgorithms.com/simuladores/grafos-fundamentos/)
+
 ## Para quem usa
 
 - **Estudantes:** avance e volte um passo de cada vez, mude a velocidade, informe valores próprios ou gere dados aleatórios, e alterne entre o tema claro e o escuro.
@@ -74,7 +78,7 @@ Os módulos possuem execução automática, avanço e retorno manuais, controle 
 
 ## Página inicial
 
-O catálogo tem duas abas, Estruturas de Dados e Algoritmos, e uma busca entre os módulos (atalho `/`). A aba aberta fica salva no navegador, e os links `#estruturas` e `#algoritmos` abrem a aba correspondente. O código está em `src/js/pages/home-catalog.js`.
+O catálogo tem três abas, Estruturas de Dados, Algoritmos e Grafos, e uma busca entre os módulos (atalho `/`). A aba aberta fica salva no navegador, e os links `#estruturas`, `#algoritmos` e `#grafos` abrem a aba correspondente. O código está em `src/js/pages/home-catalog.js`.
 
 ## Contagem de acessos
 

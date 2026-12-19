@@ -83,7 +83,9 @@ simulator-web/
 │   │   └── index.html
 │   ├── backtracking/
 │   │   └── index.html
-│   └── branch-and-bound/
+│   ├── branch-and-bound/
+│   │   └── index.html
+│   └── grafos-fundamentos/
 │       └── index.html
 ├── src/
 │   ├── css/
@@ -127,6 +129,7 @@ simulator-web/
 │       │   ├── dynamic-programming/
 │       │   ├── backtracking/
 │       │   ├── branch-and-bound/
+│       │   ├── graph-basics/
 │       │   └── shared/
 │       └── pages/
 ├── docs/                  (arquitetura, catálogo, guia de desenvolvimento e capturas de tela)
