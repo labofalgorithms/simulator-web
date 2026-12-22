@@ -138,6 +138,13 @@ modules/
 │   ├── pseudocode.js
 │   ├── steps.js
 │   └── views.js
+├── bfs/
+│   ├── algorithms.js
+│   ├── bfs-module.js
+│   ├── model.js
+│   ├── pseudocode.js
+│   ├── steps.js
+│   └── views.js
 ├── graph-basics/
 │   ├── algorithms.js
 │   ├── graph.js
@@ -215,7 +222,8 @@ modules/
 - `backtracking-simulator.js`: conecta `SimulatorApp` ao `backtrackingModule`;
 - `branch-and-bound-simulator.js`: conecta `SimulatorApp` ao `branchAndBoundModule`;
 - `graph-basics-simulator.js`: conecta `SimulatorApp` ao `graphBasicsModule`;
-- `graph-representations-simulator.js`: conecta `SimulatorApp` ao `graphRepresentationsModule`.
+- `graph-representations-simulator.js`: conecta `SimulatorApp` ao `graphRepresentationsModule`;
+- `bfs-simulator.js`: conecta `SimulatorApp` ao `bfsModule`.
 
 ## Idiomas
 
@@ -664,7 +672,7 @@ A mochila segue a execução linha a linha dos slides 17 a 148 (o PROCEDIMENTO s
 
 Aula 01 de Teoria dos Grafos e Pesquisa Operacional 1 (GRA · 01, o primeiro módulo da aba Grafos). Quatro simuladores, em três grupos: **Anatomia do grafo** (`graus`, `dirigido`), **Percursos** (`percurso`) e **Conectividade** (`falha`). Usa `codeScroll`.
 
-**Arquivos.** `graph.js` tem o grafo sem DOM (`parseGraph`, `formatGraph`, `degrees`, `components`, `findRoute`), que os próximos módulos de grafos podem aproveitar; `pseudocode.js`, os pseudocódigos; `steps.js`, os passos; `algorithms.js`, o menu, os desenhos de exemplo (`LAYOUTS`) e os dados padrão; `views.js`, o desenho e os painéis; `graph-basics-module.js`, o editor, os exemplos e os cliques.
+**Arquivos.** `graph.js` tem o grafo sem DOM (`parseGraph`, `formatGraph`, `degrees`, `components`, `findRoute`), que os próximos módulos de grafos podem aproveitar (a notação é a da disciplina: `{u, v}` não dirigido, `(u, v)` dirigido, em `edgeText` e `readNotation`; `compactGraph` é só para escrever os exemplos no código); `pseudocode.js`, os pseudocódigos; `steps.js`, os passos; `algorithms.js`, o menu, os desenhos de exemplo (`LAYOUTS`) e os dados padrão; `views.js`, o desenho e os painéis; `graph-basics-module.js`, o editor, os exemplos e os cliques.
 
 **Dados.** Um objeto com uma chave por id, cada um com `{ vertices, edges, pos? }`; `edges` são pares `[u, v]` ou `[u, v, peso]`. `percurso` acrescenta `seq` e `falha`, `down` (índices das arestas fora do ar), `from` e `to`. `pos` guarda o desenho dos exemplos (área de 400 × 260); sem ele, os vértices vão em círculo.
 
@@ -683,6 +691,18 @@ Aula 02 de TGPO1 (GRA · 02). Nove simuladores em três grupos: **Representaçõ
 **Dados.** `{ vertices, edges, pos?, directed }`, mais `structure`, `u`, `v` nas consultas e alterações; `memoria` guarda `{ V, E, directed }`. Sem direção, AB e BA são a mesma aresta (`uniqueEdges`). Em `inserir` e `remover`, `u` e `v` podem ser o vértice que falta, para mostrar a validação.
 
 **Conferência** (script descartável). Grafos aleatórios nos dois idiomas: matriz, listas, arestas e incidência finais contra uma construção independente; respostas das consultas iguais nas três estruturas; inserção e remoção contra o conjunto de arestas esperado; nenhum passo completado pelo motor de execução linha a linha, fora a volta de `remover`.
+
+## Módulo de Busca em Largura
+
+Aula 03 de TGPO1 (GRA · 03). Cinco simuladores em dois grupos: **Busca em largura** (`bfs`, `caminho`, `metricas`) e **Erros e limites** (`marcar`, `custo`). Usa `codeScroll`.
+
+**Arquivos.** `bfs/model.js` (rótulos de até 3 caracteres, leitura do texto, listas em ordem alfabética, a busca sem passos e as rotas simples), `pseudocode.js`, `steps.js`, `algorithms.js` (exemplos e desenhos), `views.js` e `bfs-module.js`. O desenho do grafo vem de `graph-basics/views.js`; o `graph.js` de lá não é usado, porque só aceita vértices de A a H.
+
+**Pseudocódigo.** O de `bfs` e o de `caminho` têm as mesmas linhas e a mesma numeração dos slides (01 a 16 e 01 a 10), sem cabeçalho nem `FIM`. `marcar` é a versão com o erro: a marca vai para depois do `desenfileire`.
+
+**Dados.** `{ vertices, edges, pos?, directed, s }`, mais `t` em `caminho` e `custo` e `route` (`"A>B>C"`) em `custo`, que é sempre não dirigido; uma aresta sem peso vale 1 minuto. A rota comparada sai de `simpleRoutes`, ordenada por tempo (até 40): é uma enumeração, não um algoritmo de caminho mínimo.
+
+**Conferência** (script descartável). O estado depois de cada roteador igual ao dos slides 24 a 31; 3.000 grafos aleatórios nos dois idiomas contra uma distância calculada por relaxamento; nenhum passo completado pelo motor de execução linha a linha. Os exercícios da aula ficam fora do repositório e não foram comparados com os exemplos.
 
 ## Módulo de Filas
 

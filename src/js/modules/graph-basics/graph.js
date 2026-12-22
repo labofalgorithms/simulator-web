@@ -4,16 +4,53 @@
 export const NAMES = 'ABCDEFGH';
 export const MAX_EDGES = 14;
 
-/** Lê "AB AC B-C AB:7 F" (arestas, peso depois de ":" e vértices isolados). Devolve o grafo ou `null`. */
-export function parseGraph(text) {
-  const tokens = String(text).toUpperCase().split(/[\s,;]+/).filter(Boolean);
-  if (!tokens.length) return null;
+/** A notação da disciplina: aresta não dirigida {u, v}, arco (u, v); o peso é o terceiro valor. */
+export function edgeText([u, v, w], directed = false) {
+  const body = [u, v, ...(w === undefined ? [] : [w])].join(', ');
+  return directed ? `(${body})` : `{${body}}`;
+}
+
+/**
+ * Lê arestas "{A, B}" (grafo não dirigido) ou arcos "(A, B)" (dirigido), com os vértices soltos fora deles.
+ * `label` é a expressão que valida o nome de um vértice. Devolve `{ vertices, edges }` ou `{ error }`:
+ * 'brackets' quando o par usa o sinal do outro tipo de grafo, 'format' nos demais casos.
+ */
+export function readNotation(text, directed, label) {
+  const source = String(text).toUpperCase();
+  const pattern = directed ? /\(([^(){}]*)\)/g : /\{([^(){}]*)\}/g;
+  const other = directed ? /\{[^(){}]*\}/ : /\([^(){}]*\)/;
+  if (other.test(source)) return { error: 'brackets' };
+  const pairs = [...source.matchAll(pattern)].map((match) => match[1]);
+  const loose = source.replace(pattern, ' ').split(/[\s,;]+/).filter(Boolean);
+  if ((!pairs.length && !loose.length) || !loose.every((name) => label.test(name))) return { error: 'format' };
+  const name = label.source.slice(1, -1);
+  const pair = new RegExp(`^\\s*(${name})\\s*,\\s*(${name})\\s*(?:,\\s*(\\d{1,3})\\s*)?$`);
+  const vertices = new Set(loose);
+  const edges = [];
+  for (const inside of pairs) {
+    const match = inside.match(pair);
+    if (!match) return { error: 'format' };
+    const [, u, v, w] = match;
+    vertices.add(u);
+    vertices.add(v);
+    edges.push(w === undefined ? [u, v] : [u, v, Number(w)]);
+  }
+  return { vertices, edges };
+}
+
+/** Lê o texto do editor. Devolve `{ graph }` ou `{ error }`. */
+export function parseGraph(text, directed = false) {
+  const { vertices, edges, error } = readNotation(text, directed, /^[A-H]$/);
+  return error ? { error } : { graph: { vertices: [...vertices].sort(), edges } };
+}
+
+/** Forma curta para escrever os grafos de exemplo no código: "AB AC AB:7 D". Não é o que o aluno digita. */
+export function compactGraph(text) {
   const vertices = new Set();
   const edges = [];
-  for (const token of tokens) {
-    const match = token.match(/^([A-H])(?:-?>?([A-H])(?::(\d{1,3}))?)?$/);
-    if (!match) return null;
-    const [, u, v, w] = match;
+  for (const token of text.split(' ')) {
+    const [pair, w] = token.split(':');
+    const [u, v] = pair;
     vertices.add(u);
     if (!v) continue;
     vertices.add(v);
@@ -22,9 +59,9 @@ export function parseGraph(text) {
   return { vertices: [...vertices].sort(), edges };
 }
 
-export function formatGraph({ vertices, edges }) {
+export function formatGraph({ vertices, edges }, directed = false) {
   const used = new Set(edges.flatMap(([u, v]) => [u, v]));
-  return [...edges.map(([u, v, w]) => `${u}${v}${w === undefined ? '' : `:${w}`}`), ...vertices.filter((v) => !used.has(v))].join(' ');
+  return [...edges.map((edge) => edgeText(edge, directed)), ...vertices.filter((v) => !used.has(v))].join(' ');
 }
 
 export const copyGraph = (graph) => ({

@@ -1,7 +1,7 @@
 import {
   DEFAULT_DATA, NETWORK, WEIGHTED_NETWORK, algorithms, buildSteps,
 } from './algorithms.js';
-import { copyGraph, formatGraph } from '../graph-basics/graph.js';
+import { compactGraph, copyGraph, formatGraph } from '../graph-basics/graph.js';
 import {
   MAX_EDGES, NAMES, STRUCTURES, maxEdges, readGraph, uniqueEdges,
 } from './model.js';
@@ -18,7 +18,7 @@ const STRUCTURE_NAMES = {
   arestas: tr('Lista de arestas', 'Edge list'),
 };
 
-const graphOf = (text, directed) => ({ ...readGraph(text, directed).graph, directed });
+const graphOf = (text, directed) => ({ ...compactGraph(text), directed });
 const network = (directed) => ({ ...NETWORK, directed });
 
 // Exemplos: [rótulo (vai no title e no aria-label do botão numerado), dados que substituem os atuais].
@@ -36,10 +36,10 @@ const PRESETS = {
   arestas: BUILD_PRESETS,
   incidencia: BUILD_PRESETS,
   consultar: [
-    [tr('Existe A → F? Não', 'Is there A → F? No'), { ...network(true), u: 'A', v: 'F' }],
-    [tr('Existe B → D? Sim', 'Is there B → D? Yes'), { ...network(true), u: 'B', v: 'D' }],
-    [tr('Existe E → F? Sim, no fim da lista de arestas', 'Is there E → F? Yes, at the end of the edge list'), { ...network(true), u: 'E', v: 'F' }],
-    [tr('Sem direção: existe D → B?', 'Undirected: is there D → B?'), { ...network(false), u: 'D', v: 'B' }],
+    [tr('Existe (A, F)? Não', 'Is there (A, F)? No'), { ...network(true), u: 'A', v: 'F' }],
+    [tr('Existe (B, D)? Sim', 'Is there (B, D)? Yes'), { ...network(true), u: 'B', v: 'D' }],
+    [tr('Existe (E, F)? Sim, no fim da lista de arestas', 'Is there (E, F)? Yes, at the end of the edge list'), { ...network(true), u: 'E', v: 'F' }],
+    [tr('Sem direção: existe {D, B}?', 'Undirected: is there {D, B}?'), { ...network(false), u: 'D', v: 'B' }],
   ],
   vizinhos: [
     [tr('Vizinhos de B', 'Neighbors of B'), { ...network(true), u: 'B' }],
@@ -47,16 +47,16 @@ const PRESETS = {
     [tr('Um vértice sem saídas: F', 'A vertex with no way out: F'), { ...network(true), u: 'F' }],
   ],
   inserir: [
-    [tr('Inserir A → D', 'Add A → D'), { ...network(true), u: 'A', v: 'D' }],
+    [tr('Inserir (A, D)', 'Add (A, D)'), { ...network(true), u: 'A', v: 'D' }],
     [tr('Sem direção: inserir {A, D}', 'Undirected: add {A, D}'), { ...network(false), u: 'A', v: 'D' }],
-    [tr('Duplicata: A → B já existe', 'Duplicate: A → B is already there'), { ...network(true), u: 'A', v: 'B' }],
+    [tr('Duplicata: (A, B) já existe', 'Duplicate: (A, B) is already there'), { ...network(true), u: 'A', v: 'B' }],
     [tr('Laço em C', 'A self-loop at C'), { ...network(true), u: 'C', v: 'C' }],
     [tr('Vértice inválido: G', 'Invalid vertex: G'), { ...network(true), u: 'A', v: 'G' }],
   ],
   remover: [
-    [tr('Remover B → D', 'Remove B → D'), { ...network(true), u: 'B', v: 'D' }],
+    [tr('Remover (B, D)', 'Remove (B, D)'), { ...network(true), u: 'B', v: 'D' }],
     [tr('Sem direção: remover {B, D}', 'Undirected: remove {B, D}'), { ...network(false), u: 'B', v: 'D' }],
-    [tr('Aresta que não existe: D → B', 'A missing edge: D → B'), { ...network(true), u: 'D', v: 'B' }],
+    [tr('Arco que não existe: (D, B)', 'A missing arc: (D, B)'), { ...network(true), u: 'D', v: 'B' }],
   ],
   memoria: [
     [tr('Rede logística dirigida: 6 vértices e 8 arcos', 'Directed delivery network: 6 vertices and 8 arcs'), { V: 6, E: 8, directed: true }],
@@ -131,9 +131,18 @@ const presetButtons = (id, escapeText) => PRESETS[id].map(([text], index) => `<b
 const examplesRow = (id, escapeText, random) => `<div class="preset-row"><span>${tr('Exemplos', 'Examples')}</span>${presetButtons(id, escapeText)}<button class="button secondary compact" type="button" data-module-action="random-data">${icons.shuffle}<span>${random}</span></button></div>`;
 
 const ERRORS = {
-  format: () => tr('Use vértices de A a H, como AB AC BC BD.', 'Use vertices A to H, like AB AC BC BD.'),
-  loop: () => tr('Grafo simples: não use laços como AA.', 'Simple graph: do not use self-loops like AA.'),
-  repeated: () => tr('Grafo simples: há uma aresta repetida. Sem direção, AB e BA são a mesma.', 'Simple graph: there is a repeated edge. Without direction, AB and BA are the same.'),
+  format: (directed) => (directed
+    ? tr('Use vértices de A a H, como (A, B) (A, C).', 'Use vertices A to H, like (A, B) (A, C).')
+    : tr('Use vértices de A a H, como {A, B} {A, C}.', 'Use vertices A to H, like {A, B} {A, C}.')),
+  brackets: (directed) => (directed
+    ? tr('Grafo dirigido: escreva cada arco com parênteses, como (A, B).', 'Directed graph: write each arc with parentheses, like (A, B).')
+    : tr('Grafo não dirigido: escreva cada aresta com chaves, como {A, B}.', 'Undirected graph: write each edge with braces, like {A, B}.')),
+  loop: (directed) => (directed
+    ? tr('Grafo simples: não use laços como (A, A).', 'Simple graph: do not use self-loops like (A, A).')
+    : tr('Grafo simples: não use laços como {A, A}.', 'Simple graph: do not use self-loops like {A, A}.')),
+  repeated: (directed) => (directed
+    ? tr('Grafo simples: há um arco repetido.', 'Simple graph: there is a repeated arc.')
+    : tr('Grafo simples: há uma aresta repetida. {A, B} e {B, A} são a mesma.', 'Simple graph: there is a repeated edge. {A, B} and {B, A} are the same.')),
   size: () => tr(`Use no máximo ${MAX_EDGES} arestas.`, `Use at most ${MAX_EDGES} edges.`),
 };
 
@@ -160,7 +169,7 @@ export const graphRepresentationsModule = {
   },
 
   formatData(data) {
-    return Object.fromEntries(algorithms.map(({ id }) => [id, id === 'memoria' ? { V: String(data[id].V), E: String(data[id].E) } : formatGraph(data[id])]));
+    return Object.fromEntries(algorithms.map(({ id }) => [id, id === 'memoria' ? { V: String(data[id].V), E: String(data[id].E) } : formatGraph(data[id], data[id].directed)]));
   },
 
   createInitialConfig() {
@@ -191,10 +200,12 @@ export const graphRepresentationsModule = {
       </div>
       <label class="field-label" for="rp-input">${entry.directed ? tr('Arcos (origem e destino)', 'Arcs (tail and head)') : tr('Arestas', 'Edges')}</label>
       <div class="input-action-row">
-        <input id="rp-input" class="text-input ${state.inputError ? 'invalid' : ''}" value="${escapeText(draft)}" placeholder="AB AC BC BD" aria-describedby="rp-help rp-error" data-module-input="draft" data-module-enter="apply" spellcheck="false" autocomplete="off" />
+        <input id="rp-input" class="text-input ${state.inputError ? 'invalid' : ''}" value="${escapeText(draft)}" placeholder="${entry.directed ? '(A, B) (A, C) (B, C)' : '{A, B} {A, C} {B, C}'}" aria-describedby="rp-help rp-error" data-module-input="draft" data-module-enter="apply" spellcheck="false" autocomplete="off" />
         <button class="button primary" type="button" data-module-action="apply-data">${icons.check}<span>${tr('Aplicar', 'Apply')}</span></button>
       </div>
-      <p id="rp-help" class="field-help">${tr(`Grafo simples: vértices de A a H e até ${MAX_EDGES} arestas. AB liga A a B; AB:4 dá peso 4; uma letra sozinha é um vértice isolado.`, `Simple graph: vertices A to H and up to ${MAX_EDGES} edges. AB joins A to B; AB:4 gives weight 4; a single letter is an isolated vertex.`)}</p>
+      <p id="rp-help" class="field-help">${entry.directed
+        ? tr(`Grafo simples: vértices de A a H e até ${MAX_EDGES} arcos. (A, B) é o arco de A para B; (A, B, 4) dá peso 4; uma letra sozinha é um vértice isolado.`, `Simple graph: vertices A to H and up to ${MAX_EDGES} arcs. (A, B) is the arc from A to B; (A, B, 4) gives weight 4; a single letter is an isolated vertex.`)
+        : tr(`Grafo simples: vértices de A a H e até ${MAX_EDGES} arestas. {A, B} liga A a B; {A, B, 4} dá peso 4; uma letra sozinha é um vértice isolado.`, `Simple graph: vertices A to H and up to ${MAX_EDGES} edges. {A, B} joins A to B; {A, B, 4} gives weight 4; a single letter is an isolated vertex.`)}</p>
       ${error}${examplesRow(id, escapeText, tr('Sortear grafo', 'Random graph'))}`;
   },
 
@@ -257,7 +268,7 @@ export const graphRepresentationsModule = {
         return replace({ ...current, V, E });
       }
       const { graph, error } = readGraph(app.state.draft[id] ?? '', current.directed);
-      if (error) return reject(ERRORS[error]());
+      if (error) return reject(ERRORS[error](current.directed));
       // Mantém o desenho do exemplo quando os vértices são os mesmos.
       const same = current.vertices.join('') === graph.vertices.join('');
       return replace({ ...current, ...graph, pos: same ? current.pos : undefined });

@@ -47,11 +47,11 @@ export const maxEdges = (n, directed) => (directed ? n * (n - 1) : (n * (n - 1))
 
 /**
  * Lê o texto do editor. Devolve `{ graph }` ou `{ error }`, com `error` em um destes casos:
- * 'format', 'loop', 'repeated' ou 'size'.
+ * 'format', 'brackets', 'loop', 'repeated' ou 'size'.
  */
 export function readGraph(text, directed) {
-  const graph = parseGraph(text);
-  if (!graph) return { error: 'format' };
+  const { graph, error } = parseGraph(text, directed);
+  if (error) return { error };
   if (graph.edges.some(([u, v]) => u === v)) return { error: 'loop' };
   if (uniqueEdges(graph.edges, directed).length < graph.edges.length) return { error: 'repeated' };
   if (graph.edges.length > MAX_EDGES) return { error: 'size' };

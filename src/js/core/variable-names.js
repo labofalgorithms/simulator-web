@@ -66,4 +66,6 @@ export const variableNames = {
   u: 'u', e: 'e', comp: 'comp',
   // representações de grafos
   v: 'v', x: 'x', a: 'a', b: 'b', w: 'w', V: 'V', E: 'E', R: 'R',
+  // busca em largura
+  Q: 'Q', alcance: 'reach',
 };

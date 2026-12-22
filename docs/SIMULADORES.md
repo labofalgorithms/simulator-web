@@ -474,7 +474,7 @@ Sobre os slides:
 
 ### Fundamentos de Grafos
 
-Grafos de até 8 vértices (A a H) e 14 arestas ou arcos, digitados como `AB AC BC:7 F` (`:7` é o peso e uma letra sozinha é um vértice isolado).
+Grafos de até 8 vértices (A a H) e 14 arestas ou arcos, digitados como `{A, B} {A, C}` (não dirigido) ou `(A, B) (A, C)` (dirigido); o peso é o terceiro valor (`{B, C, 7}`) e uma letra sozinha é um vértice isolado.
 
 - Ordem, tamanho e graus: `n`, `m`, o contador de cada vértice aresta por aresta (um laço soma 2) e o lema do aperto de mãos. Clicar em um vértice mostra os adjacentes, as arestas incidentes e o grau
 - Grafo dirigido: graus de saída e de entrada, arco por arco, e as duas somas iguais ao número de arcos
@@ -483,10 +483,20 @@ Grafos de até 8 vértices (A a H) e 14 arestas ou arcos, digitados como `AB AC 
 
 ### Representações de Grafos
 
-Grafos simples (sem laços nem arestas repetidas) de até 8 vértices (A a H) e 16 arestas, dirigidos ou não, com ou sem peso. O grafo padrão é a rede logística de 6 vértices e 8 vias.
+Grafos simples (sem laços nem arestas repetidas) de até 8 vértices (A a H) e 16 arestas, dirigidos ou não, com ou sem peso, digitados como `{A, B}` ou `(A, B)`. O grafo padrão é a rede logística de 6 vértices e 8 vias.
 
 - Matriz de adjacência, lista de adjacência e lista de arestas, montadas aresta por aresta; com peso, a matriz usa "–" para a ausência
 - Matriz de incidência (complementar): 1 nos extremos sem direção, −1 na origem e +1 no destino com direção
 - Existe a aresta (u, v)? e Listar vizinhos: a mesma consulta em cada uma das três estruturas, com o pseudocódigo da estrutura escolhida e a contagem de posições examinadas
 - Inserir aresta (validação, laço, duplicata e sentido inverso) e Remover aresta (busca pelo valor nas listas)
 - Memória e densidade: células da matriz, destinos das listas e registros de arestas a partir de V e E, até 1.000.000 de vértices
+
+### Busca em Largura
+
+Grafos simples de até 10 vértices (A, B, R1...) e 16 arestas, dirigidos ou não, digitados como `{R1, R2} {R1, R3}` (não dirigido) ou `(R1, R2)` (dirigido), com o peso como terceiro valor: `{A, B, 10}`. Os vizinhos são visitados em ordem alfabética. O grafo padrão é a rede de 8 roteadores.
+
+- Busca em largura: o pseudocódigo linha a linha, com a fila, os vértices descobertos e ignorados, os níveis, a árvore de busca e a tabela de visitado, distância e predecessor
+- Reconstruir o caminho: do destino à origem pelos predecessores, inclusive origem igual ao destino e destino inalcançável
+- Alcance e maior distância: quantos vértices a origem alcança e a quantas conexões está o mais distante
+- Marcar tarde demais: o erro de marcar o vértice só ao desenfileirar, com cópias na fila e distâncias sobrescritas
+- Conexões ou tempo?: a rota com menos conexões contra outra escolhida, somando o tempo de cada trecho

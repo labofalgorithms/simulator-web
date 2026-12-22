@@ -155,7 +155,7 @@ function walkSteps(graph, seq) {
     const variables = { S: seq.length ? seq.join(' - ') : '—' };
     if (state.i !== null) variables.i = state.i;
     if (state.visited) variables[tr('visitados', 'visited')] = set(state.visited);
-    if (state.used) variables[tr('usadas', 'used')] = set(state.used.map((index) => graph.edges[index].slice(0, 2).join('')));
+    if (state.used) variables[tr('usadas', 'used')] = set(state.used.map((index) => arcText(graph.edges[index])));
     if (state.repeatsEdge !== null) variables[tr('repeteAresta', 'repeatsEdge')] = yes(state.repeatsEdge);
     if (state.repeatsVertex !== null) variables[tr('repeteVertice', 'repeatsVertex')] = yes(state.repeatsVertex);
     if (state.closed !== null) variables[tr('fechado', 'closed')] = yes(state.closed);
@@ -262,7 +262,7 @@ function failureSteps(graph, { down, from, to }) {
     removed: [], parts: components(graph), current: null, from, to,
   };
   const partsText = () => state.parts.map(set).join(' ');
-  const linkName = (index) => graph.edges[index].slice(0, 2).join('');
+  const linkName = (index) => arcText(graph.edges[index]);
   const { steps, output, add } = recorder(() => {
     const variables = {
       [tr('origem', 'source')]: from,

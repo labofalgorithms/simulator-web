@@ -444,4 +444,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://labofalgorithms.com/en/simuladores/grafos-representacoes/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://labofalgorithms.com/simuladores/grafos-representacoes/" />
   </url>
+  <url>
+    <loc>https://labofalgorithms.com/simuladores/grafos-busca-em-largura/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://labofalgorithms.com/simuladores/grafos-busca-em-largura/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://labofalgorithms.com/en/simuladores/grafos-busca-em-largura/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://labofalgorithms.com/simuladores/grafos-busca-em-largura/" />
+  </url>
+  <url>
+    <loc>https://labofalgorithms.com/en/simuladores/grafos-busca-em-largura/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://labofalgorithms.com/simuladores/grafos-busca-em-largura/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://labofalgorithms.com/en/simuladores/grafos-busca-em-largura/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://labofalgorithms.com/simuladores/grafos-busca-em-largura/" />
+  </url>
 </urlset>

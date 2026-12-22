@@ -2,7 +2,7 @@ import {
   CAMPUS, DEFAULT_DATA, ONE_WAY, WALK_GRAPH, algorithms, buildSteps,
 } from './algorithms.js';
 import {
-  MAX_EDGES, NAMES, copyGraph, formatGraph, parseGraph,
+  MAX_EDGES, NAMES, compactGraph, copyGraph, edgeText, formatGraph, parseGraph,
 } from './graph.js';
 import {
   kindText, renderClasses, renderCounters, renderEdgeSet, renderGraph, renderParts, renderSequence, renderVertex,
@@ -17,15 +17,15 @@ const MAX_SEQUENCE = 16;
 const PRESETS = {
   graus: [
     [tr('Rede com 5 vértices e 7 arestas', 'Network with 5 vertices and 7 edges'), CAMPUS],
-    [tr('Multigrafo: duas arestas entre A e B', 'Multigraph: two edges between A and B'), parseGraph('AB AB BC CD DA')],
-    [tr('Pseudografo: laço em A e arestas paralelas', 'Pseudograph: a loop at A and parallel edges'), parseGraph('AA AB BC BC CD')],
-    [tr('Grafo ponderado', 'Weighted graph'), parseGraph('AB:7 AC:4 BD:9 CD:2 BC:3')],
-    [tr('Um vértice isolado', 'One isolated vertex'), parseGraph('AB BC AC D')],
+    [tr('Multigrafo: duas arestas entre A e B', 'Multigraph: two edges between A and B'), compactGraph('AB AB BC CD DA')],
+    [tr('Pseudografo: laço em A e arestas paralelas', 'Pseudograph: a loop at A and parallel edges'), compactGraph('AA AB BC BC CD')],
+    [tr('Grafo ponderado', 'Weighted graph'), compactGraph('AB:7 AC:4 BD:9 CD:2 BC:3')],
+    [tr('Um vértice isolado', 'One isolated vertex'), compactGraph('AB BC AC D')],
   ],
   dirigido: [
     [tr('Seis arcos', 'Six arcs'), ONE_WAY],
-    [tr('Ida e volta entre A e B', 'Both ways between A and B'), parseGraph('AB BA BC CD DA')],
-    [tr('Um vértice só de saída e um só de entrada', 'A source and a sink'), parseGraph('AB AC AD BD CD')],
+    [tr('Ida e volta entre A e B', 'Both ways between A and B'), compactGraph('AB BA BC CD DA')],
+    [tr('Um vértice só de saída e um só de entrada', 'A source and a sink'), compactGraph('AB AC AD BD CD')],
   ],
   percurso: [
     [tr('A – B – F – C – B', 'A – B – F – C – B'), { ...WALK_GRAPH, seq: [...'ABFCB'] }],
@@ -35,8 +35,8 @@ const PRESETS = {
     [tr('A – B – D', 'A – B – D'), { ...WALK_GRAPH, seq: [...'ABD'] }],
   ],
   falha: [
-    [tr('Caem CE e DE', 'CE and DE go down'), { ...CAMPUS, down: [5, 6], from: 'A', to: 'E' }],
-    [tr('Caem AC, BC e BD', 'AC, BC and BD go down'), { ...CAMPUS, down: [1, 2, 3], from: 'A', to: 'E' }],
+    [tr('Caem {C, E} e {D, E}', '{C, E} and {D, E} go down'), { ...CAMPUS, down: [5, 6], from: 'A', to: 'E' }],
+    [tr('Caem {A, C}, {B, C} e {B, D}', '{A, C}, {B, C} and {B, D} go down'), { ...CAMPUS, down: [1, 2, 3], from: 'A', to: 'E' }],
     [tr('Nenhuma falha', 'No failure'), { ...CAMPUS, down: [], from: 'A', to: 'E' }],
   ],
 };
@@ -130,7 +130,7 @@ export const graphBasicsModule = {
   },
 
   formatData(data) {
-    return Object.fromEntries(algorithms.map(({ id }) => [id, formatGraph(data[id])]));
+    return Object.fromEntries(algorithms.map(({ id }) => [id, formatGraph(data[id], id === 'dirigido')]));
   },
 
   createInitialConfig() {
@@ -153,10 +153,12 @@ export const graphBasicsModule = {
       </div>
       <label class="field-label" for="gf-input">${directed ? tr('Arcos (origem e destino)', 'Arcs (tail and head)') : tr('Arestas', 'Edges')}</label>
       <div class="input-action-row">
-        <input id="gf-input" class="text-input ${state.inputError ? 'invalid' : ''}" value="${escapeText(draft)}" placeholder="AB AC BC BD" aria-describedby="gf-help gf-error" data-module-input="draft" data-module-enter="apply" spellcheck="false" autocomplete="off" />
+        <input id="gf-input" class="text-input ${state.inputError ? 'invalid' : ''}" value="${escapeText(draft)}" placeholder="${directed ? '(A, B) (A, C) (B, C)' : '{A, B} {A, C} {B, C}'}" aria-describedby="gf-help gf-error" data-module-input="draft" data-module-enter="apply" spellcheck="false" autocomplete="off" />
         <button class="button primary" type="button" data-module-action="apply-data">${icons.check}<span>${tr('Aplicar', 'Apply')}</span></button>
       </div>
-      <p id="gf-help" class="field-help">${tr(`Vértices de A a H e até ${MAX_EDGES} ${directed ? 'arcos' : 'arestas'}. AB liga A a B; AB:7 dá peso 7; uma letra sozinha é um vértice isolado${directed ? '' : '; AA é um laço'}.`, `Vertices A to H and up to ${MAX_EDGES} ${directed ? 'arcs' : 'edges'}. AB joins A to B; AB:7 gives weight 7; a single letter is an isolated vertex${directed ? '' : '; AA is a loop'}.`)}</p>
+      <p id="gf-help" class="field-help">${directed
+        ? tr(`Vértices de A a H e até ${MAX_EDGES} arcos. (A, B) é o arco de A para B; (A, B, 7) dá peso 7; uma letra sozinha é um vértice isolado.`, `Vertices A to H and up to ${MAX_EDGES} arcs. (A, B) is the arc from A to B; (A, B, 7) gives weight 7; a single letter is an isolated vertex.`)
+        : tr(`Vértices de A a H e até ${MAX_EDGES} arestas. {A, B} liga A a B; {A, B, 7} dá peso 7; uma letra sozinha é um vértice isolado; {A, A} é um laço.`, `Vertices A to H and up to ${MAX_EDGES} edges. {A, B} joins A to B; {A, B, 7} gives weight 7; a single letter is an isolated vertex; {A, A} is a loop.`)}</p>
       <p id="gf-error" class="error-message" role="alert">${escapeText(state.inputError)}</p>
       <div class="preset-row"><span>${tr('Exemplos', 'Examples')}</span>${presetButtons(id, escapeText)}<button class="button secondary compact" type="button" data-module-action="random-data">${icons.shuffle}<span>${tr('Sortear grafo', 'Random graph')}</span></button></div>`;
   },
@@ -171,7 +173,7 @@ export const graphBasicsModule = {
     }
     if (id !== 'falha') return '';
     const select = (name, label) => `<label class="config-field"><span>${label}</span><select data-module-input="${name}">${entry.vertices.map((v) => `<option ${v === entry[name] ? 'selected' : ''}>${v}</option>`).join('')}</select></label>`;
-    const links = entry.edges.map(([u, v], i) => `<button class="gf-link ${entry.down.includes(i) ? 'off' : ''}" type="button" data-module-action="link" data-index="${i}" aria-pressed="${entry.down.includes(i)}">${u}${v}</button>`).join('');
+    const links = entry.edges.map(([u, v], i) => `<button class="gf-link ${entry.down.includes(i) ? 'off' : ''}" type="button" data-module-action="link" data-index="${i}" aria-pressed="${entry.down.includes(i)}">${edgeText([u, v])}</button>`).join('');
     return `<div class="panel-heading compact-heading"><div><span class="eyebrow">${tr('Parâmetros', 'Parameters')}</span><h2 id="config-title">${tr('Escolha as falhas', 'Choose the failures')}</h2></div></div>
       ${select('from', tr('Origem', 'Source'))}${select('to', tr('Destino', 'Target'))}
       <div class="gf-links"><span>${tr('Enlaces (riscado = caiu)', 'Links (struck = down)')}</span>${links}</div>`;
@@ -234,7 +236,7 @@ export const graphBasicsModule = {
     nodeClass: (v) => `part-${partOf(v)}`,
     toggle: (i) => {
       const off = graph.down.includes(i);
-      const name = graph.edges[i].slice(0, 2).join('');
+      const name = edgeText(graph.edges[i].slice(0, 2));
       return { off, label: off ? tr(`Religar o enlace ${name}`, `Restore link ${name}`) : tr(`Derrubar o enlace ${name}`, `Take link ${name} down`) };
     },
   })}
@@ -272,9 +274,15 @@ export const graphBasicsModule = {
     const replace = (next) => app.setData({ ...app.state.data, [id]: next });
 
     if (action === 'apply-data') {
-      const graph = parseGraph(app.state.draft[id] ?? '');
+      const directed = id === 'dirigido';
+      const { graph, error: problem } = parseGraph(app.state.draft[id] ?? '', directed);
       let error = '';
-      if (!graph) error = tr('Use vértices de A a H, como AB AC BC BD.', 'Use vertices A to H, like AB AC BC BD.');
+      if (problem === 'brackets') error = directed
+        ? tr('Grafo dirigido: escreva cada arco com parênteses, como (A, B).', 'Directed graph: write each arc with parentheses, like (A, B).')
+        : tr('Grafo não dirigido: escreva cada aresta com chaves, como {A, B}.', 'Undirected graph: write each edge with braces, like {A, B}.');
+      else if (problem) error = directed
+        ? tr('Use vértices de A a H, como (A, B) (A, C).', 'Use vertices A to H, like (A, B) (A, C).')
+        : tr('Use vértices de A a H, como {A, B} {A, C}.', 'Use vertices A to H, like {A, B} {A, C}.');
       else if (graph.edges.length > MAX_EDGES) error = tr(`Use no máximo ${MAX_EDGES} arestas.`, `Use at most ${MAX_EDGES} edges.`);
       if (error) {
         app.state.inputError = error;
