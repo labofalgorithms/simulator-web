@@ -68,4 +68,6 @@ export const variableNames = {
   v: 'v', x: 'x', a: 'a', b: 'b', w: 'w', V: 'V', E: 'E', R: 'R',
   // busca em largura
   Q: 'Q', alcance: 'reach',
+  // busca em profundidade
+  tempo: 'time', 'árvores': 'trees',
 };

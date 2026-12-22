@@ -500,3 +500,15 @@ Grafos simples de até 10 vértices (A, B, R1...) e 16 arestas, dirigidos ou nã
 - Alcance e maior distância: quantos vértices a origem alcança e a quantas conexões está o mais distante
 - Marcar tarde demais: o erro de marcar o vértice só ao desenfileirar, com cópias na fila e distâncias sobrescritas
 - Conexões ou tempo?: a rota com menos conexões contra outra escolhida, somando o tempo de cada trecho
+
+### Busca em Profundidade
+
+Mesmos limites e mesma digitação da Busca em Largura, sem pesos. O grafo padrão é a rede de 7 instalações.
+
+- DFS recursiva: o pseudocódigo linha a linha, com as cores branco, cinza e preto, a pilha de chamadas, pai, tempos de descoberta e término e as ordens de descoberta e de retorno
+- DFS com pilha: a versão iterativa, com o índice do próximo vizinho, que reproduz os mesmos pais e tempos
+- Reconstruir o caminho: de t até s pelos pais, inclusive destino inalcançável
+- DFS × BFS: as duas árvores e as duas rotas lado a lado
+- Ordem dos vizinhos: a mesma busca em ordem crescente e decrescente
+- Falhas e floresta: derrubar enlaces e reiniciar a busca em cada vértice branco
+- Marcar depois da recursão: o erro que faz a busca voltar para quem a chamou

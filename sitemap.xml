@@ -456,4 +456,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://labofalgorithms.com/en/simuladores/grafos-busca-em-largura/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://labofalgorithms.com/simuladores/grafos-busca-em-largura/" />
   </url>
+  <url>
+    <loc>https://labofalgorithms.com/simuladores/grafos-busca-em-profundidade/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://labofalgorithms.com/simuladores/grafos-busca-em-profundidade/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://labofalgorithms.com/en/simuladores/grafos-busca-em-profundidade/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://labofalgorithms.com/simuladores/grafos-busca-em-profundidade/" />
+  </url>
+  <url>
+    <loc>https://labofalgorithms.com/en/simuladores/grafos-busca-em-profundidade/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://labofalgorithms.com/simuladores/grafos-busca-em-profundidade/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://labofalgorithms.com/en/simuladores/grafos-busca-em-profundidade/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://labofalgorithms.com/simuladores/grafos-busca-em-profundidade/" />
+  </url>
 </urlset>

@@ -1190,3 +1190,18 @@ button.sort-cell:hover{border-color:var(--cyan);transform:translateY(-2px)}
 .legend-dot.bf-leg-queued{background:var(--cyan)}
 .legend-dot.bf-leg-done{background:var(--green);opacity:.55}
 @media(max-width:560px){.gf-table.bf-table th,.gf-table.bf-table td{min-width:24px;padding:3px 4px;font-size:11px}}
+
+/* Busca em profundidade: branco, cinza e preto dos vértices, e as duas árvores lado a lado. */
+.gf-node.df-gray{border-color:#cbd5e1;background:#64748b;color:#fff}
+.gf-node.df-black{border-color:#94a3b8;background:#020617;color:#f8fafc}
+.gf-node.df-current{box-shadow:0 0 0 4px var(--violet);border-color:#fff}
+.bf-item.df-item{border-color:#64748b;background:var(--surface-2);color:var(--text)}
+.bf-item.df-item.on{box-shadow:0 0 0 2px var(--cyan);border-color:var(--cyan)}
+.df-pair{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 26px;width:100%}
+.df-panel{display:grid;gap:14px;flex:1 1 280px;max-width:440px;min-width:0}
+.stage-layout .df-panel .gf-board{width:100%}
+.df-title{margin:0;text-align:center;font-size:12px;color:var(--muted)}
+.df-title b{color:var(--text)}
+.legend-dot.df-leg-white{background:var(--surface-2);border:1px solid var(--border-strong)}
+.legend-dot.df-leg-gray{background:#64748b}
+.legend-dot.df-leg-black{background:#020617;border:1px solid #94a3b8}

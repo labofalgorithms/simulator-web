@@ -145,6 +145,13 @@ modules/
 │   ├── pseudocode.js
 │   ├── steps.js
 │   └── views.js
+├── dfs/
+│   ├── algorithms.js
+│   ├── dfs-module.js
+│   ├── model.js
+│   ├── pseudocode.js
+│   ├── steps.js
+│   └── views.js
 ├── graph-basics/
 │   ├── algorithms.js
 │   ├── graph.js
@@ -223,7 +230,8 @@ modules/
 - `branch-and-bound-simulator.js`: conecta `SimulatorApp` ao `branchAndBoundModule`;
 - `graph-basics-simulator.js`: conecta `SimulatorApp` ao `graphBasicsModule`;
 - `graph-representations-simulator.js`: conecta `SimulatorApp` ao `graphRepresentationsModule`;
-- `bfs-simulator.js`: conecta `SimulatorApp` ao `bfsModule`.
+- `bfs-simulator.js`: conecta `SimulatorApp` ao `bfsModule`;
+- `dfs-simulator.js`: conecta `SimulatorApp` ao `dfsModule`.
 
 ## Idiomas
 
@@ -322,6 +330,18 @@ A seta entre dois nós só fica visível quando o `next` do primeiro realmente �
 ## Módulo de Pilhas Dinâmicas
 
 Diferente dos demais módulos, os dados são apenas `{ values }` (sem `capacity`): a pilha é encadeada por nós e não tem tamanho máximo, então não existe `isFull()`. `values[0]` representa sempre o nó do topo e o restante do array segue a cadeia de referências `próximo` até o nó final, cujo `próximo` é nulo — o renderer desenha essa cadeia como caixas conectadas por setas, com um rótulo `TOPO` apontando para `values[0]` (ou diretamente para o marcador `nulo` quando a pilha está vazia). Como não há um atributo de tamanho, `size()` e `display()` precisam percorrer a pilha nó por nó (`O(n)`), diferente da versão estática. `push()` recebe o valor por `config.pushValue`; as demais operações usam apenas os dados atuais.
+
+## Módulo de Busca em Profundidade
+
+Aula 04 de TGPO1 (GRA · 04). Sete simuladores em três grupos: **Busca em profundidade** (`dfs`, `iterativa`, `caminho`), **Comparações** (`comparar`, `ordem`, ambos `summary: true`) e **Alcance e erros** (`floresta`, `marcar`). Usa `codeScroll`.
+
+**Arquivos.** `dfs/model.js` (a busca sem passos), `pseudocode.js`, `steps.js`, `algorithms.js`, `views.js` e `dfs-module.js`. Os rótulos, a leitura do texto e as listas vêm de `bfs/model.js`; o sorteio e as mensagens de erro, de `shared/graph-input.js`, usado também pela Busca em Largura. A pilha, a tabela e o desenho reaproveitam as classes `bf-`; `df-` são as cores branco, cinza e preto e as duas árvores lado a lado.
+
+**Pseudocódigo.** `dfs` tem as linhas 01 a 19 dos slides 14 e 15. `iterativa` tem as linhas 01 a 19 dos slides 34 e 35, seguidas de `fim enquanto` (sem ele, o motor linha a linha não volta ao laço quando o `se/senão` é o último bloco) e de `DESCOBRIR` e `FINALIZAR`, para serem percorridos linha a linha.
+
+**Dados.** `{ vertices, edges, pos?, directed, s }`, mais `t` em `caminho` e `comparar`; `floresta` não tem origem e guarda em `down` os índices dos enlaces derrubados.
+
+**Conferência** (script descartável). Na rede da aula, pais, `d` e `f` iguais à tabela do slide 31 e as 14 operações de pilha dos slides 36 a 39; 1.500 grafos aleatórios nos dois idiomas contra uma busca independente; nenhum passo completado pelo motor de execução linha a linha. Os exemplos não usam os grafos dos exercícios 2, 3 e 5. A detecção de ciclos (slide 63) ficou para a aula seguinte.
 
 ## Módulo de Filas Dinâmicas
 
