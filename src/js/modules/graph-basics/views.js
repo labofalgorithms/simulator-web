@@ -52,7 +52,8 @@ export function edgeShapes(graph, directed) {
     // O lado da curva não depende do sentido do arco: a normal é sempre a do par em ordem alfabética.
     const [p, q] = u < v ? [at[u], at[v]] : [at[v], at[u]];
     const length = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1;
-    const bend = (order - (total[key] - 1) / 2) * 34;
+    // `graph.bend[par]` curva um arco que, reto, passaria por cima do desenho.
+    const bend = (graph.bend?.[key] ?? 0) + (order - (total[key] - 1) / 2) * 34;
     const control = [(p[0] + q[0]) / 2 - ((q[1] - p[1]) / length) * bend * 2, (p[1] + q[1]) / 2 + ((q[0] - p[0]) / length) * bend * 2];
     const start = toward(at[u], control, R);
     const end = toward(at[v], control, R + 1);

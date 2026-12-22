@@ -375,6 +375,18 @@ Aula 06 de TGPO1 (GRA · 06). Sete simuladores em três grupos: **Bipartição**
 
 **Conferência** (script descartável). Filas e cores dos slides 11 a 17, pais e ciclo dos slides 24 a 27 e os turnos dos slides 32 e 33; 3.000 grafos aleatórios nos dois idiomas contra uma união de conjuntos com paridade; cada passagem de linha conferida contra o fluxo do pseudocódigo. Os exemplos não usam os grafos dos exercícios 2, 3, 6 e 7 da lista; o desafio opcional (recuperar o ciclo ímpar) não tem pseudocódigo aqui, só o desenho do ciclo no conflito.
 
+## Módulo de Grafos Dirigidos e DAGs
+
+Aula 07 de TGPO1 (GRA · 07). Sete simuladores em três grupos: **Dígrafos** (`graus`, `representacao`, `alcance`), **Ciclos e DAGs** (`dfs`, `ordem`) e **PO e erros** (`viabilidade`, `erros` `summary`). Usa `codeScroll`.
+
+**Arquivos.** `digraphs/model.js` (ciclo, ordem, alcance e erros), `pseudocode.js`, `steps.js`, `algorithms.js`, `views.js` e `digraphs-module.js`. Reaproveita `bfs/model.js` e o desenho de `graph-basics/views.js`, que ganhou `graph.bend` para curvar um arco sozinho (o (G, B) do pipeline); `dg-` são a tabela de ações e a das atividades.
+
+**Pseudocódigo.** `dfs` tem as linhas 01 a 16 dos slides 17 e 18, com `_` no lugar de `-`. Os demais não vêm de slides. A tabela de ações do `dfs` repete as colunas dos slides 20 a 24 (ação, cores 0/1/2 e pilha), com o arco na notação (u, v).
+
+**Dados.** `{ vertices, edges, pos?, bend? }`, mais `s` e `t` em `alcance`, `order` em `ordem` e `names` e `off` (índices das restrições retiradas) em `viabilidade`.
+
+**Conferência** (script descartável). As 17 linhas da tabela do DAG (slides 20 a 24) e as 7 do caso com (G, B) (slide 26) iguais; 3.000 dígrafos aleatórios nos dois idiomas contra uma busca independente; nenhum passo completado pelo motor linha a linha e cada passagem de linha conferida contra o fluxo do pseudocódigo. Os exemplos não usam os grafos dos exercícios 1 a 3; o desafio opcional (devolver o ciclo) não tem pseudocódigo aqui.
+
 ## Módulo de Filas Dinâmicas
 
 Reaproveita a mesma renderização em cadeia de nós do módulo de Pilhas Dinâmicas (classes `.node`, `.node-arrow`, `.node-null`, `.node-topo-badge`), mas com dois ponteiros em vez de um: `values[0]` é sempre o nó do início e `values[values.length - 1]` é sempre o nó do fim. Como o fim se move conforme a fila cresce, cada nó pode receber um rótulo `.node-marker` posicionado acima dele (usado apenas para marcar "fim" no nó final); o "início" continua sendo um rótulo externo fixo, igual ao `TOPO` das pilhas, já que sempre aponta para `values[0]`. `enqueue()` liga o novo nó ao final (ou define início e fim juntos, se a fila estava vazia) e recebe o valor por `config.enqueueValue`; `dequeue()` remove `values[0]`, e quando a fila fica vazia início e fim voltam a nulo automaticamente, pois ambos são derivados do mesmo array `values`. Assim como nas pilhas dinâmicas, não existe `isFull()`, e `size()`/`show()` precisam percorrer a fila nó por nó.

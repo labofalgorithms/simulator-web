@@ -95,7 +95,9 @@ simulator-web/
 │   │   └── index.html
 │   ├── grafos-componentes-conexas/
 │   │   └── index.html
-│   └── grafos-bipartidos-e-ciclos/
+│   ├── grafos-bipartidos-e-ciclos/
+│   │   └── index.html
+│   └── grafos-dirigidos-e-dags/
 │       └── index.html
 ├── src/
 │   ├── css/
@@ -145,6 +147,7 @@ simulator-web/
 │       │   ├── dfs/
 │       │   ├── components/
 │       │   ├── bipartite/
+│       │   ├── digraphs/
 │       │   └── shared/
 │       └── pages/
 ├── docs/                  (arquitetura, catálogo, guia de desenvolvimento e capturas de tela)

@@ -492,4 +492,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://labofalgorithms.com/en/simuladores/grafos-bipartidos-e-ciclos/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://labofalgorithms.com/simuladores/grafos-bipartidos-e-ciclos/" />
   </url>
+  <url>
+    <loc>https://labofalgorithms.com/simuladores/grafos-dirigidos-e-dags/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://labofalgorithms.com/simuladores/grafos-dirigidos-e-dags/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://labofalgorithms.com/en/simuladores/grafos-dirigidos-e-dags/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://labofalgorithms.com/simuladores/grafos-dirigidos-e-dags/" />
+  </url>
+  <url>
+    <loc>https://labofalgorithms.com/en/simuladores/grafos-dirigidos-e-dags/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://labofalgorithms.com/simuladores/grafos-dirigidos-e-dags/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://labofalgorithms.com/en/simuladores/grafos-dirigidos-e-dags/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://labofalgorithms.com/simuladores/grafos-dirigidos-e-dags/" />
+  </url>
 </urlset>

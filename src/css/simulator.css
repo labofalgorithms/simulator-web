@@ -1240,3 +1240,22 @@ button.sort-cell:hover{border-color:var(--cyan);transform:translateY(-2px)}
 .legend-dot.bp-leg-0{background:var(--cyan)}
 .legend-dot.bp-leg-1{background:var(--green)}
 .legend-dot.bp-leg-bad{background:var(--rose)}
+
+/* Grafos Dirigidos e DAGs: a tabela da execução manual (cores 0, 1, 2), a das atividades e o ciclo. */
+.gf-table.dg-trace th,.gf-table.dg-trace td{min-width:28px;padding:2px 7px;font-size:12px}
+.gf-table.dg-trace td.dg-action,.gf-table.dg-activities td.dg-action{text-align:left;white-space:nowrap}
+.gf-table.dg-trace td.dg-stack{min-width:70px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.gf-table.dg-trace td.dg-c1{background:#64748b;color:#fff}
+.gf-table.dg-trace td.dg-c2{background:#020617;color:#f8fafc}
+.gf-table.dg-trace td.dg-new{box-shadow:inset 0 0 0 2px var(--cyan);font-weight:900}
+.gf-table.dg-trace tr.dg-last th{color:var(--cyan)}
+.gf-table.dg-activities th,.gf-table.dg-activities td{padding:2px 7px;font-size:12px}
+.gf-table.dg-activities tr.dg-loop td,.gf-table.dg-activities tr.dg-loop th{color:var(--rose);font-weight:800}
+.gf-node.dg-loop{border-color:var(--rose);color:var(--rose)}
+.gf-chip.dg-slot small{color:var(--subtle);font-size:9px}
+/* Nos dígrafos a ponta da seta acompanha a cor do arco. */
+.dg-stage .gf-edge.walked polygon{fill:var(--green)}
+.dg-stage .gf-edge.planned polygon{fill:var(--violet)}
+.dg-stage .gf-edge.bp-bad polygon{fill:var(--rose)}
+.dg-stage .gf-edge.down polygon{fill:var(--rose);opacity:.6}
+@media(max-width:560px){.gf-table.dg-trace th,.gf-table.dg-trace td{min-width:18px;padding:2px 3px;font-size:11px}.gf-table.dg-trace td.dg-stack{min-width:48px}}

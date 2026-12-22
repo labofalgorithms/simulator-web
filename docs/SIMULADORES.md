@@ -536,3 +536,15 @@ Grafos simples e não dirigidos, com vértices nomeados por letras (A, B, R1) ou
 - Bipartido × ciclo: os dois testes no mesmo grafo e a tabela das quatro combinações
 - Dois turnos (PO): seis serviços e conflitos novos (digitados ou clicando em dois serviços), com os turnos refeitos quando preciso
 - Erros frequentes: só a primeira componente, qualquer ciclo como ímpar, cor na retirada da fila e a aresta para o pai como ciclo
+
+### Grafos Dirigidos e DAGs
+
+Dígrafos simples, com arcos digitados como (A, B) e vértices de letras (A, B, R1).
+
+- Graus de entrada e saída: d⁻ e d⁺ arco a arco e a identidade Σ d⁻ = |A| = Σ d⁺
+- Lista e matriz: cada arco entra só na lista da origem e em uma célula da matriz
+- Caminhos e alcance: busca de s até t, com inversão dos dois para ver a assimetria
+- DFS com três estados: `TEM_CICLO` e `DFS_CICLO` linha a linha, com a tabela de ações, cores (0, 1, 2) e pilha
+- DAG e ordem válida: conferir uma ordem proposta (digitada ou clicando nos vértices)
+- Precedências (PO): pipeline de sete atividades; retirar e devolver restrições e diagnosticar o ciclo
+- Erros frequentes: arco inverso, todo visitado como ciclo, sem laço externo, teste do pai e preto cedo
