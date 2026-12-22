@@ -152,6 +152,13 @@ modules/
 │   ├── pseudocode.js
 │   ├── steps.js
 │   └── views.js
+├── components/
+│   ├── algorithms.js
+│   ├── components-module.js
+│   ├── model.js
+│   ├── pseudocode.js
+│   ├── steps.js
+│   └── views.js
 ├── graph-basics/
 │   ├── algorithms.js
 │   ├── graph.js
@@ -231,7 +238,8 @@ modules/
 - `graph-basics-simulator.js`: conecta `SimulatorApp` ao `graphBasicsModule`;
 - `graph-representations-simulator.js`: conecta `SimulatorApp` ao `graphRepresentationsModule`;
 - `bfs-simulator.js`: conecta `SimulatorApp` ao `bfsModule`;
-- `dfs-simulator.js`: conecta `SimulatorApp` ao `dfsModule`.
+- `dfs-simulator.js`: conecta `SimulatorApp` ao `dfsModule`;
+- `components-simulator.js`: conecta `SimulatorApp` ao `componentsModule`.
 
 ## Idiomas
 
@@ -342,6 +350,18 @@ Aula 04 de TGPO1 (GRA · 04). Sete simuladores em três grupos: **Busca em profu
 **Dados.** `{ vertices, edges, pos?, directed, s }`, mais `t` em `caminho` e `comparar`; `floresta` não tem origem e guarda em `down` os índices dos enlaces derrubados.
 
 **Conferência** (script descartável). Na rede da aula, pais, `d` e `f` iguais à tabela do slide 31 e as 14 operações de pilha dos slides 36 a 39; 1.500 grafos aleatórios nos dois idiomas contra uma busca independente; nenhum passo completado pelo motor de execução linha a linha. Os exemplos não usam os grafos dos exercícios 2, 3 e 5. A detecção de ciclos (slide 63) ficou para a aula seguinte.
+
+## Módulo de Componentes Conexas
+
+Aula 05 de TGPO1 (GRA · 05). Sete simuladores em três grupos: **Conectividade** (`relacao` `summary`, `busca`), **Algoritmo** (`contar`, `rotular`, `comparar` `summary`) e **Rede e erros** (`enlaces`, `erros` `summary`). Usa `codeScroll`.
+
+**Arquivos.** `components/model.js` (rótulos, caminhos), `pseudocode.js`, `steps.js`, `algorithms.js`, `views.js` e `components-module.js`. Reaproveita `bfs/model.js`, a DFS de `dfs/model.js`, o desenho de `graph-basics/views.js` e as classes `bf-` e `df-`; `cc-c0` a `cc-c5` são as cores das componentes.
+
+**Pseudocódigo.** `contar` e `rotular` têm a numeração dos slides 14 a 17 (8 linhas do laço externo e 10 da BFS). Os nomes usam `_` em vez de `-` (`CONTAR_COMPONENTES`, `BFS_ROTULAR`), porque `line-trace.js` só reconhece cabeçalhos assim. `enlaces` não vem de um slide: é a regra dos slides 33 a 35 escrita como algoritmo.
+
+**Dados.** `{ vertices, edges, pos? }`, mais `s` em `busca`, `u`, `v`, `w` em `relacao` e `novos` (candidatos) e `pick` em `enlaces`. `contar` e `rotular` aceitam o grafo vazio.
+
+**Conferência** (script descartável). Na rede da aula, fila e rótulos iguais aos slides 19 a 21 e o vetor final do slide 31; 1.500 grafos aleatórios nos dois idiomas contra uma união de conjuntos independente; nenhum passo completado pelo motor de execução linha a linha. Os exemplos não usam os grafos dos exercícios 1, 2 e 5; o do exercício 3 é o próprio exemplo dos slides. "Marcar tarde demais" (slide 37) já está na Busca em Largura, e a detecção de ciclos não faz parte do material desta aula.
 
 ## Módulo de Filas Dinâmicas
 

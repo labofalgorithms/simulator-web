@@ -512,3 +512,15 @@ Mesmos limites e mesma digitação da Busca em Largura, sem pesos. O grafo padr�
 - Ordem dos vizinhos: a mesma busca em ordem crescente e decrescente
 - Falhas e floresta: derrubar enlaces e reiniciar a busca em cada vértice branco
 - Marcar depois da recursão: o erro que faz a busca voltar para quem a chamou
+
+### Componentes Conexas
+
+Mesmos limites e mesma digitação das buscas, só com grafos não dirigidos. O grafo padrão é a rede de 9 sensores.
+
+- Alcançabilidade: reflexiva, simétrica e transitiva com caminhos do próprio grafo, e as classes de equivalência
+- Uma busca não basta: a BFS a partir de uma origem, com os vértices que ficam sem visita
+- Contar componentes: o laço externo e a BFS linha a linha, com o contador k (inclui o grafo vazio)
+- Rotular componentes: o vetor rotulo[], a fila e a floresta de busca
+- BFS × DFS: as duas florestas lado a lado e a mesma partição
+- Integrar a rede: enlaces candidatos (digitados ou clicando em dois vértices), união de regiões e o mínimo de k − 1
+- Erros de contagem: buscar uma única vez, incrementar por vértice e ignorar isolados

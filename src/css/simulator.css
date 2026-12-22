@@ -1205,3 +1205,26 @@ button.sort-cell:hover{border-color:var(--cyan);transform:translateY(-2px)}
 .legend-dot.df-leg-white{background:var(--surface-2);border:1px solid var(--border-strong)}
 .legend-dot.df-leg-gray{background:#64748b}
 .legend-dot.df-leg-black{background:#020617;border:1px solid #94a3b8}
+
+/* Componentes Conexas: uma cor por componente (cc-c0 a cc-c5), no desenho, no vetor e nas listas. */
+.cc-c0{--cc:var(--cyan)}
+.cc-c1{--cc:var(--green)}
+.cc-c2{--cc:var(--amber)}
+.cc-c3{--cc:var(--violet)}
+.cc-c4{--cc:var(--rose)}
+.cc-c5{--cc:#94a3b8}
+.gf-node[class*="cc-c"]{border-color:var(--cc);border-width:3px;background:color-mix(in srgb,var(--cc) 24%,var(--surface-2));color:var(--text)}
+.gf-node.cc-current{box-shadow:0 0 0 4px var(--cc,var(--violet))}
+.gf-chip.cc-chip{border-color:var(--cc);background:color-mix(in srgb,var(--cc) 14%,var(--surface-2))}
+.gf-chip.cc-chip small{margin-right:5px;color:var(--muted);font-weight:800}
+.gf-table.cc-table td[class*="cc-c"]{background:color-mix(in srgb,var(--cc) 20%,var(--surface));font-weight:900}
+.gf-table.cc-table td.on{box-shadow:inset 0 0 0 2px var(--text)}
+.gf-chip.cc-joined{border-color:var(--green);color:var(--green);font-weight:800}
+.gf-chip.cc-redundant{border-color:var(--rose);color:var(--rose);text-decoration:line-through}
+.cc-results{display:grid;gap:6px;width:100%;max-width:260px}
+.cc-results span{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 10px;border:1px solid var(--border);border-radius:8px;font-size:12px}
+.cc-results span.right{border-color:var(--green)}
+.cc-results span.wrong{border-color:var(--rose)}
+.cc-results span.wrong b{color:var(--rose)}
+.legend-dot.cc-leg{background:linear-gradient(90deg,var(--cyan) 0 33%,var(--green) 33% 66%,var(--amber) 66%)}
+.legend-dot.cc-leg-redundant{background:var(--rose)}

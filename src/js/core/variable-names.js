@@ -70,4 +70,6 @@ export const variableNames = {
   Q: 'Q', alcance: 'reach',
   // busca em profundidade
   tempo: 'time', 'árvores': 'trees',
+  // componentes conexas
+  id: 'id', fica: 'keep', sai: 'drop',
 };

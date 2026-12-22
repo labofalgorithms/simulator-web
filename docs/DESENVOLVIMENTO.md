@@ -91,7 +91,9 @@ simulator-web/
 │   │   └── index.html
 │   ├── grafos-busca-em-largura/
 │   │   └── index.html
-│   └── grafos-busca-em-profundidade/
+│   ├── grafos-busca-em-profundidade/
+│   │   └── index.html
+│   └── grafos-componentes-conexas/
 │       └── index.html
 ├── src/
 │   ├── css/
@@ -139,6 +141,7 @@ simulator-web/
 │       │   ├── graph-representations/
 │       │   ├── bfs/
 │       │   ├── dfs/
+│       │   ├── components/
 │       │   └── shared/
 │       └── pages/
 ├── docs/                  (arquitetura, catálogo, guia de desenvolvimento e capturas de tela)

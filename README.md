@@ -69,6 +69,7 @@ São 38 simuladores, em português e em inglês, no navegador e sem cadastro. O 
 - [Representações de Grafos](https://labofalgorithms.com/simuladores/grafos-representacoes/)
 - [Busca em Largura](https://labofalgorithms.com/simuladores/grafos-busca-em-largura/)
 - [Busca em Profundidade](https://labofalgorithms.com/simuladores/grafos-busca-em-profundidade/)
+- [Componentes Conexas](https://labofalgorithms.com/simuladores/grafos-componentes-conexas/)
 
 ## Para quem usa
 
