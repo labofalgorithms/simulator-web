@@ -93,7 +93,9 @@ simulator-web/
 │   │   └── index.html
 │   ├── grafos-busca-em-profundidade/
 │   │   └── index.html
-│   └── grafos-componentes-conexas/
+│   ├── grafos-componentes-conexas/
+│   │   └── index.html
+│   └── grafos-bipartidos-e-ciclos/
 │       └── index.html
 ├── src/
 │   ├── css/
@@ -142,6 +144,7 @@ simulator-web/
 │       │   ├── bfs/
 │       │   ├── dfs/
 │       │   ├── components/
+│       │   ├── bipartite/
 │       │   └── shared/
 │       └── pages/
 ├── docs/                  (arquitetura, catálogo, guia de desenvolvimento e capturas de tela)

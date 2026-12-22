@@ -111,6 +111,12 @@ export function analyze(code) {
   /** O que vem depois de um bloco da linha `at`, de recuo `level`, que acaba antes de j. */
   function next(j, level, at) {
     while (j < code.length && skip(j)) j += 1;
+    // Depois de um ramo, o resto da cadeia "senão" do mesmo "se" não roda: o que interessa é o que vem depois dela.
+    while (j < code.length && indent[j] < level && (RX.elseIf.test(code[j]) || RX.elseOnly.test(code[j]))) {
+      level = indent[j];
+      j = blockEnd(j);
+      while (j < code.length && skip(j)) j += 1;
+    }
     if (j >= code.length || indent[j] < level) {
       // saiu do bloco: se um laço sem fechamento o envolve, a execução volta a ele
       for (let k = at, current = level; k >= 0; k -= 1) {

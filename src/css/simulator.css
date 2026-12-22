@@ -1228,3 +1228,15 @@ button.sort-cell:hover{border-color:var(--cyan);transform:translateY(-2px)}
 .cc-results span.wrong b{color:var(--rose)}
 .legend-dot.cc-leg{background:linear-gradient(90deg,var(--cyan) 0 33%,var(--green) 33% 66%,var(--amber) 66%)}
 .legend-dot.cc-leg-redundant{background:var(--rose)}
+
+/* Bipartidos e Ciclos: aresta de conflito ou de ciclo (bp-bad), turnos e a tabela das duas perguntas. */
+.gf-edge.bp-bad path{stroke:var(--rose);stroke-width:5}
+.gf-node.bp-dim{opacity:.35}
+.bf-count b.bf-count b.bp-no{color:var(--rose)}
+.bp-shifts{display:grid;gap:6px;width:100%;max-width:260px}
+.bp-shift{display:grid;gap:2px;padding:6px 10px;border:2px solid var(--cc);border-radius:8px;background:color-mix(in srgb,var(--cc) 14%,var(--surface-2));font-size:12px;text-align:center}
+.gf-table.bp-matrix td{padding:6px 10px;font-size:12px;color:var(--muted)}
+.gf-table.bp-matrix td.on{color:var(--cyan);font-weight:900;box-shadow:inset 0 0 0 2px var(--cyan)}
+.legend-dot.bp-leg-0{background:var(--cyan)}
+.legend-dot.bp-leg-1{background:var(--green)}
+.legend-dot.bp-leg-bad{background:var(--rose)}

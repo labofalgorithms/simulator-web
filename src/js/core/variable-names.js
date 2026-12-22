@@ -72,4 +72,6 @@ export const variableNames = {
   tempo: 'time', 'árvores': 'trees',
   // componentes conexas
   id: 'id', fica: 'keep', sai: 'drop',
+  // bipartidos e ciclos
+  bipartido: 'bipartite', ciclo: 'cycle',
 };

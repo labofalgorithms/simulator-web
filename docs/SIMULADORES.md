@@ -524,3 +524,15 @@ Mesmos limites e mesma digitação das buscas, só com grafos não dirigidos. O 
 - BFS × DFS: as duas florestas lado a lado e a mesma partição
 - Integrar a rede: enlaces candidatos (digitados ou clicando em dois vértices), união de regiões e o mínimo de k − 1
 - Erros de contagem: buscar uma única vez, incrementar por vértice e ignorar isolados
+
+### Bipartidos e Ciclos
+
+Grafos simples e não dirigidos, com vértices nomeados por letras (A, B, R1) ou dígitos (0 a 9).
+
+- Grafo bipartido: conferir uma partição U/W aresta por aresta; clicar em um vértice troca o lado dele
+- Ciclo par e ímpar: alternar os lados em um ciclo de 3 a 8 vértices até a aresta que o fecha
+- 2-coloração com BFS: `BIPARTIDO` e `BFS_COR` linha a linha, com fila e cor[]; no conflito, o ciclo ímpar aparece no desenho
+- Detectar ciclo com DFS: `TEM_CICLO` e `VISITA` com a pilha de chamadas, visitado[], pai[] e as arestas para o pai ignoradas
+- Bipartido × ciclo: os dois testes no mesmo grafo e a tabela das quatro combinações
+- Dois turnos (PO): seis serviços e conflitos novos (digitados ou clicando em dois serviços), com os turnos refeitos quando preciso
+- Erros frequentes: só a primeira componente, qualquer ciclo como ímpar, cor na retirada da fila e a aresta para o pai como ciclo

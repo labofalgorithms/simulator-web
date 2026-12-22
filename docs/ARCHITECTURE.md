@@ -363,6 +363,18 @@ Aula 05 de TGPO1 (GRA · 05). Sete simuladores em três grupos: **Conectividade*
 
 **Conferência** (script descartável). Na rede da aula, fila e rótulos iguais aos slides 19 a 21 e o vetor final do slide 31; 1.500 grafos aleatórios nos dois idiomas contra uma união de conjuntos independente; nenhum passo completado pelo motor de execução linha a linha. Os exemplos não usam os grafos dos exercícios 1, 2 e 5; o do exercício 3 é o próprio exemplo dos slides. "Marcar tarde demais" (slide 37) já está na Busca em Largura, e a detecção de ciclos não faz parte do material desta aula.
 
+## Módulo de Bipartidos e Ciclos
+
+Aula 06 de TGPO1 (GRA · 06). Sete simuladores em três grupos: **Bipartição** (`definicao`, `ciclos`, `bfs`), **Ciclos** (`dfs`, `comparar` `summary`) e **PO e erros** (`turnos`, `erros` `summary`). Usa `codeScroll`.
+
+**Arquivos.** `bipartite/model.js` (2-coloração, ciclos, erros), `pseudocode.js`, `steps.js`, `algorithms.js`, `views.js` e `bipartite-module.js`. Reaproveita `bfs/model.js`, o desenho de `graph-basics/views.js`, as classes `bf-` e as cores `cc-c0`/`cc-c1`; `bp-` é a aresta de conflito, os turnos e a tabela das duas perguntas.
+
+**Pseudocódigo.** `bfs` tem a numeração dos slides 9 e 10 (01 a 20) e `dfs` a dos slides 22 e 23 (01 a 16), com `_` no lugar de `-` (`BFS_COR`, `TEM_CICLO`). Os demais não vêm de slides. O "senão se" dentro do laço exigiu um ajuste em `core/line-trace.js`: depois de um ramo, a cadeia "senão" é pulada antes de decidir se a execução volta ao laço.
+
+**Dados.** `{ vertices, edges, pos? }`, mais `side` em `definicao`, `k` em `ciclos` e `novos`, `names` e `pick` em `turnos`. Os vértices podem ser dígitos, como no exemplo dos slides 11 a 15; por isso o módulo tem o próprio `readGraph`.
+
+**Conferência** (script descartável). Filas e cores dos slides 11 a 17, pais e ciclo dos slides 24 a 27 e os turnos dos slides 32 e 33; 3.000 grafos aleatórios nos dois idiomas contra uma união de conjuntos com paridade; cada passagem de linha conferida contra o fluxo do pseudocódigo. Os exemplos não usam os grafos dos exercícios 2, 3, 6 e 7 da lista; o desafio opcional (recuperar o ciclo ímpar) não tem pseudocódigo aqui, só o desenho do ciclo no conflito.
+
 ## Módulo de Filas Dinâmicas
 
 Reaproveita a mesma renderização em cadeia de nós do módulo de Pilhas Dinâmicas (classes `.node`, `.node-arrow`, `.node-null`, `.node-topo-badge`), mas com dois ponteiros em vez de um: `values[0]` é sempre o nó do início e `values[values.length - 1]` é sempre o nó do fim. Como o fim se move conforme a fila cresce, cada nó pode receber um rótulo `.node-marker` posicionado acima dele (usado apenas para marcar "fim" no nó final); o "início" continua sendo um rótulo externo fixo, igual ao `TOPO` das pilhas, já que sempre aponta para `values[0]`. `enqueue()` liga o novo nó ao final (ou define início e fim juntos, se a fila estava vazia) e recebe o valor por `config.enqueueValue`; `dequeue()` remove `values[0]`, e quando a fila fica vazia início e fim voltam a nulo automaticamente, pois ambos são derivados do mesmo array `values`. Assim como nas pilhas dinâmicas, não existe `isFull()`, e `size()`/`show()` precisam percorrer a fila nó por nó.
