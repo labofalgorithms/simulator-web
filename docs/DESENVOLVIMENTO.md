@@ -97,7 +97,9 @@ simulator-web/
 │   │   └── index.html
 │   ├── grafos-bipartidos-e-ciclos/
 │   │   └── index.html
-│   └── grafos-dirigidos-e-dags/
+│   ├── grafos-dirigidos-e-dags/
+│   │   └── index.html
+│   └── ordenacao-topologica/
 │       └── index.html
 ├── src/
 │   ├── css/
@@ -148,6 +150,7 @@ simulator-web/
 │       │   ├── components/
 │       │   ├── bipartite/
 │       │   ├── digraphs/
+│       │   ├── topological-sort/
 │       │   └── shared/
 │       └── pages/
 ├── docs/                  (arquitetura, catálogo, guia de desenvolvimento e capturas de tela)

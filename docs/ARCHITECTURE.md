@@ -387,6 +387,18 @@ Aula 07 de TGPO1 (GRA · 07). Sete simuladores em três grupos: **Dígrafos** (`
 
 **Conferência** (script descartável). As 17 linhas da tabela do DAG (slides 20 a 24) e as 7 do caso com (G, B) (slide 26) iguais; 3.000 dígrafos aleatórios nos dois idiomas contra uma busca independente; nenhum passo completado pelo motor linha a linha e cada passagem de linha conferida contra o fluxo do pseudocódigo. Os exemplos não usam os grafos dos exercícios 1 a 3; o desafio opcional (devolver o ciclo) não tem pseudocódigo aqui.
 
+## Módulo de Ordenação Topológica
+
+Aula 10 de TGPO1 (GRA · 08). Seis simuladores em três grupos: **Definição e Kahn** (`validar`, `kahn`), **DFS e comparação** (`dfs`, `ordens` `summary`) e **PO e erros** (`modelo`, `erros` `summary`). Usa `codeScroll`.
+
+**Arquivos.** `topological-sort/model.js` (Kahn, pós-ordem, conferência de uma ordem), `pseudocode.js`, `steps.js`, `algorithms.js`, `views.js` e `topological-sort-module.js`. Reaproveita `bfs/model.js`, `directedCycle` de `digraphs/model.js` e o desenho de `graph-basics/views.js`; `ot-` são só os cartões com a ordem por extenso.
+
+**Pseudocódigo.** `kahn` tem as linhas 01 a 22 dos slides 10 e 11 e `dfs` as 01 a 14 do slide 34. Os slides usam "devolver", e `DFS(u):` termina em dois-pontos: `line-trace.js` passou a reconhecer os dois (retorno e cabeçalho), sem mudar o traço dos outros módulos.
+
+**Dados.** `{ vertices, edges, pos?, bend? }`, mais `order` em `validar` (pode ter vértices faltando, repetidos ou de fora), `reverse` em `kahn` (ordem do laço da linha 08) e `names` e `off` em `modelo`.
+
+**Conferência** (script descartável). Fila, ordem e graus do exemplo principal iguais aos slides 13 a 21, o caso com (G, B) igual ao 23 e a pós-ordem igual à do 35; 3.000 dígrafos aleatórios nos dois idiomas contra uma busca independente; nenhum passo completado pelo motor linha a linha. Os exemplos não usam os grafos dos exercícios 2, 3 e 5, e o desafio opcional (menor ordem lexicográfica) não foi implementado.
+
 ## Módulo de Filas Dinâmicas
 
 Reaproveita a mesma renderização em cadeia de nós do módulo de Pilhas Dinâmicas (classes `.node`, `.node-arrow`, `.node-null`, `.node-topo-badge`), mas com dois ponteiros em vez de um: `values[0]` é sempre o nó do início e `values[values.length - 1]` é sempre o nó do fim. Como o fim se move conforme a fila cresce, cada nó pode receber um rótulo `.node-marker` posicionado acima dele (usado apenas para marcar "fim" no nó final); o "início" continua sendo um rótulo externo fixo, igual ao `TOPO` das pilhas, já que sempre aponta para `values[0]`. `enqueue()` liga o novo nó ao final (ou define início e fim juntos, se a fila estava vazia) e recebe o valor por `config.enqueueValue`; `dequeue()` remove `values[0]`, e quando a fila fica vazia início e fim voltam a nulo automaticamente, pois ambos são derivados do mesmo array `values`. Assim como nas pilhas dinâmicas, não existe `isFull()`, e `size()`/`show()` precisam percorrer a fila nó por nó.

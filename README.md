@@ -72,6 +72,7 @@ São 41 simuladores, em português e em inglês, no navegador e sem cadastro. O 
 - [Componentes Conexas](https://labofalgorithms.com/simuladores/grafos-componentes-conexas/)
 - [Bipartidos e Ciclos](https://labofalgorithms.com/simuladores/grafos-bipartidos-e-ciclos/)
 - [Grafos Dirigidos e DAGs](https://labofalgorithms.com/simuladores/grafos-dirigidos-e-dags/)
+- [Ordenação Topológica](https://labofalgorithms.com/simuladores/ordenacao-topologica/)
 
 ## Para quem usa
 

@@ -11,15 +11,15 @@ const RX = {
   elseIf: /^\s*(senão\s+se|else\s+if)\b/i,
   head: /^\s*(função|procedimento|construtor|método|algoritmo|function|procedure|constructor|method|algorithm)\s+([\wÀ-ú]+)/i,
   // Cabeçalho sem palavra-chave, como "TrocoGuloso(valor, moedas)": só vale sem recuo e com um bloco abaixo.
-  bare: /^([A-ZÀ-Úa-zà-ú_][\wÀ-ú]*)\s*\([^=←]*\)\s*(\/\/.*)?$/,
+  bare: /^([A-ZÀ-Úa-zà-ú_][\wÀ-ú]*)\s*\([^=←]*\)\s*:?\s*(\/\/.*)?$/,
   // "FAÇA ... ENQUANTO condição": o laço testa no fim.
   repeat: /^\s*(faça|repita|do|repeat)\s*(\/\/.*)?$/i,
   loop: /^\s*(para|enquanto|repita|for|while|repeat)\b/i,
   cond: /^\s*(se|if)\b/i,
-  ret: /^\s*(retorne|retornar|lance|return|throw)\b/i,
+  ret: /^\s*(retorne|retornar|devolva|devolver|lance|return|throw)\b/i,
   brk: /^\s*(interromper|pare|break)\b/i,
   // "SE ... ENTÃO RETORNE x" numa linha só: a condição pode retornar ou seguir adiante.
-  inlineRet: /\s(então|then)\s+(retorne|retornar|return|lance|throw)\b/i,
+  inlineRet: /(\s(então|then)\s+(retorne|retornar|devolva|devolver|return|lance|throw)|:\s+(devolver|return))\b/i,
   ctor: /^\s*(construtor|constructor)\b/i,
   create: /^(criar_n[óo]|create_node)$/i,
   // Condição escrita em várias linhas: o conectivo fecha uma linha ou abre a seguinte.

@@ -548,3 +548,14 @@ Dígrafos simples, com arcos digitados como (A, B) e vértices de letras (A, B, 
 - DAG e ordem válida: conferir uma ordem proposta (digitada ou clicando nos vértices)
 - Precedências (PO): pipeline de sete atividades; retirar e devolver restrições e diagnosticar o ciclo
 - Erros frequentes: arco inverso, todo visitado como ciclo, sem laço externo, teste do pai e preto cedo
+
+### Ordenação Topológica
+
+Dígrafos simples, com arestas digitadas como (A, B) e vértices de letras (A, B, R1).
+
+- Validar uma ordem: tamanho, vértices sem repetição e pos[u] < pos[v] em cada aresta
+- Algoritmo de Kahn: graus de entrada, fila FIFO e detecção de ciclo, com a opção de enfileirar as fontes na ordem inversa
+- DFS em pós-ordem: estados branco, cinza e preto, pilha e inversão da pós-ordem
+- Várias ordens válidas: Kahn com as fontes em duas ordens e a DFS no mesmo grafo
+- Precedências (PO): implantação de software, posição p[v] de cada atividade; retirar e devolver restrições
+- Erros frequentes: aresta invertida, ordem incompleta aceita, enfileirar cedo e ignorar a contagem

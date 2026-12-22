@@ -1259,3 +1259,9 @@ button.sort-cell:hover{border-color:var(--cyan);transform:translateY(-2px)}
 .dg-stage .gf-edge.bp-bad polygon{fill:var(--rose)}
 .dg-stage .gf-edge.down polygon{fill:var(--rose);opacity:.6}
 @media(max-width:560px){.gf-table.dg-trace th,.gf-table.dg-trace td{min-width:18px;padding:2px 3px;font-size:11px}.gf-table.dg-trace td.dg-stack{min-width:48px}}
+
+/* Ordenação Topológica */
+.cc-results.ot-results{max-width:300px}
+.cc-results.ot-results span{flex-direction:column;align-items:flex-start;gap:2px}
+.cc-results.ot-results small{color:var(--muted)}
+.cc-results.ot-results b{overflow-wrap:anywhere}

@@ -504,4 +504,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://labofalgorithms.com/en/simuladores/grafos-dirigidos-e-dags/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://labofalgorithms.com/simuladores/grafos-dirigidos-e-dags/" />
   </url>
+  <url>
+    <loc>https://labofalgorithms.com/simuladores/ordenacao-topologica/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://labofalgorithms.com/simuladores/ordenacao-topologica/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://labofalgorithms.com/en/simuladores/ordenacao-topologica/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://labofalgorithms.com/simuladores/ordenacao-topologica/" />
+  </url>
+  <url>
+    <loc>https://labofalgorithms.com/en/simuladores/ordenacao-topologica/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://labofalgorithms.com/simuladores/ordenacao-topologica/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://labofalgorithms.com/en/simuladores/ordenacao-topologica/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://labofalgorithms.com/simuladores/ordenacao-topologica/" />
+  </url>
 </urlset>
